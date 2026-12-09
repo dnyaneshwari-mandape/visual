@@ -1,0 +1,38 @@
+/* shared chrome for case wireframes. Each page dresses itself in its own brand on top of this. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+:root{--surf:cubic-bezier(.22,1,.36,1);--mono:'JetBrains Mono',monospace;--hand:'Caveat',cursive}
+
+.cbar{position:fixed;inset:0 0 auto 0;z-index:80;display:flex;align-items:center;gap:16px;height:52px;padding:0 22px;color:#fff;mix-blend-mode:difference;font:12px var(--mono)}
+.cbar a{text-decoration:none}.cbar .sp{flex:1}
+.cbar nav{display:flex;gap:14px}.cbar nav a{opacity:.6}.cbar nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.cbar button{font:inherit;color:inherit;background:none;border:1px solid currentColor;border-radius:99px;padding:3px 11px;cursor:pointer}
+.cprog{position:fixed;left:0;top:0;height:3px;z-index:90;width:0;background:var(--accent,#FFBB00)}
+
+/* wireframe notes: motion + build + needs. Toggle with the button. */
+.ann{display:none;font:12px/1.5 var(--mono);background:#FFF7E3;color:#5c4a1f;border:1px dashed #E2C77A;border-radius:8px;padding:8px 11px;margin:16px 0;max-width:60ch;position:relative;z-index:5}
+.ann b{color:#3d3112}
+body.notes .ann{display:block}
+.ann.dk{background:rgba(20,20,20,.75);color:#f3e2b0;border-color:rgba(255,200,80,.5);backdrop-filter:blur(4px)}
+.ann.dk b{color:#fff}
+
+/* hand-written margin notes: the designer's voice on the page (stays in the final) */
+.hand{font:500 26px/1.1 var(--hand);display:inline-block;transform:rotate(-3deg);position:relative}
+.hand svg{position:absolute;overflow:visible}
+
+/* placeholders for files still on the Mac / to be re-engineered */
+.slot{position:relative;border:1.5px dashed rgba(120,120,130,.55);border-radius:10px;background:repeating-linear-gradient(135deg,rgba(150,150,160,.10) 0 10px,rgba(150,150,160,.18) 10px 20px);display:flex;align-items:flex-end;padding:12px;font:12px/1.45 var(--mono);color:inherit;opacity:.9;min-height:120px;overflow:hidden}
+.slot b{display:block;font-weight:600}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--surf),transform .9s var(--surf);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){.wrap{padding:0 20px}.cbar nav{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}

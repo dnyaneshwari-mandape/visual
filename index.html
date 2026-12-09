@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dnyaneshwari Mandape · Graphic &amp; Brand Designer</title>
+<meta name="claude:search" content="A graphic and brand design portfolio website. The landing page animates a name through typefaces, then shows about, tools, four stacked project cards, a process strip, a draggable playground and an experience timeline. Each project card opens a scroll-driven case study page for a brand identity, a 3D icon family, a performance ad system and an event identity.">
+<meta name="description" content="Brand identities, ad systems, 3D and event design by Dnyaneshwari Mandape, Senior Associate Graphic Designer in Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&family=Tiro+Devanagari+Marathi&family=Parkinsans:wght@500;700&family=Archivo:wdth,wght@62..125,800..900&family=Bodoni+Moda:opsz,wght@6..96,500..800&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&f[]=clash-display@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --canvas:#FAFAF8;--ink:#171717;--slate:#69707A;--line:#D9DDE3;--surface:#ECEEF1;
+  --amber:#F4B942;--blue:#4F7CFF;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:'General Sans',system-ui,sans-serif;--disp:'Bricolage Grotesque',sans-serif;
+  --serif:'Instrument Serif',serif;--mono:'JetBrains Mono',monospace;--hand:'Caveat',cursive;
+}
+body{background:var(--canvas);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.mono{font:12px/1.5 var(--mono);letter-spacing:.02em}
+.hand{font:600 25px/1.05 var(--hand);color:var(--slate);display:inline-block;transform:rotate(-3deg)}
+.kick{font:12px var(--mono);color:var(--slate);letter-spacing:.06em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;display:flex;align-items:center;gap:28px;padding:0 32px;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(250,250,248,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .dm{font:800 20px var(--disp);text-decoration:none;letter-spacing:-.02em}
+.nav .dm i{font:italic 400 22px var(--serif)}
+.nav .links{margin-left:auto;display:flex;gap:24px;font-size:15px}
+.nav .links a{text-decoration:none;color:var(--slate);transition:color .2s}
+.nav .links a:hover{color:var(--ink)}
+.nav .links .out{color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 14px;margin:-6px 0}
+
+/* 01 landing: one name, very little text, faint paper grain */
+.hero{min-height:100vh;position:relative;display:grid;place-items:center;text-align:center;padding:110px 24px 90px;overflow:hidden;isolation:isolate;background:var(--canvas)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.role{font:500 17px var(--sans);color:#2f3237;margin-bottom:26px;opacity:0;transition:opacity 1.2s var(--ease)}
+.name{font:800 clamp(40px,10.5vw,176px)/1 var(--disp);letter-spacing:-.035em;white-space:nowrap;cursor:default;user-select:none;color:var(--ink)}
+.name i{font-style:normal;display:inline-block;min-width:.2em}
+.dev{font:clamp(26px,3.4vw,46px)/1.5 'Tiro Devanagari Marathi',serif;color:rgba(23,23,23,.55);margin-top:6px;opacity:0;transform:translateY(10px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.hero.done .role,.hero.done .dev{opacity:1;transform:none}
+.hero .cta{margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;transition:opacity 1.2s var(--ease) .3s}
+.hero.done .cta{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:500 15px var(--sans);border:1px solid var(--ink);border-radius:99px;padding:11px 22px;background:rgba(255,255,255,.35);backdrop-filter:blur(6px);transition:background .3s,color .3s,transform .4s var(--ease)}
+.pill:hover{background:var(--ink);color:var(--canvas);transform:translateY(-2px)}
+.pill.fill{background:var(--ink);color:var(--canvas)}
+.pill.fill:hover{background:var(--blue);border-color:var(--blue)}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:#4a4e55;font:13px var(--sans)}
+.scroll span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+section{position:relative}
+.sec{padding:140px 0}
+h2.big{font:800 clamp(40px,5.4vw,76px)/1.02 var(--disp);letter-spacing:-.03em}
+h2.big em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* 02 about: black band, polaroid | words | colour stickers */
+.about-band{background:var(--ink);color:var(--canvas)}
+.about-band .kick{color:#9aa0a8}
+.about{display:grid;grid-template-columns:300px minmax(0,1fr) 260px;gap:64px;align-items:center}
+.polaroid{background:#fff;color:var(--ink);padding:14px 14px 18px;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:rotate(-4deg);transition:transform .5s var(--ease)}
+.polaroid:hover{transform:rotate(-1deg) scale(1.02)}
+.polaroid .ph{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,#ECEEF1 0 12px,#E3E6EA 12px 24px);display:grid;place-items:center;color:var(--slate);font:12px var(--mono);text-align:center;padding:20px}
+.polaroid p{font:600 26px var(--hand);text-align:center;margin-top:10px}
+.about .copy p{font-size:19px;line-height:1.6;max-width:44ch;color:#c9ccd1}
+.about .copy p.lede{font:600 clamp(26px,2.4vw,34px)/1.25 var(--sans);color:#fff;max-width:22ch;letter-spacing:-.01em}
+.about .copy p+p{margin-top:18px}
+.about .copy b{font-weight:600;color:#fff}
+.about .mark{background:var(--amber);color:var(--ink);padding:0 .2em;border-radius:4px}
+.facts{display:flex;flex-direction:column;gap:14px}
+.fact{background:var(--bg);color:var(--fg,var(--ink));border-radius:14px;padding:16px 20px;transform:rotate(var(--r));transition:transform .4s var(--ease);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.fact:hover{transform:rotate(0) scale(1.04)}
+.fact small{display:block;font:12px var(--mono);opacity:.8}
+.fact b{display:block;font:800 24px/1.15 var(--disp);letter-spacing:-.01em;margin-top:2px}
+
+/* 03 tools */
+.tools{background:var(--surface)}
+.tools .head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:46px}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tool{position:relative;background:var(--canvas);border-radius:14px;padding:20px 18px 18px;min-height:148px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);transition:transform .4s var(--ease),box-shadow .4s}
+.tool:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 30px rgba(23,23,23,.1)}
+.tool .badge{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font:600 16px var(--sans);color:#fff}
+.tool b{font-weight:600;font-size:16px;display:block;margin-top:16px}
+.tool small{display:block;font-size:13.5px;color:var(--slate);line-height:1.4;margin-top:3px}
+
+/* 04 work: stacked chapter cards */
+.work .head{margin-bottom:50px;display:flex;justify-content:space-between;align-items:end;gap:20px}
+.stack{position:relative}
+.chap{position:sticky;top:84px;height:calc(100vh - 120px);max-height:720px;min-height:520px;border-radius:24px;overflow:hidden;margin-bottom:40px;text-decoration:none;display:block;transform-origin:50% 0;transition:transform .2s linear}
+.chap .in{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr}
+.chap .txt{padding:48px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.chap .no{font:12px var(--mono);opacity:.7;letter-spacing:.08em}
+.chap h3{margin:18px 0 14px}
+.chap .line{font-size:18px;line-height:1.5;max-width:30ch;opacity:.88}
+.chap .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chap .meta span{font:12px var(--mono);border:1px solid currentColor;border-radius:99px;padding:5px 11px;opacity:.85}
+.chap .go{display:inline-flex;align-items:center;gap:10px;font:500 16px var(--sans);margin-top:30px}
+.chap .go .arr{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease)}
+.chap .go .arr svg{width:18px}
+.chap:hover .go .arr{transform:translateX(6px) rotate(-45deg)}
+.chap .stat{font:600 15px var(--sans);opacity:.95}
+.chap .stat b{font:800 34px/1 var(--disp);display:block;letter-spacing:-.02em}
+.chap .vis{position:relative;overflow:hidden}
+
+/* card 1 Valueattics */
+.c-va{background:#070059;color:#F7F6F2}
+.c-va h3{font:700 clamp(40px,4.6vw,66px)/1 'Parkinsans';letter-spacing:-.02em}
+.c-va .go .arr{background:#FFBB00}.c-va .go .arr svg{stroke:#070059}
+.c-va .vis img{position:absolute;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .8s var(--ease)}
+.c-va .v1{width:62%;left:10%;top:10%;transform:rotate(-3deg)}
+.c-va .v2{width:38%;right:6%;top:42%;transform:rotate(5deg)}
+.c-va .v3{width:30%;left:18%;bottom:6%;transform:rotate(-7deg)}
+.c-va:hover .v1{transform:rotate(-1deg) translateY(-8px)}.c-va:hover .v2{transform:rotate(8deg) translateX(8px)}.c-va:hover .v3{transform:rotate(-10deg) translateY(6px)}
+.c-va .wave{position:absolute;right:40px;top:40px;width:70px;opacity:.9}
+
+/* card 2 3D */
+.c-3d{background:#1a1a1a;color:#F2F0EB}
+.c-3d h3{font:600 clamp(40px,4.6vw,66px)/1 'Clash Display',var(--disp);letter-spacing:-.01em}
+.c-3d .go .arr{background:#FFBB00}.c-3d .go .arr svg{stroke:#1a1a1a}
+.c-3d .vis{background:radial-gradient(60% 55% at 50% 55%,#3a3a3a,#1a1a1a 70%);display:grid;place-items:center;perspective:900px}
+.c-3d .trio{display:flex;gap:2vw;align-items:end}
+.c-3d .trio img{width:clamp(90px,10vw,150px);animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 26px 18px rgba(0,0,0,.45))}
+.c-3d .trio img:nth-child(2){width:clamp(120px,13vw,200px);animation-delay:-1.6s}
+.c-3d .trio img:nth-child(3){animation-delay:-3.2s}
+@keyframes sway{0%,100%{transform:rotateY(-22deg) translateY(0)}50%{transform:rotateY(22deg) translateY(-12px)}}
+
+/* card 3 Motor */
+.c-mo{background:#FFBB00;color:#111}
+.c-mo h3{font:900 clamp(46px,5.6vw,84px)/.9 'Archivo';font-stretch:70%;text-transform:uppercase;letter-spacing:-.01em}
+.c-mo .go .arr{background:#111}.c-mo .go .arr svg{stroke:#FFBB00}
+.c-mo .vis{display:flex;gap:12px;padding:0 12px;transform:rotate(7deg) scale(1.12);transform-origin:center}
+.c-mo .col{flex:1;display:flex;flex-direction:column;gap:12px;animation:up 38s linear infinite}
+.c-mo .col:nth-child(2){animation-direction:reverse;animation-duration:44s}
+.c-mo .col:nth-child(3){animation-duration:50s}
+.c-mo .col img{border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+@keyframes up{to{transform:translateY(-50%)}}
+
+/* card 4 Lakshya */
+.c-lk{background:#0B0B0B;color:#efe6d2}
+.c-lk h3{font:800 clamp(40px,4.6vw,66px)/1 'Bodoni Moda';letter-spacing:.02em}
+.c-lk .go .arr{background:#D4AF61}.c-lk .go .arr svg{stroke:#0B0B0B}
+.c-lk .vis{display:grid;place-items:center;background:radial-gradient(50% 50% at 50% 50%,#1d1a12,#0B0B0B 70%)}
+.c-lk .mark{font:800 clamp(44px,6vw,92px)/1 'Bodoni Moda';color:transparent;-webkit-text-stroke:1.5px #D4AF61;letter-spacing:.08em;position:relative;background:linear-gradient(100deg,transparent 30%,rgba(255,236,180,.9) 50%,transparent 70%) -200% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{60%,100%{background-position:200% 0}}
+.c-lk .eye{font:italic 500 20px 'Bodoni Moda';color:#D4AF61;text-align:center;margin-top:12px}
+.c-lk .soon{position:absolute;bottom:22px;right:24px;font:12px var(--mono);opacity:.6}
+
+.more{margin-top:90px}
+.more .row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:22px}
+.more figure{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.more figure img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
+.more figure:hover img{transform:scale(1.04)}
+.more figcaption{padding:14px 16px;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.more figcaption span{color:var(--slate);font:12px var(--mono);align-self:center}
+
+/* 05 process */
+.proc{background:var(--ink);color:var(--canvas)}
+.proc .kick{color:#9aa0a8}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px;counter-reset:s}
+.step{position:relative}
+.step .art{aspect-ratio:1;border-radius:14px;overflow:hidden;background:#262626;position:relative;transition:transform .5s var(--ease)}
+.step:hover .art{transform:translateY(-6px) rotate(var(--t,-1.5deg))}
+.step .art img{width:100%;height:100%;object-fit:cover}
+.step h3{font:600 19px var(--sans);margin-top:18px}
+.step h3::before{counter-increment:s;content:"0" counter(s);font:12px var(--mono);color:var(--amber);display:block;margin-bottom:6px}
+.step p{font-size:15px;color:#b8bcc2;line-height:1.5;margin-top:6px}
+.sticky-note{position:absolute;inset:14%;background:#FFE58A;color:#3d3112;transform:rotate(-4deg);padding:14px;font:600 22px/1.1 var(--hand);box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.routes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:14px}
+.routes div{border:1.5px solid #555;border-radius:8px;display:grid;place-items:center;font:600 20px var(--hand);color:#ddd;position:relative}
+.routes div.x::after{content:"";position:absolute;left:10%;right:10%;top:50%;height:2px;background:#EF6C63;transform:rotate(-20deg)}
+.routes div.ok{border-color:var(--amber);color:var(--amber)}
+
+/* 06 playground */
+.play .head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.strip{margin-top:46px;overflow:hidden;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip:active{cursor:grabbing}
+.track{display:flex;gap:16px;width:max-content;padding:20px 0}
+.track figure{height:280px;flex:none;border-radius:12px;overflow:hidden;transform:rotate(var(--r,0deg));transition:transform .4s var(--ease);background:#fff}
+.track figure:hover{transform:rotate(0) scale(1.03)}
+.track img{height:100%;width:auto;pointer-events:none}
+.track figure.dk{background:#1a1a1a;padding:26px}
+.track figure.dk img{height:100%}
+
+/* 07 experience */
+.exp-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:80px;margin-top:20px}
+.tl{border-left:1px solid var(--line);padding-left:30px;display:flex;flex-direction:column;gap:40px}
+.tl .item{position:relative}
+.tl .item::before{content:"";position:absolute;left:-36px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--canvas);border:2px solid var(--ink)}
+.tl .item.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(244,185,66,.25)}
+.tl .co{font:600 22px var(--sans)}
+.tl .when{font:12px var(--mono);color:var(--slate);margin-top:2px}
+.tl .roles{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.tl .role b{font-weight:600}
+.tl .role span{color:var(--slate);font:12px var(--mono);margin-left:8px}
+.tl .role p{color:#3a3d42;font-size:15.5px;margin-top:3px;max-width:58ch}
+.wins{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.win{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;transform:rotate(var(--r));transition:transform .4s var(--ease)}
+.win:hover{transform:rotate(0) translateY(-4px)}
+.win .ic{font-size:26px}
+.win b{display:block;font-weight:600;margin-top:10px}
+.win p{font-size:14px;color:var(--slate);margin-top:4px;line-height:1.45}
+.edu{margin-top:30px;padding:22px;border-radius:14px;background:var(--surface)}
+.edu b{font-weight:600}
+
+/* 08 say hi */
+.hi{padding:160px 0 60px;text-align:center;overflow:hidden}
+.hi .line{font:800 clamp(44px,6.6vw,108px)/.98 var(--disp);letter-spacing:-.035em}
+.hi .line em{font:italic 400 1.05em var(--serif)}
+.stickers{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:56px}
+.stk{display:grid;place-items:center;width:132px;height:132px;border-radius:50%;text-decoration:none;font:600 17px var(--sans);transform:rotate(var(--r));transition:transform .5s var(--ease);box-shadow:0 10px 22px rgba(23,23,23,.12)}
+.stk:hover{transform:rotate(0) scale(1.08)}
+.stk small{display:block;font:11px var(--mono);opacity:.75;margin-top:2px;text-align:center}
+.foot{margin-top:130px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:12px var(--mono);color:var(--slate);border-top:1px solid var(--line);padding-top:24px;text-align:left}
+.foot a{text-decoration:none}
+
+@media (max-width:1000px){
+  .about,.exp-grid{grid-template-columns:1fr;gap:50px}
+  .facts{flex-direction:row;flex-wrap:wrap}.fact{flex:1 1 200px}
+  .polaroid{max-width:300px}
+  .shelf{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .chap .in{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .chap .txt{padding:32px}
+  .chap .line{font-size:16px}
+  .wins,.more .row{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .nav{padding:0 18px}.nav .links a:not(.out){display:none}
+  .sec{padding:96px 0}
+  .shelf{grid-template-columns:repeat(2,1fr)}
+  .chap .go{margin-top:16px}.chap .stat{display:none}
+  .tools .head,.work .head,.play .head{flex-direction:column;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.dev,.role,.hero .cta{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="dm" href="#top" aria-label="Dnyaneshwari Mandape, home">D<i>m</i></a>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#playground">Playground</a>
+    <a href="#hi">Say hi</a>
+    <a class="out" href="/" target="_blank" rel="noopener">Product work ↗</a>
+  </div>
+</nav>
+
+<!-- 01 LANDING -->
+<header class="hero" id="top">
+  <div>
+    <p class="role">Graphic &amp; brand designer, Bengaluru</p>
+    <h1 class="name" id="name" aria-label="Dnyaneshwari">Dnyaneshwari</h1>
+    <div class="dev" lang="mr">ज्ञानेश्वरी</div>
+    <div class="cta"><a class="pill fill" href="#work">See the work</a><a class="pill" href="#hi">Say hi</a></div>
+  </div>
+  <div class="scroll">scroll <span>↓</span></div>
+</header>
+
+<!-- 02 ABOUT -->
+<section class="sec about-band" id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <div class="polaroid"><div class="ph">photo goes here</div><p>hi, it's me!</p></div>
+    </div>
+    <div class="copy rv" style="--d:.1s">
+      <div class="kick" style="margin-bottom:24px">About</div>
+      <p class="lede">I studied design at NSUT, joined <b>Digit Insurance</b> as an intern in January 2025, and <span class="mark">stayed.</span></p>
+      <p>Insurance sounds like a quiet place for a graphic designer. It wasn't. In under two years I built a brand from a blank page, gave 200-odd icons one light and one camera, set up an ad layout that's now running on Google, and dressed a summit for 1,000+ partners.</p>
+      <p>I like rules more than one-offs, and I like breaking them on purpose.</p>
+    </div>
+    <div class="facts rv" style="--d:.2s">
+      <div class="fact" style="--bg:#F4B942;--r:-4deg"><small>based in</small><b>Bengaluru</b></div>
+      <div class="fact" style="--bg:#4F7CFF;--fg:#fff;--r:3deg"><small>at Digit Insurance</small><b>Jan 2025 → now</b></div>
+      <div class="fact" style="--bg:#FAFAF8;--r:-2deg"><small>B.Des, Fashion Technology</small><b>NSUT ’25</b></div>
+      <div class="fact" style="--bg:#EF6C63;--fg:#fff;--r:5deg"><small>off-screen</small><b>Kabaddi gold</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 TOOLS -->
+<section class="sec tools">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big rv">What's on <em>my desk</em></h2>
+      <span class="hand rv">hover to see what<br>each one is for →</span>
+    </div>
+    <div class="shelf">
+      <div class="tool rv"><div class="badge" style="background:#FF9A00">Ai</div><div><b>Illustrator</b><small class="use">Logos, marks, the one-line wave</small></div></div>
+      <div class="tool rv" style="--d:.05s"><div class="badge" style="background:#31A8FF">Ps</div><div><b>Photoshop</b><small class="use">Ad heroes and retouching</small></div></div>
+      <div class="tool rv" style="--d:.1s"><div class="badge" style="background:#9999FF;color:#00005B">Ae</div><div><b>After Effects</b><small class="use">Icon loops and ad bumpers</small></div></div>
+      <div class="tool rv" style="--d:.15s"><div class="badge" style="background:#171717">Fi</div><div><b>Figma</b><small class="use">Master layouts and grids</small></div></div>
+      <div class="tool rv" style="--d:.2s"><div class="badge" style="background:#7E4DD2">Af</div><div><b>Affinity</b><small class="use">Print files and packaging</small></div></div>
+      <div class="tool rv"><div class="badge" style="background:#00C4CC">Ca</div><div><b>Canva</b><small class="use">Templates the team can edit</small></div></div>
+      <div class="tool rv" style="--d:.05s"><div class="badge" style="background:#111;color:#D7FF3A">Hf</div><div><b>Higgsfield AI</b><small class="use">3D renders and motion tests</small></div></div>
+      <div class="tool rv" style="--d:.1s"><div class="badge" style="background:#D97757">Cl</div><div><b>Claude</b><small class="use">Prompt pipeline for the icon family</small></div></div>
+      <div class="tool rv" style="--d:.15s"><div class="badge" style="background:#4285F4">St</div><div><b>Google Stitch</b><small class="use">Fast layout drafts</small></div></div>
+      <div class="tool rv" style="--d:.2s"><div class="badge" style="background:var(--amber);color:#171717">✎</div><div><b>Pen + paper</b><small class="use">Where every route starts</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 WORK -->
+<section class="sec work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="big rv">Four stories,<br><em>four voices</em></h2>
+      <p class="mono rv" style="max-width:30ch;color:var(--slate)">Each card is set in that brand's own type. Click one to read how it was made.</p>
+    </div>
+    <div class="stack">
+
+      <a class="chap c-va" href="valueattics.html">
+        <div class="in">
+          <div class="txt">
+            <div>
+              <div class="no">01 · BRAND IDENTITY · 2025</div>
+              <h3>Valueattics Re</h3>
+              <p class="line">A reinsurance start-up with no name on the door yet. I gave it a mark, a colour system, a website, merch and festive posts.</p>
+              <div class="meta"><span>logo</span><span>guidelines</span><span>web</span><span>merch</span></div>
+            </div>
+            <div>
+              <div class="stat"><b>One line</b>that never lifts off the page</div>
+              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+          </div>
+          <div class="vis">
+            <img class="v1" src="assets/va/va01.jpg" alt="Valueattics Re office wall graphic">
+            <img class="v2" src="assets/va/va09.jpg" alt="Valueattics festive post">
+            <img class="v3" src="assets/va/va19.jpg" alt="Valueattics jute bag">
+          </div>
+        </div>
+      </a>
+
+      <a class="chap c-3d" href="icons-3d.html">
+        <div class="in">
+          <div class="txt">
+            <div>
+              <div class="no">02 · 3D VISUAL LANGUAGE · 2025–26</div>
+              <h3>3D icons for Digit</h3>
+              <p class="line">Flat illustrations to 3D, with an AI pipeline so icon number 200 looks like it sat next to icon number 1.</p>
+              <div class="meta"><span>3D</span><span>AI workflow</span><span>motion</span><span>system</span></div>
+            </div>
+            <div>
+              <div class="stat"><b>+3.6%</b>widget CTR after rollout</div>
+              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+          </div>
+          <div class="vis">
+            <div class="trio">
+              <img src="assets/hero-icons/health-insurance.png" alt="3D health insurance icon">
+              <img src="assets/hero-icons/motor-insurance.png" alt="3D motor insurance icon">
+              <img src="assets/hero-icons/travel-insurance.png" alt="3D travel insurance icon">
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="chap c-mo" href="motor-ads.html">
+        <div class="in">
+          <div class="txt">
+            <div>
+              <div class="no">03 · PERFORMANCE AD SYSTEM · 2025</div>
+              <h3>One layout,<br>120+ ads</h3>
+              <p class="line">Bike and car insurance ads that fit every size Google asks for, without redrawing anything.</p>
+              <div class="meta"><span>campaign</span><span>ad system</span><span>A/B</span><span>Google Ads</span></div>
+            </div>
+            <div>
+              <div class="stat"><b>8</b>message angles, one grid</div>
+              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+          </div>
+          <div class="vis" id="moVis"></div>
+        </div>
+      </a>
+
+      <a class="chap c-lk" href="lakshya.html">
+        <div class="in">
+          <div class="txt">
+            <div>
+              <div class="no">04 · EVENT IDENTITY · 2025</div>
+              <h3>Lakshya ’25</h3>
+              <p class="line">Digit's partner summit. A name, a gold trophy, a stage and a kit for every guest.</p>
+              <div class="meta"><span>event</span><span>trophy</span><span>print</span><span>stage</span></div>
+            </div>
+            <div>
+              <div class="stat"><b>1,000+</b>partners in the room</div>
+              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+            </div>
+          </div>
+          <div class="vis">
+            <div><div class="mark">LAKSHYA</div><div class="eye">Eye of the Tiger</div></div>
+            <span class="soon">venue photos coming</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="more">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px">
+        <h3 style="font:600 26px var(--sans)">Outside the day job</h3>
+        <span class="hand">small studio,<br>same care</span>
+      </div>
+      <div class="row">
+        <figure class="rv"><img src="assets/home/rasotsav-14.jpg" alt="Rasotsav regional snack boxes"><figcaption>Rasotsav · regional snack packaging<span>college</span></figcaption></figure>
+        <figure class="rv" style="--d:.08s"><img src="assets/home/scinan-9.jpg" alt="Scinan identity on signage and cards"><figcaption>Scinan · identity<span>freelance</span></figcaption></figure>
+        <figure class="rv" style="--d:.16s"><img src="assets/home/rasotsav-9.jpg" alt="Rasotsav packaging detail"><figcaption>Rasotsav · box family<span>college</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PROCESS -->
+<section class="sec proc" id="process">
+  <div class="wrap">
+    <div class="kick rv">How I work</div>
+    <h2 class="big rv" style="margin-top:14px;max-width:16ch">Messy first, <em>tidy</em> by the end</h2>
+    <div class="steps">
+      <div class="step rv"><div class="art"><div class="sticky-note">what does the buyer need to feel?</div></div><h3>Read the brief twice</h3><p>Then ask the question nobody wrote down.</p></div>
+      <div class="step rv" style="--d:.06s;--t:1.5deg"><div class="art"><img src="assets/va/va04.jpg" alt="Valueattics icon set used as a moodboard tile"></div><h3>Moodboard</h3><p>Find the feeling before the font.</p></div>
+      <div class="step rv" style="--d:.12s"><div class="art"><div class="routes"><div class="x">A</div><div class="x">B</div><div class="ok">C ✓</div><div class="x">D</div></div></div><h3>Kill most routes</h3><p>Three or four ideas go up. One survives.</p></div>
+      <div class="step rv" style="--d:.18s;--t:1.5deg"><div class="art"><svg viewBox="0 0 200 200" role="img" aria-label="The Valueattics wave mark drawn on its construction grid" style="width:100%;height:100%;background:#070059">
+          <g stroke="#5DC0F9" stroke-opacity=".35" stroke-width=".6" fill="none">
+            <path d="M0 40H200M0 80H200M0 120H200M0 160H200M40 0V200M80 0V200M120 0V200M160 0V200"/>
+            <circle cx="100" cy="100" r="80"/><circle cx="71" cy="138" r="11"/><circle cx="131" cy="50" r="11"/>
+          </g>
+          <path d="M24 46 L66 128 Q74 144 82 128 L116 60 Q124 44 132 60 L176 160" fill="none" stroke="#FFBB00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></div><h3>Write the rules</h3><p>So the next 100 pieces don't need me.</p></div>
+      <div class="step rv" style="--d:.24s"><div class="art"><img src="assets/va/va01.jpg" alt="Valueattics office wall"></div><h3>Take it outside</h3><p>Walls, phones, stages, bags. If it breaks, back to step 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PLAYGROUND -->
+<section class="sec play" id="playground">
+  <div class="wrap head">
+    <h2 class="big rv">Play<em>ground</em></h2>
+    <span class="hand rv">drag me ←→</span>
+  </div>
+  <div class="strip" id="strip"><div class="track" id="track"></div></div>
+</section>
+
+<!-- 07 EXPERIENCE -->
+<section class="sec" id="experience" style="padding-top:60px">
+  <div class="wrap">
+    <h2 class="big rv">Where I've <em>been</em></h2>
+    <div class="exp-grid">
+      <div class="rv">
+        <p style="font-size:19px;color:#3a3d42;max-width:30ch">Two years at one company sounds short. At Digit it meant three titles, a lot of yellow, and a reinsurance brand on the side.</p>
+        <div class="edu"><div class="kick">Education</div><p style="margin-top:8px"><b>B.Des, Fashion Technology</b><br>Netaji Subhas University of Technology, Delhi · 2021–2025</p></div>
+      </div>
+      <div class="tl rv" style="--d:.1s">
+        <div class="item now">
+          <div class="co">Digit Insurance</div>
+          <div class="when">Bengaluru · Jan 2025 → now</div>
+          <div class="roles">
+            <div class="role"><b>Senior Associate Designer</b><span>Jul 2026 → now</span><p>Grew the 3D icon and asset system into the product, with the rewards unboxing that lifted redemption by 6.5%.</p></div>
+            <div class="role"><b>Associate Designer</b><span>Jul 2025 – Jun 2026</span><p>Built the Valueattics Re visual system and icon library, now on 5+ surfaces.</p></div>
+            <div class="role"><b>Design Intern</b><span>Jan – Jul 2025</span><p>Lakshya ’25 identity and collateral, 10+ festive and offer campaigns, RCS message templates.</p></div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="co">Between Boxes</div>
+          <div class="when">Gurugram · May – Jul 2024</div>
+          <div class="roles"><div class="role"><b>Product Design Intern</b><p>A template-driven catalogue that cut production time by about 35%, plus a wedding registry and gifting flow.</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wins">
+      <div class="win rv" style="--r:-1.5deg"><div class="ic">✦</div><b>Wall of Awesomeness</b><p>Digit Insurance, 2026. For bridging design and marketing.</p></div>
+      <div class="win rv" style="--r:1deg;--d:.06s"><div class="ic">◎</div><b>Award for Excellence</b><p>Placement coordinator at NSUT. 20+ recruiter drives for the 2024–25 batch.</p></div>
+      <div class="win rv" style="--r:-.5deg;--d:.12s"><div class="ic">🥇</div><b>Gold medallist, kabaddi</b><p>NSUT women's team. IIT Kanpur, DTU, IIT BHU.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 SAY HI -->
+<section class="hi" id="hi">
+  <div class="wrap">
+    <div class="kick rv">Say hi</div>
+    <p class="line rv" style="margin-top:20px">Got a brief?<br>Let's make it <em>worth looking&nbsp;at.</em></p>
+    <div class="stickers">
+      <a class="stk rv" style="--r:-8deg;background:var(--amber)" href="mailto:sydnyaneshwari@gmail.com"><span>Email<small>write to me</small></span></a>
+      <a class="stk rv" style="--r:6deg;background:#0A66C2;color:#fff;--d:.06s" href="https://www.linkedin.com/in/dnyaneshwari-mandape/" target="_blank" rel="noopener"><span>LinkedIn<small>connect</small></span></a>
+      <a class="stk rv" style="--r:-4deg;background:var(--ink);color:var(--canvas);--d:.12s" href="/assets/resume.pdf" target="_blank" rel="noopener"><span>Resume<small>PDF</small></span></a>
+      <a class="stk rv" style="--r:9deg;background:#fff;border:1px solid var(--line);--d:.18s" href="/" target="_blank" rel="noopener"><span>Product<small>work ↗</small></span></a>
+    </div>
+    <div class="foot">
+      <span>© Dnyaneshwari Mandape 2026 · sydnyaneshwari@gmail.com · made in Bengaluru</span>
+      <a href="#top">back to top ↑</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+
+  /* name: letters flip through typefaces, then settle into the mark */
+  const FONTS = ["800 1em 'Bricolage Grotesque'", "italic 400 1.1em 'Instrument Serif'", "600 .8em 'JetBrains Mono'",
+    "700 1.1em 'Caveat'", "700 .95em 'Parkinsans'", "800 .9em 'Bodoni Moda'", "900 1em 'Archivo'", "600 .95em 'Clash Display'"];
+  const FINAL = i => (i === 2 || i === 3) ? "italic 400 1.1em 'Instrument Serif'" : "800 1em 'Bricolage Grotesque'";
+  const nm = document.getElementById('name');
+  const NAME = nm.textContent.trim();
+  nm.innerHTML = [...NAME].map(c => `<i aria-hidden="true">${c}</i>`).join('');
+  const L = [...nm.children];
+  L.forEach((el, i) => el.style.font = FINAL(i));
+  function play() {
+    L.forEach((el, i) => {
+      const n = reduce ? 0 : 6 + i;
+      for (let s = 0; s < n; s++) setTimeout(() => el.style.font = FONTS[(s + i) % FONTS.length], s * 85);
+      setTimeout(() => el.style.font = FINAL(i), n * 85);
+    });
+    setTimeout(() => hero.classList.add('done'), reduce ? 0 : (6 + NAME.length) * 85 + 80);
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(play);
+
+  /* nav gets a background after the hero */
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    nav.classList.toggle('solid', scrollY > innerHeight * .6);
+    // stacked cards: the one underneath shrinks a little as the next slides over it
+    chaps.forEach((c, i) => {
+      const next = chaps[i + 1]; if (!next) return;
+      const r = next.getBoundingClientRect(), top = 84, h = c.offsetHeight;
+      const p = Math.min(1, Math.max(0, 1 - (r.top - top) / h));
+      c.style.transform = reduce ? '' : `scale(${1 - p * .06})`;
+      c.style.filter = `brightness(${1 - p * .25})`;
+    });
+  };
+  const chaps = [...document.querySelectorAll('.chap')];
+  addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  onScroll();
+
+  /* reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* motor card: two scrolling columns of live ads */
+  const mo = document.getElementById('moVis');
+  const pad = n => 'assets/ads/live-' + String(n).padStart(2, '0') + '.jpg';
+  [[1, 4, 7, 10, 13, 16, 19], [22, 26, 29, 32, 35, 38, 41], [44, 47, 50, 2, 5, 8, 11]].forEach(set => {
+    const col = document.createElement('div'); col.className = 'col';
+    const imgs = set.map(n => `<img src="${pad(n)}" alt="" loading="lazy">`).join('');
+    col.innerHTML = imgs + imgs; mo.appendChild(col);
+  });
+
+  /* playground strip: real pieces, draggable, slow auto-drift */
+  const items = [
+    ['assets/home/ad-44.jpg', 'Bike ad, ₹714', -2], ['assets/hero-icons/boat.png', '3D marine icon', 2, 1], ['assets/va/va10.jpg', 'Festive post', 1],
+    ['assets/home/rasotsav-7.jpg', 'Rasotsav', -1.5], ['assets/hero-icons/support.png', '3D support icon', -2, 1], ['assets/ads/live-12.jpg', 'Live ad', 2],
+    ['assets/va/va15.jpg', 'Valueattics merch', -1], ['assets/home/scinan-9.jpg', 'Scinan', 1.5], ['assets/hero-icons/money-coin.png', '3D coin icon', -1, 1],
+    ['assets/va/va05.jpg', 'Valueattics social', 2], ['assets/home/rasotsav-12.jpg', 'Rasotsav', -2], ['assets/ads/live-30.jpg', 'Live ad', 1],
+    ['assets/hero-icons/ivf-cover.png', '3D cover icon', 2, 1], ['assets/va/va17.jpg', 'Valueattics merch', -1.5]
+  ];
+  const track = document.getElementById('track');
+  const html = items.map(([s, a, r, dk]) => `<figure class="${dk ? 'dk' : ''}" style="--r:${r}deg"><img src="${s}" alt="${a}" loading="lazy"></figure>`).join('');
+  track.innerHTML = html + html;
+  const strip = document.getElementById('strip');
+  let x = 0, drag = null, v = reduce ? 0 : .35;
+  const loop = () => {
+    const half = track.scrollWidth / 2;
+    if (!drag) x -= v;
+    if (x < -half) x += half; if (x > 0) x -= half;
+    track.style.transform = `translateX(${x}px)`;
+    requestAnimationFrame(loop);
+  };
+  strip.addEventListener('pointerdown', e => { drag = { sx: e.clientX, x }; strip.setPointerCapture(e.pointerId); });
+  strip.addEventListener('pointermove', e => { if (drag) x = drag.x + (e.clientX - drag.sx); });
+  strip.addEventListener('pointerup', () => drag = null);
+  strip.addEventListener('pointercancel', () => drag = null);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

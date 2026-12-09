@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valueattics Re · Dnyaneshwari Mandape</title>
+<link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..800&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<style>
+:root{--navy:#070059;--navy2:#100a78;--amber:#FFBB00;--teal:#5ECAB7;--sky:#5DC0F9;--grass:#4FAC64;--coral:#ED6A62;--paper:#F7F6F2;--accent:#FFBB00;--brand:'Parkinsans',system-ui,sans-serif}
+body{background:var(--paper);color:var(--navy);font:17px/1.55 var(--brand)}
+.k{font:12px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+h2{font:700 clamp(36px,5vw,72px)/1 var(--brand);letter-spacing:-.025em}
+.say{font-size:19px;max-width:44ch;line-height:1.5}
+
+/* 1 cover */
+.cover{min-height:100vh;background:var(--navy);color:#fff;display:grid;place-items:center;position:relative;overflow:hidden;padding:90px 0 50px}
+.cover .in{text-align:center;position:relative}
+.cover svg.mark{width:min(30vw,220px);overflow:visible}
+.disc{transform-origin:100px 100px;transform:scale(0);animation:pop 1s var(--surf) .2s forwards}
+.wv{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.5s var(--surf) .8s forwards}
+@keyframes pop{to{transform:none}}@keyframes draw{to{stroke-dashoffset:0}}
+.word{font:500 clamp(48px,7.6vw,118px)/1 var(--brand);margin-top:28px;display:flex;justify-content:center;letter-spacing:-.01em}
+.word span{display:inline-block;white-space:pre;opacity:0;transform:translateY(.5em);animation:rise .9s var(--surf) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.fx{display:flex;gap:12px;align-items:center;justify-content:center;font:500 12px var(--brand);letter-spacing:.22em;margin-top:14px;opacity:0;animation:rise .8s var(--surf) 2.5s forwards}
+.fx i{height:1px;width:90px;background:#8f8ad8}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:56px;opacity:0;animation:rise .8s var(--surf) 2.9s forwards}
+.chips span{font:12px var(--mono);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 12px;color:#d9d6ff}
+.chips span b{color:var(--amber);font-weight:600}
+.cover .hand{position:absolute;color:var(--amber);right:-190px;top:30px;opacity:0;animation:rise .8s var(--surf) 3.2s forwards}
+
+/* 2 who + switch */
+.who{padding:130px 0 110px}
+.who-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+.stk{display:flex;flex-direction:column;gap:14px;margin-top:34px}
+.sticker{align-self:flex-start;font:600 20px/1.2 var(--brand);padding:12px 18px;border-radius:14px;box-shadow:0 10px 24px -14px rgba(7,0,89,.5)}
+.sticker:nth-child(1){background:var(--amber);transform:rotate(-2deg)}
+.sticker:nth-child(2){background:var(--navy);color:#fff;transform:rotate(1.5deg);margin-left:40px}
+.sticker:nth-child(3){background:#fff;border:2px solid var(--navy);transform:rotate(-1deg);margin-left:12px}
+.flip{position:relative;aspect-ratio:4/3.3;border-radius:22px;overflow:hidden;background:var(--navy)}
+.flip>*{position:absolute;inset:0;transition:opacity .6s var(--surf),transform .8s var(--surf)}
+.flip .ft{padding:30px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;color:#b7b3ee;font:12px/1.6 var(--brand)}
+.flip .ft i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.16)}
+.flip img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05)}
+.flip.fest img{opacity:1;transform:none}.flip.fest .ft{opacity:0}
+.sw2{display:inline-flex;margin-top:18px;border:2px solid var(--navy);border-radius:99px;padding:3px;font:600 14px var(--brand)}
+.sw2 button{font:inherit;border:0;background:none;color:var(--navy);padding:8px 18px;border-radius:99px;cursor:pointer}
+.sw2 button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+/* 3 the mark (pinned) */
+.mk{height:420vh;background:#fff}
+.mk .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center;max-width:1240px;margin:0 auto;padding:0 40px}
+.steps{position:relative;min-height:260px}
+.steps>div{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:.6s var(--surf)}
+.steps>div.on{opacity:1;transform:none}
+.steps p{font-size:19px;max-width:34ch;margin-top:14px}
+.dots{display:flex;gap:6px;margin-top:22px}.dots i{width:28px;height:4px;border-radius:2px;background:#d8d6ea;transition:.4s}.dots i.on{background:var(--navy)}
+.board{position:relative;aspect-ratio:1.15;border-radius:24px;background:var(--paper);overflow:hidden}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--surf),transform .9s var(--surf)}
+.layer.on{opacity:1}
+.l-mood{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:10px;padding:18px}
+.l-mood .slot{min-height:0;color:var(--navy);font-size:12px;transition:transform 1s var(--surf)}
+.layer.l-mood:not(.on) .slot{transform:rotate(var(--r)) translate(var(--x),var(--y))}
+.l-rough{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:26px;align-content:center;background:#fbfaf6}
+.l-rough .sk{aspect-ratio:1;border:1.5px solid #c9c6b8;border-radius:6px;display:grid;place-items:center}
+.l-rough svg{width:70%;stroke:#4a4a5a;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.l-routes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:34px;align-items:center}
+.route{background:#fff;border-radius:16px;aspect-ratio:.8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;font:12px var(--mono)}
+.route svg{width:62%}
+.route.x::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:4px;background:var(--coral);transform:rotate(-24deg);border-radius:2px}
+.route .hand{position:absolute;bottom:-38px;font-size:21px;color:var(--coral);white-space:nowrap}
+.route.ok{outline:3px solid var(--amber)}
+.l-final{display:grid;place-items:center;background:var(--navy)}
+.l-final svg{width:62%;overflow:visible}
+.l-final .g{stroke:#5DC0F9;stroke-width:.6;fill:none;opacity:.8}
+.l-final .hand{position:absolute;color:var(--amber);font-size:24px}
+
+/* 4 kit board */
+.kit{padding:130px 0}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:14px;margin-top:44px}
+.tile{border-radius:20px;overflow:hidden;position:relative;background:#fff}
+.tile .lbl{position:absolute;left:14px;top:12px;font:12px var(--mono);opacity:.7}
+.t-col{grid-column:span 7;grid-row:span 3;display:flex;gap:6px;padding:6px;background:#fff}
+.t-col div{flex:1;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;transition:flex .7s var(--surf);min-width:0}
+.t-col div.p{flex:2.4}
+.t-col div:hover{flex:3.4}
+.t-col b{font:600 16px var(--brand);white-space:nowrap}.t-col span{font:12px var(--mono);opacity:.8}
+.t-type{grid-column:span 5;grid-row:span 3;background:var(--amber);padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.t-type .aa{font:300 150px/0.85 var(--brand);transition:font-weight .5s var(--surf);cursor:default}
+.t-type:hover .aa{font-weight:800}
+.t-type small{font:12px var(--mono)}
+.t-icn{grid-column:span 5;grid-row:span 2;padding:40px 20px 18px;display:grid;place-items:center}
+.t-wave{grid-column:span 3;grid-row:span 2;background:var(--navy)}
+.t-wave .wb{position:absolute;inset:0;background-size:120px 90px;background-position:0 50%;background-repeat:repeat-x;animation:sl 8s linear infinite}
+@keyframes sl{to{background-position:120px 50%}}
+.t-lock{grid-column:span 4;grid-row:span 2;background:var(--navy);display:grid;place-items:center;padding:24px}
+.t-ill{grid-column:span 12;grid-row:span 3;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;background:#EEF4FF}
+.t-ill img{height:100%;width:100%;object-fit:cover;object-position:right center}
+.t-ill .say{padding:30px}
+
+/* 5 in use */
+.use{background:var(--navy);color:#fff;padding:130px 0 0;overflow:hidden}
+.use-grid{display:grid;grid-template-columns:330px 1fr;gap:60px;align-items:center;margin-top:50px}
+.phone{width:300px;aspect-ratio:9/18;border-radius:40px;background:#000;padding:11px;box-shadow:0 50px 80px -30px #000;transform:rotate(-4deg)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.phone .scr img.on{opacity:1}
+.browser{border-radius:14px;overflow:hidden;background:#fff;margin-right:-180px;box-shadow:0 40px 80px -30px #000}
+.browser .top{height:32px;background:#ececf1;display:flex;gap:6px;align-items:center;padding:0 12px}
+.browser .top i{width:10px;height:10px;border-radius:50%;background:#cfcfd6}
+.browser .top span{margin-left:10px;font:12px var(--mono);color:#666}
+.browser .vw{height:420px;overflow:hidden}
+.browser img{width:100%;transition:transform 7s ease-in-out}
+.browser:hover img{transform:translateY(calc(-100% + 420px))}
+.use .hand{color:var(--amber)}
+.strip{margin-top:90px;background:#fff;padding:22px 0;overflow:hidden}
+.strip .rail{display:flex;gap:18px;width:max-content;animation:mq 30s linear infinite}
+.strip img{height:110px;width:auto}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* 6 in hand + world */
+.hand-s{padding:140px 0 60px}
+.scatter{position:relative;height:640px;margin-top:30px}
+.scatter figure{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 18px 40px -20px rgba(7,0,89,.45);transition:transform .7s var(--surf);transform:rotate(var(--r))}
+.scatter figure:hover{transform:rotate(0) scale(1.04);z-index:9}
+.scatter img{width:100%;height:100%;object-fit:cover}
+.scatter figcaption{position:absolute;bottom:7px;left:12px;font:500 19px var(--hand);color:#444}
+.world{position:relative;height:110vh;overflow:hidden;background:#111}
+.world img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.world .cap{position:absolute;left:40px;bottom:50px;color:#fff;max-width:560px}
+.world .cap h2{text-shadow:0 2px 30px rgba(0,0,0,.6)}
+
+/* 7 outcome */
+.out{padding:130px 0}
+.three{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;margin-top:30px;font:700 clamp(40px,6vw,88px)/1 var(--brand);letter-spacing:-.03em}
+.three span:nth-child(2){color:var(--amber);-webkit-text-stroke:2px var(--navy)}
+.three small{display:block;font:13px var(--mono);letter-spacing:0;font-weight:400;opacity:.7;margin-top:6px}
+.quote{margin-top:70px;color:#3a3570}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 34px;border-radius:22px;background:#1d1d1d;color:#fff;text-decoration:none}
+.next b{font:700 clamp(26px,3vw,40px) var(--brand)}
+.next span.a{font-size:38px;transition:transform .5s var(--surf)}.next:hover span.a{transform:translateX(10px)}
+
+@media(max-width:900px){.who-grid,.use-grid,.mk .pin{grid-template-columns:1fr}.mk .pin{gap:20px;padding:70px 20px 20px}.bento>*{grid-column:span 12!important}.browser{margin-right:0}.cover .hand{display:none}.scatter{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}.scatter figure{position:relative;inset:auto!important;width:auto!important;height:200px!important}}
+</style>
+</head>
+<body class="">
+<div class="cprog"></div>
+<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html" aria-current="page">01 Valueattics</a><a href="icons-3d.html">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a></nav><span class="sp"></span><button id="tgl" aria-pressed="false">notes: off</button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="disc"><circle cx="100" cy="100" r="100"/></clipPath>
+  <path id="wpath" d="M4 26 L60 138 Q71 158 82 138 L120 50 Q131 28 142 50 L196 182"/>
+</defs></svg>
+
+<!-- 1 COVER -->
+<header class="cover">
+  <div class="in">
+    <svg class="mark" viewBox="0 0 200 200" role="img" aria-label="Valueattics Re mark">
+      <circle class="disc" cx="100" cy="100" r="100" fill="#FFBB00"/>
+      <use class="wv" href="#wpath" clip-path="url(#disc)" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="hand">one line. it never lifts.
+      <svg width="90" height="60" style="left:-80px;top:20px"><path d="M85 8 C 50 10, 20 25, 6 52" fill="none" stroke="#FFBB00" stroke-width="2.2" stroke-linecap="round"/><path d="M2 42 L6 53 L16 47" fill="none" stroke="#FFBB00" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <div class="word" id="word" aria-label="Valueattics Re">Valueattics Re</div>
+    <div class="fx"><i></i>A FAIRFAX COMPANY<i></i></div>
+    <div class="chips"><span><b>Brand identity</b> from scratch</span><span>Sole designer</span><span>Web · print · social · merch</span><span>Live at valueattics.com</span></div>
+    <div class="ann dk" style="margin:34px auto 0;text-align:left"><b>MOTION 1 of 4 · the opener.</b> Disc pops, the stroke draws, letters ripple up on a sine-curve delay. 3.2s, scroll skips it. The handwritten note fades in last. Every page in the portfolio opens with the brand's own signature move.</div>
+  </div>
+</header>
+
+<!-- 2 WHO + SWITCH -->
+<section class="who">
+  <div class="wrap who-grid">
+    <div>
+      <p class="k rv">01 · The brief</p>
+      <h2 class="rv">Their buyers read fine print for a living.</h2>
+      <div class="stk rv">
+        <span class="sticker">India's first private reinsurer</span>
+        <span class="sticker">Backed by Fairfax</span>
+        <span class="sticker">Sells to insurers, brokers, regulators</span>
+      </div>
+      <p class="say rv" style="margin-top:34px">So it had to look trusted on day one. But it was a brand-new company that wanted to feel quick, and it still wanted a Diwali post.</p>
+    </div>
+    <div class="rv">
+      <div class="flip" id="flip">
+        <div class="ft"><i style="width:30%"></i><i style="width:92%"></i><i style="width:80%"></i><i style="width:64%"></i>IRDAI Reg. No. · CIN · Registered office · Disclaimer</div>
+        <img src="assets/va/va10.jpg" alt="Festive posts: Diwali, harvest, first anniversary">
+      </div>
+      <div class="sw2" role="group" aria-label="Show the serious or festive end"><button aria-pressed="true" data-m="0">the serious end</button><button aria-pressed="false" data-m="1">the festive end</button></div>
+      <p class="hand" style="color:#5a54a8;margin:18px 0 0 10px;font-size:24px">same brand has to do both ↑</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="ann"><b>INTERACTION.</b> The switch flips one frame between the regulatory footer and a festive post. The problem is felt, not explained. Auto-flips once when it enters view.</div></div>
+</section>
+
+<!-- 3 THE MARK (pinned, 4 steps) -->
+<section class="mk" id="mk">
+  <div class="pin">
+    <div>
+      <p class="k">02 · Finding the mark</p>
+      <div class="steps" id="steps">
+        <div class="on"><h2>It started with water.</h2><p>Reinsurers take the shock so insurers can keep moving. I collected things that are calm and moving at once: surfers, tides, deep-sea blue.</p></div>
+        <div><h2>Then forty thumbnails.</h2><p>V for Value came first. The question was what to do with it: shield it, ring it, or let it move.</p></div>
+        <div><h2>Two looked like a bank.</h2><p>The shield was safe and forgettable. The rings were calm but said nothing about speed. Both went.</p></div>
+        <div><h2>One stroke stayed.</h2><p>A V that turns into a wave, never lifting off the page. Thicker for small sizes, allowed to break the circle so it feels in motion.</p></div>
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="board" id="board">
+      <div class="layer l-mood on">
+        <div class="slot" style="grid-column:span 2;grid-row:span 2;--r:-8deg;--x:-30px;--y:20px"><span><b>surfer mid-turn</b>photo ref</span></div>
+        <div class="slot" style="--r:6deg;--x:20px;--y:-20px"><span><b>wave section</b></span></div>
+        <div class="slot" style="background:#070059;color:#fff;--r:-5deg;--x:30px;--y:10px"><span><b>deep navy</b></span></div>
+        <div class="slot" style="--r:9deg;--x:-10px;--y:30px"><span><b>single-line marks</b></span></div>
+        <div class="slot" style="background:#FFBB00;--r:-6deg;--x:10px;--y:-10px"><span><b>amber sun</b></span></div>
+        <div class="slot" style="grid-column:span 2;--r:4deg;--x:-20px;--y:20px"><span><b>diya, rangoli, warmth</b></span></div>
+        <div class="slot" style="grid-column:span 2;--r:-3deg;--x:25px;--y:15px"><span><b>geometric sans specimens</b></span></div>
+      </div>
+      <div class="layer l-rough">
+        <div class="sk"><svg viewBox="0 0 60 60"><path d="M10 12 L28 48 L50 10"/></svg></div>
+        <div class="sk"><svg viewBox="0 0 60 60"><path d="M30 6 L52 14 L48 38 Q40 52 30 56 Q20 52 12 38 L8 14 Z"/><path d="M20 20 L30 40 L40 20"/></svg></div>
+        <div class="sk"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="22"/><circle cx="30" cy="30" r="13"/><path d="M20 22 L30 40 L40 22"/></svg></div>
+        <div class="sk"><svg viewBox="0 0 60 60"><path d="M6 14 L20 46 Q24 52 28 46 L36 20 Q40 12 44 20 L54 50"/></svg></div>
+        <div class="sk"><svg viewBox="0 0 60 60"><path d="M8 40 Q18 20 30 40 T52 40"/><path d="M16 14 L30 36 L44 14"/></svg></div>
+        <div class="sk"><svg viewBox="0 0 60 60"><path d="M12 12 L24 48 L36 12 M36 12 L48 48"/></svg></div>
+        <div class="sk"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><path d="M10 18 L24 44 Q28 50 32 44 L40 22 Q43 16 46 22 L54 40"/></svg></div>
+        <div class="sk"><svg viewBox="0 0 60 60"><path d="M14 10 Q30 60 46 10"/><path d="M8 50 Q30 40 52 50"/></svg></div>
+      </div>
+      <div class="layer l-routes">
+        <div class="route x"><svg viewBox="0 0 60 60"><path d="M30 4 L54 12 L50 38 Q42 54 30 58 Q18 54 10 38 L6 12 Z" fill="#070059"/><path d="M19 20 L30 40 L41 20" stroke="#FFBB00" stroke-width="5" fill="none" stroke-linecap="round"/></svg>A · shield<span class="hand">every bank ever</span></div>
+        <div class="route x"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#070059" stroke-width="5"/><circle cx="30" cy="30" r="15" fill="none" stroke="#5DC0F9" stroke-width="5"/></svg>B · tide rings<span class="hand">too sleepy</span></div>
+        <div class="route ok"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#FFBB00"/><use href="#wpath" clip-path="url(#disc)" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>C · one stroke<span class="hand" style="color:#070059">this one ✓</span></div>
+      </div>
+      <div class="layer l-final">
+        <svg viewBox="-30 -30 260 260">
+          <g class="g"><circle cx="100" cy="100" r="100"/><circle cx="100" cy="100" r="50"/><line x1="-30" y1="100" x2="230" y2="100"/><line x1="100" y1="-30" x2="100" y2="230"/><circle cx="71" cy="141" r="11"/><circle cx="131" cy="41" r="11"/><line x1="4" y1="26" x2="60" y2="138"/><line x1="142" y1="50" x2="196" y2="182"/></g>
+          <circle cx="100" cy="100" r="100" fill="#FFBB00"/>
+          <use id="fw" href="#wpath" clip-path="url(#disc)" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="hand" style="left:6%;top:10%">breaks the edge = motion</span>
+        <span class="hand" style="right:6%;bottom:10%">same radius at both bends</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><div class="ann"><b>MOTION 2 of 4 · pinned story, 4 steps.</b> The board stays still while you scroll: moodboard tiles start scattered and snap into a grid, then pencil roughs, then two routes get struck through with a handwritten reason, then the final mark draws itself on its construction grid. Three old sections in one screen.<br><b>RE-ENGINEER:</b> real moodboard images, scans of your pencil roughs (15 min of sketching), routes A/B rebuilt in vector, construction grid traced from the .ai. <b>CONFIRM:</b> did you design the mark? If you extended it, steps 2–3 become "cleaning up the mark".</div></div>
+
+<!-- 4 KIT BOARD -->
+<section class="kit">
+  <div class="wrap">
+    <p class="k rv">03 · The kit</p>
+    <h2 class="rv">Everything on one page.</h2>
+    <div class="bento">
+      <div class="tile t-col rv">
+        <div class="p" style="background:#070059;color:#fff"><b>Neon Blue</b><span>#070059 · the institution</span></div>
+        <div class="p" style="background:#FFBB00"><b>Amber</b><span>#FFBB00 · the spark</span></div>
+        <div style="background:#5ECAB7"><b>Teal</b><span>#5ECAB7</span></div>
+        <div style="background:#5DC0F9"><b>Sky</b><span>#5DC0F9</span></div>
+        <div style="background:#4FAC64"><b>Grass</b><span>#4FAC64</span></div>
+        <div style="background:#ED6A62"><b>Coral</b><span>#ED6A62</span></div>
+      </div>
+      <div class="tile t-type rv" style="--d:.1s"><span class="lbl">type · hover me</span><span class="aa" aria-hidden="true">Aa</span><small>Parkinsans, 300 to 800. Round enough to sit next to the mark, even enough for a policy wording.</small></div>
+      <div class="tile t-icn rv"><span class="lbl">icons</span><img src="assets/va/va04.jpg" alt="Capability icons"></div>
+      <div class="tile t-wave rv" style="--d:.1s"><span class="lbl" style="color:#fff">the wave, as a pattern</span><div class="wb" id="wb"></div></div>
+      <div class="tile t-lock rv" style="--d:.2s"><img src="assets/va/va03.png" alt="Horizontal lockup"></div>
+      <div class="tile t-ill rv"><img src="assets/va/va06.jpg" alt="Illustration cast with the surfer"><div class="say"><span class="k">illustration</span><p style="margin-top:8px">Reinsurance copy is heavy, so I gave it a cast. The surfer stuck: he became the website hero and, later, a whole office wall.</p></div></div>
+    </div>
+    <div class="ann"><b>LAYOUT.</b> One uneven board instead of four sections, like a page torn from the guideline. Only small interactions: colours widen on hover, "Aa" goes from Light to ExtraBold, the wave slides. <b>NEED:</b> icons and lockups as SVG from the .ai (current ones are soft).</div>
+  </div>
+</section>
+
+<!-- 5 IN USE -->
+<section class="use">
+  <div class="wrap">
+    <p class="k rv">04 · In use</p>
+    <h2 class="rv">From a homepage to a Holi post.</h2>
+    <div class="use-grid">
+      <div class="phone rv"><div class="scr" id="feed"><img class="on" src="assets/va/va08.jpg" alt="Republic Day post"><img src="assets/va/va09.jpg" alt="Holi post"><img src="assets/va/va10.jpg" alt="Diwali and anniversary posts"></div></div>
+      <div>
+        <div class="browser rv" style="--d:.15s"><div class="top"><i></i><i></i><i></i><span>valueattics.com</span></div><div class="vw"><img src="assets/va/va07.jpg" alt="Valueattics Re homepage"></div></div>
+        <p class="hand" style="margin:22px 0 0 20px">hover → the site scrolls itself</p>
+        <p class="say" style="margin-top:20px;color:#cfcbff">The site opens with the surfer and gets more factual as you go down, ending at the regulatory footer. Posts follow one header and one type scale, so a new festival takes an hour, not a day.</p>
+      </div>
+    </div>
+  </div>
+  <div class="strip" aria-label="Proof-point banner system"><div class="rail"><img src="assets/va/va05.jpg" alt=""><img src="assets/va/va11.jpg" alt=""><img src="assets/va/va05.jpg" alt=""><img src="assets/va/va11.jpg" alt=""></div></div>
+  <div class="wrap"><div class="ann dk" style="margin:20px 0 40px"><b>MOTION 3 of 4.</b> The phone cycles posts every 2.5s, the browser scrolls the full homepage on hover, and a banner + sticker strip slides along the bottom edge like a ticker. The browser is deliberately cropped off the right edge. <b>SWAP:</b> fresh capture of the live site, plus the posts as seen in the LinkedIn feed.</div></div>
+</section>
+
+<!-- 6 IN HAND + WORLD -->
+<section class="hand-s">
+  <div class="wrap">
+    <p class="k rv">05 · In hand</p>
+    <h2 class="rv">Paper, cotton, ceramic, jute.</h2>
+    <div class="scatter">
+      <figure style="left:0;top:20px;width:360px;height:260px;--r:-4deg"><img src="assets/va/va15.jpg" alt="Business cards"><figcaption>cards</figcaption></figure>
+      <figure style="left:300px;top:200px;width:340px;height:250px;--r:3deg"><img src="assets/va/va16.jpg" alt="Letterhead and envelope"><figcaption>letterhead</figcaption></figure>
+      <figure style="left:640px;top:0;width:270px;height:280px;--r:5deg"><img src="assets/va/va14.jpg" alt="ID card and lanyard"><figcaption>ID + lanyard</figcaption></figure>
+      <figure style="left:900px;top:150px;width:260px;height:270px;--r:-3deg"><img src="assets/va/va19.jpg" alt="Jute bag"><figcaption>jute bag</figcaption></figure>
+      <figure style="left:60px;top:330px;width:240px;height:230px;--r:2deg"><img src="assets/va/va17.jpg" alt="Mug"><figcaption>mug</figcaption></figure>
+      <figure style="left:640px;top:330px;width:280px;height:250px;--r:-5deg"><img src="assets/va/va12.jpg" alt="Desk calendar"><figcaption>calendar</figcaption></figure>
+      <figure style="left:960px;top:420px;width:220px;height:200px;--r:4deg"><img src="assets/va/va18.jpg" alt="Polo shirt"><figcaption>polo</figcaption></figure>
+    </div>
+    <div class="ann"><b>LAYOUT.</b> Prints scattered on a table, tilted, overlapping, with handwritten labels. Hover straightens one. Feels like the pieces were laid out by hand, not dropped in a grid. <b>NEED:</b> 2× exports from the PSDs.</div>
+  </div>
+</section>
+<div class="world" id="world">
+  <img id="wimg" src="assets/va/va01.jpg" alt="The surfer illustration as a wall graphic in the Valueattics Re office">
+  <div class="cap"><p class="k" style="color:#fff">06 · In the world</p><h2>Then it went on the wall.</h2><div class="ann dk"><b>MOTION 4 of 4 · slow parallax.</b> The only real photo so far, and it is 917px. Reshoot in daylight: one straight on, one with a person for scale.</div></div>
+</div>
+
+<!-- 7 OUTCOME -->
+<section class="out">
+  <div class="wrap">
+    <p class="k rv">07 · Where it landed</p>
+    <div class="three rv"><span>Live<small>valueattics.com runs on it</small></span><span>5+<small>surfaces from one kit</small></span><span>Templated<small>others can make the posts</small></span></div>
+    <p class="hand quote rv" style="font-size:38px;transform:rotate(-1.5deg)">This is where I stopped designing posts and started designing a system.</p>
+    <div class="ann"><b>RED LINE.</b> Only numbers we can prove. Add more if you have them (posts shipped, templates made).</div>
+    <a class="next" href="icons-3d.html"><span><span class="k" style="color:#fff">next · 02</span><br><b>3D icon family</b></span><span class="a">→</span></a>
+  </div>
+</section>
+
+<script src="case.js"></script>
+<script>
+(()=>{
+  // wordmark ripple
+  const w=document.getElementById('word'),t=w.textContent;w.textContent='';
+  [...t].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.setAttribute('aria-hidden','true');s.style.animationDelay=(1.4+i*.05+Math.sin(i*.9)*.08).toFixed(2)+'s';w.appendChild(s)});
+  // serious/festive switch, auto-flips once
+  const flip=document.getElementById('flip'),bs=document.querySelectorAll('.sw2 button');
+  const set=m=>{flip.classList.toggle('fest',m==1);bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))};
+  bs.forEach(b=>b.onclick=()=>set(b.dataset.m));
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){setTimeout(()=>set(1),1400);o.disconnect()}},{threshold:.6}).observe(flip);
+  // pinned mark story
+  const mk=document.getElementById('mk'),steps=[...document.querySelectorAll('#steps>div')],dots=[...document.querySelectorAll('#dots i')],layers=[...document.querySelectorAll('.layer')];
+  const fw=document.getElementById('fw');const L=290;fw.style.strokeDasharray=L;
+  window.caseScroll.push(()=>{
+    const p=pinProgress(mk);const i=Math.min(3,Math.floor(p*4.2));
+    steps.forEach((s,j)=>s.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j<=i));layers.forEach((l,j)=>l.classList.toggle('on',j===i));
+    const fp=Math.min(1,Math.max(0,(p-.72)/.2));fw.style.strokeDashoffset=reduceMotion?0:L*(1-fp);
+    const wr=document.getElementById('world').getBoundingClientRect();
+    if(!reduceMotion&&wr.top<innerHeight&&wr.bottom>0)document.getElementById('wimg').style.transform=`translateY(${wr.top/innerHeight*-7}%)`;
+  });
+  // wave tile
+  const ws=`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90'><path d='M-5 20 L20 70 Q25 80 30 70 L55 20 Q60 10 65 20 L90 70 Q95 80 100 70 L125 20' fill='none' stroke='%23FFBB00' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
+  document.getElementById('wb').style.backgroundImage=`url("data:image/svg+xml;utf8,${ws}")`;
+  // feed
+  const im=[...document.querySelectorAll('#feed img')];let k=0;
+  if(!reduceMotion)setInterval(()=>{im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on')},2500);
+})();
+</script>
+</body>
+</html>
