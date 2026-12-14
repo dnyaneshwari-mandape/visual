@@ -108,65 +108,34 @@ h2.big em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em}
 /* 04 work: stacked chapter cards */
 .work .head{margin-bottom:50px;display:flex;justify-content:space-between;align-items:end;gap:20px}
 .stack{position:relative}
-.chap{position:sticky;top:84px;height:calc(100vh - 120px);max-height:720px;min-height:520px;border-radius:24px;overflow:hidden;margin-bottom:40px;text-decoration:none;display:block;transform-origin:50% 0;transition:transform .2s linear}
-.chap .in{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.15fr}
-.chap .txt{padding:48px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
-.chap .no{font:12px var(--mono);opacity:.7;letter-spacing:.08em}
-.chap h3{margin:18px 0 14px}
-.chap .line{font-size:18px;line-height:1.5;max-width:30ch;opacity:.88}
-.chap .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chap{position:sticky;top:84px;width:min(100%,calc((100vh - 190px)*16/9));margin:0 auto 40px;border-radius:24px;overflow:hidden;text-decoration:none;display:block;transform-origin:50% 0;transition:transform .2s linear}
+.chap .meta{display:flex;flex-wrap:wrap;gap:8px}
 .chap .meta span{font:12px var(--mono);border:1px solid currentColor;border-radius:99px;padding:5px 11px;opacity:.85}
-.chap .go{display:inline-flex;align-items:center;gap:10px;font:500 16px var(--sans);margin-top:30px}
-.chap .go .arr{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease)}
+.chap .go{display:inline-flex;align-items:center;gap:12px;font:500 16px var(--sans)}
+.chap .go .arr{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:currentColor;transition:transform .4s var(--ease)}
 .chap .go .arr svg{width:18px}
 .chap:hover .go .arr{transform:translateX(6px) rotate(-45deg)}
-.chap .stat{font:600 15px var(--sans);opacity:.95}
-.chap .stat b{font:800 34px/1 var(--disp);display:block;letter-spacing:-.02em}
-.chap .vis{position:relative;overflow:hidden}
+.chap .vis{display:block;overflow:hidden;line-height:0}
+.chap .vis img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .9s var(--ease)}
+.chap:hover .vis img{transform:scale(1.025)}
+.chap .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;padding:18px 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* card 1 Valueattics */
 .c-va{background:#070059;color:#F7F6F2}
-.c-va h3{font:700 clamp(40px,4.6vw,66px)/1 'Parkinsans';letter-spacing:-.02em}
 .c-va .go .arr{background:#FFBB00}.c-va .go .arr svg{stroke:#070059}
-.c-va .vis img{position:absolute;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .8s var(--ease)}
-.c-va .v1{width:62%;left:10%;top:10%;transform:rotate(-3deg)}
-.c-va .v2{width:38%;right:6%;top:42%;transform:rotate(5deg)}
-.c-va .v3{width:30%;left:18%;bottom:6%;transform:rotate(-7deg)}
-.c-va:hover .v1{transform:rotate(-1deg) translateY(-8px)}.c-va:hover .v2{transform:rotate(8deg) translateX(8px)}.c-va:hover .v3{transform:rotate(-10deg) translateY(6px)}
-.c-va .wave{position:absolute;right:40px;top:40px;width:70px;opacity:.9}
 
 /* card 2 3D */
 .c-3d{background:#1a1a1a;color:#F2F0EB}
-.c-3d h3{font:600 clamp(40px,4.6vw,66px)/1 'Clash Display',var(--disp);letter-spacing:-.01em}
 .c-3d .go .arr{background:#FFBB00}.c-3d .go .arr svg{stroke:#1a1a1a}
-.c-3d .vis{background:radial-gradient(60% 55% at 50% 55%,#3a3a3a,#1a1a1a 70%);display:grid;place-items:center;perspective:900px}
-.c-3d .trio{display:flex;gap:2vw;align-items:end}
-.c-3d .trio img{width:clamp(90px,10vw,150px);animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 26px 18px rgba(0,0,0,.45))}
-.c-3d .trio img:nth-child(2){width:clamp(120px,13vw,200px);animation-delay:-1.6s}
-.c-3d .trio img:nth-child(3){animation-delay:-3.2s}
-@keyframes sway{0%,100%{transform:rotateY(-22deg) translateY(0)}50%{transform:rotateY(22deg) translateY(-12px)}}
 
 /* card 3 Motor */
 .c-mo{background:#FFBB00;color:#111}
-.c-mo h3{font:900 clamp(46px,5.6vw,84px)/.9 'Archivo';font-stretch:70%;text-transform:uppercase;letter-spacing:-.01em}
 .c-mo .go .arr{background:#111}.c-mo .go .arr svg{stroke:#FFBB00}
-.c-mo .vis{display:flex;gap:12px;padding:0 12px;transform:rotate(7deg) scale(1.12);transform-origin:center}
-.c-mo .col{flex:1;display:flex;flex-direction:column;gap:12px;animation:up 38s linear infinite}
-.c-mo .col:nth-child(2){animation-direction:reverse;animation-duration:44s}
-.c-mo .col:nth-child(3){animation-duration:50s}
-.c-mo .col img{border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
-@keyframes up{to{transform:translateY(-50%)}}
 
 /* card 4 Lakshya */
 .c-lk{background:#0B0B0B;color:#efe6d2}
-.c-lk h3{font:800 clamp(40px,4.6vw,66px)/1 'Bodoni Moda';letter-spacing:.02em}
 .c-lk .go .arr{background:#D4AF61}.c-lk .go .arr svg{stroke:#0B0B0B}
-.c-lk .vis{background:radial-gradient(55% 55% at 50% 55%,#2a2416,#0B0B0B 72%)}
-.c-lk .vis img{position:absolute;border-radius:10px;box-shadow:0 22px 44px rgba(0,0,0,.55);transition:transform .8s var(--ease)}
-.c-lk .l1{width:44%;left:8%;top:12%;transform:rotate(-4deg)}
-.c-lk .l2{width:30%;right:8%;top:8%;transform:rotate(5deg)}
-.c-lk .l3{width:26%;left:37%;bottom:6%;transform:rotate(2deg)}
-.c-lk:hover .l1{transform:rotate(-2deg) translateY(-8px)}.c-lk:hover .l2{transform:rotate(8deg) translateX(6px)}.c-lk:hover .l3{transform:rotate(0) translateY(6px)}
 
 /* three more stories under the stacked four */
 .also{margin-top:70px}
@@ -226,18 +195,25 @@ h2.big em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em}
   .facts{flex-direction:row;flex-wrap:wrap}.fact{flex:1 1 200px}
   .polaroid{max-width:190px}
   .steps{grid-template-columns:repeat(2,1fr)}
-  .chap .in{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .chap .txt{padding:32px}
   .hero{padding-bottom:70px}
   .pins{position:static;z-index:auto;display:flex;gap:12px;justify-content:center;align-items:center;margin-top:40px;pointer-events:auto}
   .pin{position:static;width:auto!important;flex:0 1 96px}
   .pin.hide-s{display:none}
   .pin span{display:none}
   .scroll{display:none}
-  .chap .line{font-size:16px}
   .more .row,.also .row3{grid-template-columns:1fr}
 }
 @media (max-width:720px){
+  .chap .vis img{aspect-ratio:4/5}
+  .chap .bar{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px;padding:12px 16px 12px}
+  .chap .meta{flex-wrap:nowrap;gap:6px}
+  .chap .meta span{font-size:11px;padding:3px 9px;white-space:nowrap}
+  .chap .go{width:100%;justify-content:space-between;font-size:15px}
+  .chap .go .arr{width:34px;height:34px}.chap .go .arr svg{width:15px}
+}
+@media (max-width:359px){
+  .chap .meta{flex-wrap:wrap;gap:4px}
+  .chap .meta span{font-size:10px;padding:3px 7px}
   .wrap{padding:0 20px}
   .nav{padding:0 18px}
   .burger{display:grid;margin-left:auto;width:44px;height:44px;border:0;background:none;place-content:center;gap:7px;cursor:pointer;position:relative;z-index:2}
@@ -250,7 +226,7 @@ h2.big em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em}
   .nav .links a{font:700 clamp(40px,12vw,56px)/1.15 var(--disp);color:var(--ink);letter-spacing:-.02em}
   .nav .links .out{font:500 16px var(--sans);align-self:flex-start;margin:22px 0 0;padding:10px 18px}
   .sec{padding:96px 0}
-  .chap .go{margin-top:16px}.chap .stat{display:none}
+
   .work .head{flex-direction:column;align-items:start}
   .rail{padding:16px 20px 12px;margin:0 -20px}
   .rail figure img{height:220px}.rail figure.wide img{height:150px}
@@ -643,88 +619,50 @@ html.hlx-on .about-one{border-radius:0;box-shadow:none;background-color:#121214;
     <div class="stack">
 
       <a class="chap c-va" href="valueattics.html">
-        <div class="in">
-          <div class="txt">
-            <div>
-              <div class="no">01 · BRAND IDENTITY · 2025</div>
-              <h3>Valueattics Re</h3>
-              <p class="line">A reinsurance start-up with no name on the door yet. I gave it a mark, a colour system, a website, merch and festive posts.</p>
-              <div class="meta"><span>logo</span><span>guidelines</span><span>web</span><span>merch</span></div>
-            </div>
-            <div>
-              <div class="stat"><b>One line</b>that never lifts off the page</div>
-              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </div>
+        <h3 class="sr">Valueattics Re</h3>
+        <div class="vis">
+            <picture><source media="(max-width:720px)" srcset="assets/cards/tall-valueattics.webp" width="1122" height="1402">
+            <img src="assets/cards/wide-valueattics.webp" alt="Valueattics Re cover: One line. A whole brand." width="1672" height="941"></picture>
           </div>
-          <div class="vis">
-            <img class="v1" src="assets/va/va01.jpg" alt="Valueattics Re office wall graphic">
-            <img class="v2" src="assets/va/va09.jpg" alt="Valueattics festive post">
-            <img class="v3" src="assets/va/va19.jpg" alt="Valueattics jute bag">
-          </div>
+        <div class="bar">
+          <div class="meta"><span>logo</span><span>guidelines</span><span>web</span><span>merch</span></div>
+          <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </div>
       </a>
 
       <a class="chap c-3d" href="icons-3d.html">
-        <div class="in">
-          <div class="txt">
-            <div>
-              <div class="no">02 · 3D VISUAL LANGUAGE · 2025–26</div>
-              <h3>3D icons for Digit</h3>
-              <p class="line">Flat illustrations to 3D, with an AI pipeline so icon number 200 looks like it sat next to icon number 1.</p>
-              <div class="meta"><span>3D</span><span>AI workflow</span><span>motion</span><span>system</span></div>
-            </div>
-            <div>
-              <div class="stat"><b>+3.6%</b>widget CTR after rollout</div>
-              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </div>
+        <h3 class="sr">3D icons for Digit</h3>
+        <div class="vis">
+            <picture><source media="(max-width:720px)" srcset="assets/cards/tall-3d-language.webp" width="1122" height="1402">
+            <img src="assets/cards/wide-3d-language.webp" alt="3D icons for Digit cover: from flat icons to a 3D visual language" width="1672" height="941"></picture>
           </div>
-          <div class="vis">
-            <div class="trio">
-              <img src="assets/hd/3d-firstaid.webp" alt="3D first-aid kit with a syringe">
-              <img src="assets/hd/3d-motor-claim.webp" alt="3D motor claim icon: a document with a wheel">
-              <img src="assets/hd/3d-travel.webp" alt="3D travel icon: a suitcase and a map pin">
-            </div>
-          </div>
+        <div class="bar">
+          <div class="meta"><span>3D</span><span>AI workflow</span><span>motion</span><span>system</span></div>
+          <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </div>
       </a>
 
       <a class="chap c-mo" href="motor-ads.html">
-        <div class="in">
-          <div class="txt">
-            <div>
-              <div class="no">03 · PERFORMANCE AD SYSTEM · 2025</div>
-              <h3>One layout,<br>120+ ads</h3>
-              <p class="line">Bike and car insurance ads that fit every size Google asks for, without redrawing anything.</p>
-              <div class="meta"><span>campaign</span><span>ad system</span><span>A/B</span><span>Google Ads</span></div>
-            </div>
-            <div>
-              <div class="stat"><b>8</b>message angles, one grid</div>
-              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </div>
+        <h3 class="sr">One layout,<br>120+ ads</h3>
+        <div class="vis">
+            <picture><source media="(max-width:720px)" srcset="assets/cards/tall-motor.webp" width="1122" height="1402">
+            <img src="assets/cards/wide-motor.webp" alt="Motor campaign cover: from scroll to quote" width="1672" height="941"></picture>
           </div>
-          <div class="vis" id="moVis"></div>
+        <div class="bar">
+          <div class="meta"><span>campaign</span><span>ad system</span><span>A/B</span><span>Google Ads</span></div>
+          <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </div>
       </a>
 
       <a class="chap c-lk" href="lakshya.html">
-        <div class="in">
-          <div class="txt">
-            <div>
-              <div class="no">04 · EVENT IDENTITY · 2025</div>
-              <h3>Lakshya ’25</h3>
-              <p class="line">Digit's partner summit. A name, a gold trophy, a stage and a kit for every guest.</p>
-              <div class="meta"><span>event</span><span>trophy</span><span>print</span><span>stage</span></div>
-            </div>
-            <div>
-              <div class="stat"><b>1,000+</b>partners in the room</div>
-              <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
-            </div>
+        <h3 class="sr">Lakshya ’25</h3>
+        <div class="vis">
+            <picture><source media="(max-width:720px)" srcset="assets/cards/tall-lakshya.webp" width="1122" height="1402">
+            <img src="assets/cards/wide-lakshya.webp" alt="Lakshya 25 cover: designing the day, down to the badge" width="1672" height="941"></picture>
           </div>
-          <div class="vis">
-            <img class="l1" src="assets/lk/logo.webp" alt="Lakshya 2025 logo" loading="lazy">
-            <img class="l2" src="assets/lk/trophy-final.webp" alt="Lakshya gold trophy render" loading="lazy">
-            <img class="l3" src="assets/lk/save-the-date.webp" alt="Lakshya 2025 save the date" loading="lazy">
-          </div>
+        <div class="bar">
+          <div class="meta"><span>event</span><span>trophy</span><span>print</span><span>stage</span></div>
+          <div class="go">Read the story <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </div>
       </a>
     </div>
@@ -831,16 +769,7 @@ html.hlx-on .about-one{border-radius:0;box-shadow:none;background-color:#121214;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-  /* motor card: two scrolling columns of live ads */
-  const mo = document.getElementById('moVis');
-  const AD = ['ad-pay-as-you-drive','ad-save-bonus','ad-more-coverage','ad-save-85','ad-new-car','ad-2w-ladakh','ad-winter',
-    'ad-bike-714','ad-expiring','ad-one-more-step','ad-credit-score','ad-download-app','ad-puc','ad-challans','ad-garages'];
-  [[0, 3, 6, 9, 12], [1, 4, 7, 10, 13], [2, 5, 8, 11, 14]].forEach(set => {
-    const col = document.createElement('div'); col.className = 'col';
-    const imgs = set.map(n => `<img src="assets/hd/${AD[n]}.webp" alt="" loading="lazy" decoding="async">`).join('');
-    col.innerHTML = imgs + imgs; mo.appendChild(col);
-  });
-
+  
 })();
 </script>
 <script>

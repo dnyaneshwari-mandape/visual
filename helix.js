@@ -47,12 +47,12 @@ function start() {
 
   // ---- her 14 cover cards on the ribbon: [image, link]
   const WORK = [
-    ['assets/cards/01-3d-language.webp', 'icons-3d.html'],
-    ['assets/cards/02-lakshya.webp', 'lakshya.html'],
+    ['assets/cards/wide-3d-language.webp', 'icons-3d.html', null, true],
+    ['assets/cards/wide-lakshya.webp', 'lakshya.html', null, true],
     ['assets/cards/03-redeem.webp', null],
     ['assets/cards/04-login.webp', null],
-    ['assets/cards/05-festivals.webp', 'motor-ads.html'],
-    ['assets/cards/06-valueattics.webp', 'valueattics.html'],
+    ['assets/cards/wide-motor.webp', 'motor-ads.html', null, true],
+    ['assets/cards/wide-valueattics.webp', 'valueattics.html', null, true],
     ['assets/cards/07-rasotsav.webp', '#more'],
     ['assets/cards/08-rakhi.webp', '#more'],
     ['assets/cards/09-warp-weft.webp', '#more'],
@@ -68,7 +68,9 @@ function start() {
   const PITCH = RISE / (TURNS * 2 * Math.PI);
   const SEG = Math.sqrt(R * R + PITCH * PITCH);          // arc length per radian
   const LEN = TURNS * 2 * Math.PI * SEG;
-  const CW = 4.6, CH = 5.75, GAP = .45, STEP = CW + GAP; // 4:5 cards, her posters' shape
+  const CW = 4.6, CH = 5.75, GAP = .45;                  // 4:5 cards, her posters' shape
+  const WH = 4.3, WW = WH * 16 / 9;                      // the four project covers are 16:9 and keep their whole frame
+  const cardW = w => w ? WW : CW, cardH = w => w ? WH : CH;
   const helixY = a => { const t = (a - DIP_AT) / 2; return Y0 + a * PITCH - DIP * Math.exp(-t * t); };
   const helixDY = a => { const t = (a - DIP_AT) / 2; return PITCH + DIP * t * Math.exp(-t * t); };
   const PIN = () => innerWidth < 768 ? 2 : 3;            // screens of scroll the hero stays pinned
@@ -89,7 +91,7 @@ function start() {
 
   const cardTexture = (src, tile, aspect) => {
     const c = document.createElement('canvas');
-    c.width = 640; c.height = Math.round(640 / aspect);
+    c.width = aspect > 1 ? 1280 : 640; c.height = Math.round(c.width / aspect);
     const g = c.getContext('2d');
     g.fillStyle = tile || '#E9E4DC'; g.fillRect(0, 0, c.width, c.height);
     const tex = new THREE.CanvasTexture(c);
@@ -126,22 +128,25 @@ function start() {
 
   // ---- ribbon cards: a strip of vertices re-laid along the spiral every frame
   const COLS = 64;
-  const ribbons = WORK.map(([src, href, tile]) => {
+  const ribbons = WORK.map(([src, href, tile, wide]) => {
+    const cw = cardW(wide), ch = cardH(wide);
     const geo = new THREE.PlaneGeometry(1, 1, COLS, 1);
     const uv = geo.attributes.uv;
     for (let iy = 0; iy < 2; iy++) for (let ix = 0; ix <= COLS; ix++) uv.setXY(iy * (COLS + 1) + ix, ix / COLS, 1 - iy);
     const mat = new THREE.ShaderMaterial({
       vertexShader: VS, fragmentShader: FS, transparent: true, side: THREE.DoubleSide,
-      uniforms: { uMap: { value: cardTexture(src, tile, CW / CH) }, uOpacity: { value: 1 }, uSize: { value: new THREE.Vector2(CW, CH) }, uRadius: { value: .22 } },
+      uniforms: { uMap: { value: cardTexture(src, tile, cw / ch) }, uOpacity: { value: 1 }, uSize: { value: new THREE.Vector2(cw, ch) }, uRadius: { value: .22 } },
     });
     const m = new THREE.Mesh(geo, mat);
-    m.frustumCulled = false; m.visible = false; m.userData = { href, hover: 1 };
+    m.frustumCulled = false; m.visible = false; m.userData = { href, hover: 1, cw, ch };
     scene.add(m);
     return m;
   });
+  const offs = [0];                                      // where each card starts along the ribbon
+  ribbons.forEach(m => offs.push(offs[offs.length - 1] + m.userData.cw + GAP));
   const C = new THREE.Vector3(), T = new THREE.Vector3(), N = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   function lay(mesh, pos, k) {
-    const P = mesh.geometry.attributes.position, w = CW * k, h = CH * k, startS = pos + CW / 2 - w / 2;
+    const { cw, ch } = mesh.userData, P = mesh.geometry.attributes.position, w = cw * k, h = ch * k, startS = pos + cw / 2 - w / 2;
     for (let ix = 0; ix <= COLS; ix++) {
       const a = (startS + ix / COLS * w) / SEG, ca = Math.cos(a), sa = Math.sin(a);
       C.set(R * ca, helixY(a), R * sa);
@@ -206,7 +211,7 @@ function start() {
 
     // ribbon: the train of cards enters at the bottom of the spiral and leaves at the top
     const r = clamp(p / .96);
-    const train = WORK.length * STEP;
+    const train = offs[WORK.length];
     const lead = -train * .45 + r * (LEN + train * .45);   // half the train is already climbing at the first scroll
     hovered = null;
     if (pointer && p > 0 && p < 1) {
@@ -217,12 +222,12 @@ function start() {
     canvas.style.cursor = hovered && hovered.userData.href ? 'pointer' : '';
     const ease = 1 - Math.pow(.001, dt);
     ribbons.forEach((m, i) => {
-      const pos = lead + STEP * i;
-      m.visible = p > 0 && pos >= 0 && pos <= LEN - CW;
+      const pos = lead + offs[i], cw = m.userData.cw;
+      m.visible = p > 0 && pos >= 0 && pos <= LEN - cw;
       if (!m.visible) return;
       m.userData.hover += ((m === hovered ? 1.12 : 1) - m.userData.hover) * ease;
       // cards fade in where they enter the spiral and out where they leave it
-      m.material.uniforms.uOpacity.value = clamp(pos / 3) * clamp((LEN - CW - pos) / 3);
+      m.material.uniforms.uOpacity.value = clamp(pos / 3) * clamp((LEN - cw - pos) / 3);
       lay(m, pos, m.userData.hover);
     });
 
