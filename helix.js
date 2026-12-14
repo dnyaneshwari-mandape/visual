@@ -45,32 +45,28 @@ function start() {
   const camera = new THREE.PerspectiveCamera(52, 1, .1, 200);
   document.documentElement.classList.add('hlx-on');
 
-  // ---- her 14 cover cards on the ribbon: [image, link]
-  const WORK = [
-    ['assets/cards/wide-3d-language.webp', 'icons-3d.html', null, true],
-    ['assets/cards/wide-lakshya.webp', 'lakshya.html', null, true],
-    ['assets/cards/03-redeem.webp', null],
-    ['assets/cards/04-login.webp', null],
-    ['assets/cards/wide-motor.webp', 'motor-ads.html', null, true],
-    ['assets/cards/wide-valueattics.webp', 'valueattics.html', null, true],
-    ['assets/cards/07-rasotsav.webp', '#more'],
-    ['assets/cards/08-rakhi.webp', '#more'],
-    ['assets/cards/09-warp-weft.webp', '#more'],
-    ['assets/cards/10-fintech.webp', '#more'],
-    ['assets/cards/11-ai-studio.webp', '#more'],
-    ['assets/cards/12-playground.webp', '#more'],
-    ['assets/cards/13-round-2.webp', 'icons-3d.html'],
-    ['assets/cards/14-about.webp', '#about'],
+  // ---- the eight 16:9 covers, in the order of the Work section then four more: [image, link]
+  // the set runs twice so the spiral stays full from the first scroll to the last
+  const SET = [
+    ['assets/cards/wide-valueattics.webp', 'valueattics.html'],
+    ['assets/cards/wide-3d-language.webp', 'icons-3d.html'],
+    ['assets/cards/wide-motor.webp', 'motor-ads.html'],
+    ['assets/cards/wide-lakshya.webp', 'lakshya.html'],
+    ['assets/cards/wide-product-design.webp', 'https://dnyaneshwarimandape.in/'],
+    ['assets/cards/wide-ai.webp', null],
+    ['assets/cards/wide-element-store.webp', null],
+    ['assets/cards/wide-design-in-progress.webp', null],
   ];
+  const REPEATS = 2;
+  const WORK = Array.from({ length: REPEATS }, () => SET).flat();
 
   // ---- helix: radius 12, two turns, rising 28 units; a small dip half way gives it a sway
   const R = 12, TURNS = 2, RISE = 28, Y0 = -16, DIP = 2.5, DIP_AT = 2 * Math.PI;
   const PITCH = RISE / (TURNS * 2 * Math.PI);
   const SEG = Math.sqrt(R * R + PITCH * PITCH);          // arc length per radian
   const LEN = TURNS * 2 * Math.PI * SEG;
-  const CW = 4.6, CH = 5.75, GAP = .45;                  // 4:5 cards, her posters' shape
-  const WH = 4.3, WW = WH * 16 / 9;                      // the four project covers are 16:9 and keep their whole frame
-  const cardW = w => w ? WW : CW, cardH = w => w ? WH : CH;
+  const GAP = .45;
+  const CH = 4.3, CW = CH * 16 / 9;                      // every cover is 16:9 and keeps its whole frame
   const helixY = a => { const t = (a - DIP_AT) / 2; return Y0 + a * PITCH - DIP * Math.exp(-t * t); };
   const helixDY = a => { const t = (a - DIP_AT) / 2; return PITCH + DIP * t * Math.exp(-t * t); };
   const PIN = () => innerWidth < 768 ? 2 : 3;            // screens of scroll the hero stays pinned
@@ -128,14 +124,15 @@ function start() {
 
   // ---- ribbon cards: a strip of vertices re-laid along the spiral every frame
   const COLS = 64;
-  const ribbons = WORK.map(([src, href, tile, wide]) => {
-    const cw = cardW(wide), ch = cardH(wide);
+  const textures = new Map();                            // the repeat reuses the same eight pictures
+  const ribbons = WORK.map(([src, href, tile]) => {
+    const cw = CW, ch = CH;
     const geo = new THREE.PlaneGeometry(1, 1, COLS, 1);
     const uv = geo.attributes.uv;
     for (let iy = 0; iy < 2; iy++) for (let ix = 0; ix <= COLS; ix++) uv.setXY(iy * (COLS + 1) + ix, ix / COLS, 1 - iy);
     const mat = new THREE.ShaderMaterial({
       vertexShader: VS, fragmentShader: FS, transparent: true, side: THREE.DoubleSide,
-      uniforms: { uMap: { value: cardTexture(src, tile, cw / ch) }, uOpacity: { value: 1 }, uSize: { value: new THREE.Vector2(cw, ch) }, uRadius: { value: .22 } },
+      uniforms: { uMap: { value: textures.get(src) || textures.set(src, cardTexture(src, tile, cw / ch)).get(src) }, uOpacity: { value: 1 }, uSize: { value: new THREE.Vector2(cw, ch) }, uRadius: { value: .22 } },
     });
     const m = new THREE.Mesh(geo, mat);
     m.frustumCulled = false; m.visible = false; m.userData = { href, hover: 1, cw, ch };
