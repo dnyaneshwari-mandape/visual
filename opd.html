@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The OPD Playbook · Dnyaneshwari Mandape</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<link rel="expect" href="#vt-head" blocking="render">
+<script src="case-vt.js"></script>
+<style>
+:root{--y:#FFC21A;--bk:#121212;--card:#1c1c1c;--accent:#FFC21A;--f:'Bricolage Grotesque',system-ui,sans-serif}
+body{background:var(--bk);color:#f1efe9;font:17px/1.6 var(--f)}
+.k{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+h2{font:800 clamp(36px,4.8vw,68px)/1.02 var(--f);letter-spacing:-.03em;max-width:18ch}
+.say{font-size:18px;max-width:46ch;color:#c9c5bb}
+
+/* 1 hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:50px;padding:100px 40px 60px;max-width:1280px;margin:0 auto}
+.hero h1{font:800 clamp(54px,7.4vw,118px)/.9 var(--f);letter-spacing:-.045em}
+.hero h1 b{color:var(--y);font-weight:800}
+.hero .lede{font-size:clamp(18px,1.6vw,22px);max-width:30ch;margin-top:22px;color:#d6d2c8}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .meta span{font:12px var(--mono);border:1px solid #666;border-radius:99px;padding:5px 11px;color:#ddd}
+.poster{position:relative;justify-self:center;width:min(330px,80vw)}
+.poster img{width:100%;border-radius:10px;box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotate(3deg)}
+.stamp{position:absolute;left:-34px;top:30px;width:96px;height:96px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;text-align:center;font:800 15px/1 var(--f);transform:rotate(-12deg);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.stamp small{display:block;font:11px var(--mono);margin-bottom:2px}
+
+/* 2 brief + day grid */
+.brief{padding:120px 0 90px}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+.days span{aspect-ratio:1;border-radius:8px;border:1px solid #333;display:grid;place-items:center;font:12px var(--mono);color:#777}
+.days span.on{background:var(--y);border-color:var(--y);color:#111;font-weight:600}
+.days-cap{font:12px var(--mono);color:#999;margin-top:12px}
+
+/* 3 comic */
+.comic{padding:110px 0;background:#f5f1e6;color:#151515}
+.comic .k{color:#7a5a00}
+.comic .say{color:#3d3a33}
+.comic-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:60px;align-items:center;margin-top:30px}
+.comic-grid img{width:100%;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+.comic .hand{color:#a36f00;margin-top:30px}
+
+/* 4 benefits */
+.ben{padding:120px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:30px;margin-top:46px;justify-content:start;align-items:start}
+.pair img{width:100%;border-radius:10px}
+.pair figcaption{font:12px var(--mono);color:#aaa;margin-top:8px}
+.pair figure:nth-child(2){margin-top:70px}
+
+/* 5 recap */
+.rec{padding:110px 0;background:var(--card)}
+.rec-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px;align-items:center;margin-top:30px}
+.rec img{width:100%;border-radius:14px}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 34px;border-radius:22px;background:var(--y);color:#111;text-decoration:none}
+.next b{font:800 clamp(26px,3vw,40px) var(--f);letter-spacing:-.02em}
+.next .k{color:#111}
+.next span.a{font-size:38px;transition:transform .5s var(--surf)}.next:hover span.a{transform:translateX(10px)}
+
+@media(max-width:900px){.hero,.brief-grid,.comic-grid,.rec-grid{grid-template-columns:1fr}.hero{padding:90px 20px 40px}.pair{grid-template-columns:1fr 1fr}.pair figure:nth-child(2){margin-top:30px}.stamp{left:-10px}}
+</style>
+</head>
+<body class="">
+<div class="cprog"></div>
+<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a><a href="policy-docs.html">05 Policy docs</a><a href="crm.html">06 WhatsApp</a><a href="opd.html" aria-current="page">07 OPD</a></nav><span class="sp"></span></div>
+
+<!-- 1 HERO -->
+<header class="hero">
+  <div>
+    <p class="k">07 · Campaign · Digit Insurance</p>
+    <h1 style="margin-top:16px">The OPD <b>Playbook</b></h1>
+    <p class="lede">An awareness campaign for one group health benefit, told day by day in posts, comic strips and recap videos.</p>
+    <div class="meta"><span>campaign</span><span>illustration</span><span>comic</span><span>video thumbnail</span></div>
+  </div>
+  <div class="poster">
+    <img src="assets/more/opd-day-1.webp" alt="OPD Playbook day 1 launch post">
+    <div class="stamp"><span><small>day</small>01</span></div>
+  </div>
+</header><i id="vt-head" hidden></i>
+
+<!-- 2 BRIEF -->
+<section class="brief">
+  <div class="wrap brief-grid">
+    <div>
+      <p class="k rv">01 · The brief</p>
+      <h2 class="rv" style="margin-top:14px">One benefit, day by day.</h2>
+      <p class="say rv" style="margin-top:18px">OPD cover pays for doctor visits, tests and medicines with no hospital stay. The playbook explained it one post at a time, so nobody had to read a policy wording to understand it.</p>
+    </div>
+    <div class="rv">
+      <div class="days" aria-label="Calendar, day 1 and day 15 highlighted">
+        <span class="on">1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+        <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+        <span class="on">15</span>      </div>
+      <p class="days-cap">day 1 and day 15 are shown on this page</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 COMIC -->
+<section class="comic">
+  <div class="wrap">
+    <p class="k rv">02 · Day 15</p>
+    <div class="comic-grid">
+      <img class="rv" src="assets/more/opd-comic-hi.webp" alt="OPD Playbook comic strip, day 15" loading="lazy">
+      <div>
+        <h2 class="rv">Some days, it was a comic.</h2>
+        <p class="say rv" style="margin-top:18px">A run of explainer posts gets heavy. The comic strips told the same benefit as a short story instead, in grey line art with yellow for the moments that matter. This is strip 2, from day 15.</p>
+        <p class="hand">grey for the story, yellow for the payoff</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 BENEFITS -->
+<section class="ben">
+  <div class="wrap">
+    <p class="k rv">03 · Making it usable</p>
+    <h2 class="rv" style="margin-top:14px">From "what is it" to "how do I use it".</h2>
+    <p class="say rv" style="margin-top:16px">Other posts moved from explaining the cover to using it: what's in the OPD wallet, where to find it in the app, and the steps to claim.</p>
+    <div class="pair">
+      <figure class="rv"><img src="assets/more/opd-wallet.webp" alt="Your OPD wallet is live: what's covered and how to claim" loading="lazy"><figcaption>OPD wallet explainer</figcaption></figure>
+      <figure class="rv"><img src="assets/more/opd-bigger.webp" alt="Your wellness benefits just got a whole lot bigger" loading="lazy"><figcaption>Wellness benefits post</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 RECAP -->
+<section class="rec">
+  <div class="wrap">
+    <p class="k rv">04 · The recap</p>
+    <div class="rec-grid">
+      <img class="rv" src="assets/more/opd-recap-thumb.webp" alt="Thumbnail for the OPD Playbook recap video, meet our partners" loading="lazy">
+      <div>
+        <h2 class="rv">Meet the partners.</h2>
+        <p class="say rv" style="margin-top:18px">The campaign closed with recap videos. This is the thumbnail for the one that introduced the partners behind the benefit.</p>
+      </div>
+    </div>
+    <a class="next" href="valueattics.html"><span><span class="k">back to · 01</span><br><b>Valueattics Re</b></span><span class="a">→</span></a>
+  </div>
+</section>
+
+<script src="case.js"></script>
+</body>
+</html>

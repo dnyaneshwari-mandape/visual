@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp and RCS · Dnyaneshwari Mandape</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<link rel="expect" href="#vt-head" blocking="render">
+<script src="case-vt.js"></script>
+<style>
+:root{--y:#FFBB00;--ink:#141414;--chat:#E9E2D8;--bub:#fff;--out:#D9F7C6;--accent:#FFBB00;--f:'Figtree',system-ui,sans-serif}
+body{background:var(--ink);color:#f2f0ea;font:17px/1.6 var(--f)}
+.k{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--y)}
+h2{font:900 clamp(36px,4.8vw,68px)/1.02 var(--f);letter-spacing:-.03em;max-width:18ch}
+.say{font-size:18px;max-width:46ch;color:#c9c5bb}
+
+/* 1 hero: a phone, a chat, her cards inside it */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:50px;padding:100px 40px 60px;max-width:1280px;margin:0 auto}
+.hero h1{font:900 clamp(52px,7vw,108px)/.92 var(--f);letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero .lede{font-size:clamp(18px,1.6vw,22px);max-width:30ch;margin-top:22px;color:#d6d2c8}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .meta span{font:12px var(--mono);border:1px solid #666;border-radius:99px;padding:5px 11px;color:#ddd}
+.phone{width:min(360px,86vw);margin:0 auto;border-radius:44px;background:#000;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 2px #333}
+.screen{border-radius:34px;overflow:hidden;background:var(--chat);color:#111}
+.top{display:flex;align-items:center;gap:10px;background:#1f2c33;color:#fff;padding:14px 16px;font:600 15px var(--f)}
+.top i{width:32px;height:32px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:900 13px var(--f);font-style:normal;color:#111}
+.top small{display:block;font:400 11px var(--f);opacity:.7}
+.msgs{padding:14px 12px 18px;display:flex;flex-direction:column;gap:10px;height:520px;overflow:hidden}
+.m{max-width:86%;background:var(--bub);border-radius:10px;padding:5px;box-shadow:0 1px 1px rgba(0,0,0,.12);font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(16px);transition:opacity .6s var(--surf),transform .6s var(--surf)}
+.m img{border-radius:7px;width:100%}
+.m p{padding:6px 5px 2px}
+.m time{display:block;text-align:right;font:11px var(--mono);color:#6b6b6b;padding:0 4px}
+.m.me{align-self:flex-end;background:var(--out);padding:8px 10px}
+.hero.go .m{opacity:1;transform:none}
+.hero.go .m:nth-child(2){transition-delay:.5s}.hero.go .m:nth-child(3){transition-delay:1s}
+
+/* 2 brief */
+.brief{padding:120px 0 80px}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.rules{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.rules li{border-left:3px solid var(--y);padding-left:14px;color:#ddd}
+
+/* 3 RCS: wide rich cards */
+.rcs{padding:100px 0;background:#1b1b1b}
+.stackr{display:flex;flex-direction:column;gap:22px;margin-top:46px;max-width:860px}
+.stackr figure{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:24px;align-items:center}
+.stackr img{width:100%;border-radius:14px}
+.stackr figcaption{font:12px/1.5 var(--mono);color:#aaa}
+.stackr figure:nth-child(2){margin-left:60px}.stackr figure:nth-child(3){margin-left:120px}
+
+/* 4 drop-off: same frame, five reasons */
+.drop{padding:120px 0}
+.grid5{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:46px;max-width:880px}
+.grid5 figure:first-child{grid-column:span 2}
+.grid5 img{width:100%;border-radius:12px;transition:transform .6s var(--surf)}
+.grid5 figure:hover img{transform:scale(1.02)}
+.grid5 figcaption{font:12px var(--mono);color:#aaa;margin-top:8px}
+.drop .hand{color:var(--y);margin-top:36px}
+
+/* 5 health cards */
+.health{padding:120px 0;background:var(--chat);color:#151515}
+.health .say{color:#3d3a33}
+.health .k{color:#7a5a00}
+.cards{display:flex;gap:18px;align-items:flex-start;overflow-x:auto;padding:30px 0 10px;scroll-snap-type:x mandatory}
+.cards figure{flex:none;width:min(300px,72vw);scroll-snap-align:start}
+.cards img{width:100%;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.cards figcaption{font:12px var(--mono);color:#555;margin-top:8px}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 34px;border-radius:22px;background:var(--ink);color:#fff;text-decoration:none}
+.next b{font:900 clamp(26px,3vw,40px) var(--f);letter-spacing:-.02em}
+.health .next .k{color:var(--y)}
+.next span.a{font-size:38px;color:var(--y);transition:transform .5s var(--surf)}.next:hover span.a{transform:translateX(10px)}
+
+@media(max-width:900px){.hero,.brief-grid{grid-template-columns:1fr}.hero{padding:90px 20px 40px}.stackr figure{grid-template-columns:1fr;margin-left:0!important}.grid5{grid-template-columns:1fr}.grid5 figure:first-child{grid-column:auto}.msgs{height:440px}}
+@media(prefers-reduced-motion:reduce){.m{opacity:1;transform:none}}
+</style>
+</head>
+<body class="">
+<div class="cprog"></div>
+<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a><a href="policy-docs.html">05 Policy docs</a><a href="crm.html" aria-current="page">06 WhatsApp</a><a href="opd.html">07 OPD</a></nav><span class="sp"></span></div>
+
+<!-- 1 HERO -->
+<header class="hero" id="hero">
+  <div>
+    <p class="k">06 · CRM creative · Digit Insurance</p>
+    <h1 style="margin-top:16px">Made for <em>a chat window</em></h1>
+    <p class="lede">WhatsApp cards and RCS banners: renewals, reminders for people who stopped halfway, and health cover explained in one image.</p>
+    <div class="meta"><span>WhatsApp</span><span>RCS</span><span>illustration</span></div>
+  </div>
+  <div class="phone" aria-label="A chat showing three of the cards">
+    <div class="screen">
+      <div class="top"><i>D</i><div>Digit Insurance<small>business account</small></div></div>
+      <div class="msgs">
+        <div class="m"><img src="assets/more/crm-dropout-credit.webp" alt="Card: check your credit score for free on the Digit app"><time>10:02</time></div>
+        <div class="m"><img src="assets/more/crm-rcs-2-minutes.webp" alt="Banner: take out 2 minutes to renew your policy"><time>10:02</time></div>
+        <div class="m"><img src="assets/play/day-31.webp" alt="Card: diabetes or BP covered from day 31"><time>18:30</time></div>
+      </div>
+    </div>
+  </div>
+</header><i id="vt-head" hidden></i>
+
+<!-- 2 BRIEF -->
+<section class="brief">
+  <div class="wrap brief-grid">
+    <div>
+      <p class="k rv">01 · The brief</p>
+      <h2 class="rv" style="margin-top:14px">A thumb's width and one second.</h2>
+    </div>
+    <div>
+      <p class="say rv">In a chat, a card shows up between messages from family and friends. It gets a quick look and a scroll. So every card had to say one thing and look like Digit before anyone read a word.</p>
+      <ul class="rules">
+        <li class="rv">One message per card, in the first line.</li>
+        <li class="rv">Yellow ground, black type, the logo in the same tab.</li>
+        <li class="rv">The action is drawn into the card, so it reads even without the caption.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 RCS -->
+<section class="rcs">
+  <div class="wrap">
+    <p class="k rv">02 · RCS renewal banners</p>
+    <h2 class="rv" style="margin-top:14px">Wide, short, and ready to tap.</h2>
+    <div class="stackr">
+      <figure class="rv"><img src="assets/more/crm-rcs-2-step.webp" alt="RCS banner: 2 step renewal process" loading="lazy"><figcaption>"2 step renewal." The promise is the headline.</figcaption></figure>
+      <figure class="rv"><img src="assets/more/crm-rcs-renew.webp" alt="RCS banner: comprehensive protection, renew now" loading="lazy"><figcaption>The button lives inside the art.</figcaption></figure>
+      <figure class="rv"><img src="assets/more/crm-rcs-2-minutes.webp" alt="RCS banner: take out 2 minutes to renew" loading="lazy"><figcaption>Illustration when the ambassador isn't in the brief.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4 DROP-OFF -->
+<section class="drop">
+  <div class="wrap">
+    <p class="k rv">03 · Drop-off reminders</p>
+    <h2 class="rv" style="margin-top:14px">Five reasons to come back.</h2>
+    <p class="say rv" style="margin-top:16px">When someone leaves a purchase halfway, the follow-up gives them one useful reason to open the app again. The frame stays the same; the reason changes.</p>
+    <div class="grid5">
+      <figure class="rv"><img src="assets/more/crm-dropout-ncb.webp" alt="Reminder: don't miss out on your no claim bonus" loading="lazy"><figcaption>No claim bonus</figcaption></figure>
+      <figure class="rv"><img src="assets/more/crm-dropout-credit.webp" alt="Reminder: check your credit score" loading="lazy"><figcaption>Free credit score</figcaption></figure>
+      <figure class="rv" style="--d:.06s"><img src="assets/more/crm-dropout-puc.webp" alt="Reminder: has your PUC expired" loading="lazy"><figcaption>PUC expired?</figcaption></figure>
+      <figure class="rv"><img src="assets/more/crm-dropout-challan.webp" alt="Reminder: any pending challans" loading="lazy"><figcaption>Pending challans</figcaption></figure>
+      <figure class="rv" style="--d:.06s"><img src="assets/more/crm-dropout-garages.webp" alt="Reminder: 9000+ cashless garages" loading="lazy"><figcaption>Cashless garages</figcaption></figure>
+    </div>
+    <p class="hand">same phone, same pose, new reason</p>
+  </div>
+</section>
+
+<!-- 5 HEALTH -->
+<section class="health">
+  <div class="wrap">
+    <p class="k rv">04 · One idea per card</p>
+    <h2 class="rv" style="margin-top:14px">A policy feature, explained before the scroll.</h2>
+    <p class="say rv" style="margin-top:16px">Some cards carry harder ideas: a wallet that refills, cover from day 31, how many homes got damaged in a year. Each one gets a big number or a single picture, then two lines.</p>
+    <div class="cards" tabindex="0" role="region" aria-label="Explainer cards, scrolls sideways">
+      <figure><img src="assets/play/infinity-wallet.webp" alt="Infinity Wallet: your cover should never run out" loading="lazy"><figcaption>Infinity Wallet</figcaption></figure>
+      <figure><img src="assets/play/day-31.webp" alt="Diabetes or BP covered from day 31" loading="lazy"><figcaption>Covered from day 31</figcaption></figure>
+      <figure><img src="assets/more/crm-did-you-know.webp" alt="Did you know: homes damaged in 2024" loading="lazy"><figcaption>Home cover fact card</figcaption></figure>
+      <figure><img src="assets/play/blue-light.webp" alt="Blue light: the sleep thief" loading="lazy"><figcaption>Blue light</figcaption></figure>
+      <figure><img src="assets/more/crm-pee-nomenal.webp" alt="Pee-nomenal insights: a hydration colour chart" loading="lazy"><figcaption>Hydration chart</figcaption></figure>
+    </div>
+    <a class="next" href="opd.html"><span><span class="k">next · 07</span><br><b>The OPD Playbook</b></span><span class="a">→</span></a>
+  </div>
+</section>
+
+<script src="case.js"></script>
+<script>
+(() => {
+  const h = document.getElementById('hero');
+  setTimeout(() => h.classList.add('go'), 300);
+})();
+</script>
+</body>
+</html>

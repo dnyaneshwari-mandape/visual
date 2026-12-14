@@ -7,6 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="expect" href="#vt-head" blocking="render">
+<script src="case-vt.js"></script>
 <style>
 :root{--y:#FFBB00;--char:#2b2b2b;--ink:#1a1a1a;--studio:#F2F0EB;--accent:#FFBB00;--disp:'Clash Display','General Sans',sans-serif}
 body{background:var(--studio);color:var(--ink);font:17px/1.55 'General Sans',system-ui,sans-serif}
@@ -38,7 +40,9 @@ I{font-style:normal}
 .cmp{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;background:#fff;user-select:none;touch-action:none;cursor:ew-resize}
 .cmp .side{position:absolute;inset:0;display:grid;place-items:center}
 .cmp .after{background:#fff9e8;clip-path:inset(0 0 0 var(--x,50%))}
-.cmp .after img{width:66%}
+.cmp .after img,.cmp .before img{width:58%}
+.pair{display:flex;align-items:center;gap:14px;margin-top:18px;font:12px var(--mono);color:#555}
+.pair img{width:84px;height:84px;border-radius:16px;background:#fff;padding:6px}
 .cmp .before svg{width:56%;stroke:#333;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--ink);transform:translateX(-50%)}
 .cmp .bar::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
@@ -77,7 +81,10 @@ I{font-style:normal}
 .pr .h{color:var(--y);display:block;margin-bottom:8px}
 .pr mark{background:none;color:#fff;border-bottom:2px solid var(--y)}
 .keep{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
-.keep .slot{min-height:150px;color:#bbb;border-color:#444}
+.keep .bad{border:1px solid #444;border-radius:10px;display:grid;place-items:center;background:#1f1f1f;aspect-ratio:1}
+.keep .bad img{width:70%}
+.keep .bad img[src*="busy"]{image-rendering:pixelated}
+.keep .ok{aspect-ratio:1}
 .keep .ok{border:2px solid var(--y);border-radius:10px;display:grid;place-items:center;background:#2a2516}
 .keep .ok img{width:70%}
 .keep figcaption{font:12px var(--mono);margin-top:6px;color:#aaa}
@@ -110,34 +117,49 @@ I{font-style:normal}
 .next span.a{font-size:38px;transition:transform .5s var(--surf)}.next:hover span.a{transform:translateX(10px)}
 
 @media(max-width:900px){.ba-grid,.rig-grid,.prod-grid,.prompts{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}.rail,.dot{display:none}.keep{grid-template-columns:1fr 1fr}.hero .hand{display:none}}
+
+.rules4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.rule{margin:0;background:#fff;border-radius:22px;padding:18px 18px 20px}
+.rule img{width:min(100%,150px);display:block;margin:0 auto 10px}
+.rule figcaption{font-size:14.5px;line-height:1.5;color:#444}
+.rule b{display:block;font:600 19px var(--disp);color:var(--ink);margin-bottom:6px}
+.illus{padding:130px 0;background:#fff}
+.ill4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.ill4 figure{margin:0}.ill4 img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--studio);border-radius:22px;padding:6%}
+.ill4 figcaption,.screens figcaption{font:12.5px var(--mono);color:#555;margin-top:10px}
+.screens{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0 10px;margin-top:10px;scrollbar-width:thin}
+.screens figure{margin:0;flex:0 0 clamp(180px,19vw,240px);scroll-snap-align:start}
+.screens img{width:100%;border-radius:26px;border:6px solid var(--ink);box-shadow:0 30px 50px -30px rgba(0,0,0,.45);display:block}
+@media(max-width:900px){.rules4,.ill4{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body class="">
 <div class="cprog"></div>
-<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html" aria-current="page">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a></nav><span class="sp"></span><button id="tgl" aria-pressed="false">notes: off</button></div>
+<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html" aria-current="page">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a><a href="policy-docs.html">05 Policy docs</a><a href="crm.html">06 WhatsApp</a><a href="opd.html">07 OPD</a></nav><span class="sp"></span></div>
 
 <!-- 1 HERO -->
 <header class="hero">
   <div class="turn" aria-hidden="true">
-    <div class="ic"><img src="assets/hero-icons/travel-insurance.png" alt=""></div>
-    <div class="ic"><img src="assets/hero-icons/health-insurance.png" alt=""></div>
-    <div class="ic"><img src="assets/hero-icons/motor-insurance.png" alt=""></div>
+    <div class="ic"><img src="assets/hd/3d-travel.webp" alt=""></div>
+    <div class="ic"><img src="assets/hd/3d-firstaid.webp" alt=""></div>
+    <div class="ic"><img src="assets/hd/3d-motor-claim.webp" alt=""></div>
   </div>
   <div class="line"><h1>3D icons for Digit</h1><p>One light · one material · 200+ icons</p></div>
   <span class="hand">same camera, every time</span>
-  <div class="ann dk" style="margin-top:40px"><b>MOTION 1 of 4 · your idea.</b> Three icons turn slowly on soft shadows, then the line rises from below. <b>NEED:</b> real 360° turntable renders of these 3 (or source files so I can render them). The current sway fakes the turn from flat PNGs.</div>
-</header>
+  
+</header><i id="vt-head" hidden></i>
 
 <!-- 2 BEFORE / AFTER -->
 <section class="ba">
   <div class="wrap ba-grid">
     <div class="rv">
       <div class="cmp" id="cmp" role="slider" aria-label="Compare 2D and 3D versions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-        <div class="side before"><svg viewBox="0 0 100 100"><path d="M50 82 C20 62 10 46 14 32 C18 18 36 14 50 30 C64 14 82 18 86 32 C90 46 80 62 50 82 Z"/><path d="M24 48 H40 L45 38 L52 58 L57 48 H76"/></svg></div>
-        <div class="side after"><img src="assets/hero-icons/health-insurance.png" alt="3D health insurance icon"></div>
+        <div class="side before"><img src="assets/3dvl/2d-accident.webp" alt="The 2D line icon for accident cover"></div>
+        <div class="side after"><img src="assets/3dvl/3d-accident.webp" alt="The 3D icon for accident cover"></div>
         <div class="bar"></div>
         <span class="tag" style="left:16px">2D line · before</span><span class="tag" style="right:16px">3D · after</span>
       </div>
+      <div class="pair"><img src="assets/3dvl/2d-referral.webp" alt="2D line icon for referrals" loading="lazy"><span>→</span><img src="assets/3dvl/3d-referral.webp" alt="3D icon for referrals" loading="lazy"><span>same idea, same subject: referral</span></div>
     </div>
     <div>
       <p class="k rv">01 · Why change</p>
@@ -146,7 +168,7 @@ I{font-style:normal}
       <div class="shifts rv"><span><s>flat</s> → dimensional</span><span><s>one-off assets</s> → a family</span><span><s>decoration</s> → explains the feature</span></div>
     </div>
   </div>
-  <div class="wrap"><div class="ann"><b>INTERACTION.</b> Drag the handle to wipe from the old line icon to the 3D one, same subject. <b>NEED:</b> the real 2D originals (the line heart here is my stand-in).</div></div>
+  <div class="wrap"></div>
 </section>
 
 <!-- 3 RULES RIG -->
@@ -175,7 +197,9 @@ I{font-style:normal}
         <div class="spec rv"><b>Never</b><span><div class="no"><span>chrome</span><span>glass</span><span>neon</span><span>long shadows</span><span>faces</span></div></span></div>
       </div>
     </div>
-    <div class="ann"><b>MOTION 2 of 4.</b> When the section enters, the camera line, angle arc and light rays draw themselves in, like a lighting plan. The rules read like a studio sheet, not a list of adjectives.</div>
+    <div class="rules4"><figure class="rule rv" style="--d:0.00s"><img src="assets/3dvl/rule-form.webp" alt="3D icon showing form language" loading="lazy"><figcaption><b>Form language</b>Rounded geometry, soft edges. Slightly inflated, friendly proportions. No sharp corners or heavy detail.</figcaption></figure><figure class="rule rv" style="--d:0.08s"><img src="assets/3dvl/rule-perspective.webp" alt="3D icon showing perspective" loading="lazy"><figcaption><b>Perspective</b>Consistent 3/4 view. Slight top angle, 20°–30°. No dramatic camera angles.</figcaption></figure><figure class="rule rv" style="--d:0.16s"><img src="assets/3dvl/rule-light.webp" alt="3D icon showing material & lighting" loading="lazy"><figcaption><b>Material &amp; lighting</b>Soft matte polymer, satin finish. Soft studio light, warm neutral. No chrome, glass, metallic or neon.</figcaption></figure><figure class="rule rv" style="--d:0.24s"><img src="assets/3dvl/rule-composition.webp" alt="3D icon showing composition & shadow" loading="lazy"><figcaption><b>Composition &amp; shadow</b>3–5 components, one clear hero. Soft contact shadows, grounded. No floating icons or long shadows.</figcaption></figure></div>
+    <p class="hand rv" style="margin-top:28px;font-size:30px">clarity always comes before decoration</p>
+    
   </div>
 </section>
 
@@ -199,15 +223,16 @@ I{font-style:normal}
       <div class="pr rv"><span class="h">// composition prompt (excerpt)</span>Complexity: <mark>3–5 major components maximum</mark>.<br>Perspective: <mark>3/4 view, slight top angle (20–30°)</mark>.<br>Avoid: shields (overused), human figures, chrome, glass.<br>Insurance is solution-first: turn any negative into a reassuring outcome.</div>
       <div class="pr rv" style="--d:.1s"><span class="h">// image prompt (excerpt)</span>Colour system, absolute rule: <mark>80 / 15 / 5</mark>.<br>When a subject has its own colour (fire is orange, health is red) <mark>override it</mark> with the approved palette.<br>Must read in <mark>2 seconds, at any size</mark>.</div>
     </div>
-    <p class="hand" style="margin-top:50px;font-size:30px">what the machine got wrong, and what I kept ↓</p>
+    <p class="hand" style="margin-top:50px;font-size:30px">the same heart, broken the four ways the rules forbid ↓</p>
+    <p class="mk-note" style="font:13px/1.5 var(--mono);color:#aaa;margin-top:8px;max-width:60ch">Recreated by editing the final icon to show each rule. These are illustrations of the rules, not saved rejects.</p>
     <div class="keep">
-      <figure><div class="slot"><span><b>reject</b>chrome shine crept in</span></div></figure>
-      <figure><div class="slot"><span><b>reject</b>red heart, broke 80/15/5</span></div></figure>
-      <figure><div class="slot"><span><b>reject</b>7 parts, unreadable at 24px</span></div></figure>
-      <figure><div class="slot"><span><b>reject</b>floating, no ground shadow</span></div></figure>
+      <figure><div class="bad"><img src="assets/more/reject-chrome.webp" alt="Chrome shine crept in" loading="lazy"></div><figcaption>✗ chrome shine</figcaption></figure>
+      <figure><div class="bad"><img src="assets/more/reject-red.webp" alt="Red heart, breaks 80/15/5" loading="lazy"></div><figcaption>✗ red heart, breaks 80/15/5</figcaption></figure>
+      <figure><div class="bad"><img src="assets/more/reject-busy.webp" alt="Seven parts, a blur at 24px" loading="lazy"></div><figcaption>✗ 7 parts, a blur at 24px</figcaption></figure>
+      <figure><div class="bad"><img src="assets/more/reject-float.webp" alt="Floating, cut off from its ground" loading="lazy"></div><figcaption>✗ floating off the ground</figcaption></figure>
       <figure><div class="ok"><img src="assets/hero-icons/health-insurance.png" alt="Accepted health icon"></div><figcaption>kept ✓</figcaption></figure>
     </div>
-    <div class="ann dk"><b>MOTION 3 of 4 · the signature.</b> As you scroll, one icon travels along the pipeline and each node lights up as it passes. Prompt lines are real excerpts from your n8n prompts. <b>NEED:</b> 4 real rejected generations + the reason each failed. <b>CONFIRM:</b> total count (you said 200; older notes say 100+) and which tool rendered them.</div>
+    
   </div>
 </section>
 
@@ -220,7 +245,19 @@ I{font-style:normal}
       <button aria-pressed="true" data-f="all">all</button><button aria-pressed="false" data-f="health">health</button><button aria-pressed="false" data-f="motor">motor + travel</button><button aria-pressed="false" data-f="money">money</button><button aria-pressed="false" data-f="docs">policy + service</button>
     </div>
     <div class="grid" id="wall"></div>
-    <div class="ann"><b>INTERACTION.</b> Filter by family; everything else dims so you see the system hold across subjects. Hover lifts an icon. <b>NEED:</b> export the full set (transparent PNG, 512px) to fill the wall.</div>
+    
+  </div>
+</section>
+
+<!-- 5b ICONS TO ILLUSTRATIONS -->
+<section class="illus">
+  <div class="wrap">
+    <p class="k rv">05 · Bigger than an icon</p>
+    <h2 class="rv">The same rules, at illustration size.</h2>
+    <p class="say rv" style="margin-top:18px;max-width:60ch">Larger scenes for key product moments: people, objects and insurance cues, kept light. The umbrella means protection, the shield and tick mean trust, yellow coins mean value.</p>
+    <div class="ill4"><figure class="rv" style="--d:0.00s"><img src="assets/3dvl/ill-documents.webp" alt="Illustration: Access policy documents 24×7" loading="lazy"><figcaption>Access policy documents 24×7</figcaption></figure><figure class="rv" style="--d:0.08s"><img src="assets/3dvl/ill-challan.webp" alt="Illustration: Check challan and PUC expiry" loading="lazy"><figcaption>Check challan &amp; PUC expiry</figcaption></figure><figure class="rv" style="--d:0.16s"><img src="assets/3dvl/ill-wellness.webp" alt="Illustration: Complimentary wellness benefits" loading="lazy"><figcaption>Complimentary wellness benefits</figcaption></figure><figure class="rv" style="--d:0.24s"><img src="assets/3dvl/ill-features.webp" alt="Illustration: 10+ exclusive features" loading="lazy"><figcaption>10+ exclusive features</figcaption></figure></div>
+    <p class="k rv" style="margin-top:70px">In onboarding</p>
+    <div class="screens" tabindex="0" aria-label="Five onboarding screens from the Digit App"><figure><img src="assets/3dvl/app-renewals.webp" alt="Digit App onboarding screen: Instant policy renewals" loading="lazy"><figcaption>Instant policy renewals</figcaption></figure><figure><img src="assets/3dvl/app-challan.webp" alt="Digit App onboarding screen: Challan and PUC expiry" loading="lazy"><figcaption>Challan &amp; PUC expiry</figcaption></figure><figure><img src="assets/3dvl/app-wellness.webp" alt="Digit App onboarding screen: Wellness benefits" loading="lazy"><figcaption>Wellness benefits</figcaption></figure><figure><img src="assets/3dvl/app-features.webp" alt="Digit App onboarding screen: 10+ exclusive features" loading="lazy"><figcaption>10+ exclusive features</figcaption></figure><figure><img src="assets/3dvl/app-documents.webp" alt="Digit App onboarding screen: Policy documents 24×7" loading="lazy"><figcaption>Policy documents 24×7</figcaption></figure></div>
   </div>
 </section>
 
@@ -228,13 +265,13 @@ I{font-style:normal}
 <section class="prod">
   <div class="wrap">
     <div class="prod-grid">
-      <div class="phone rv"><video src="assets/rewards-fab/rewards-fab-demo.mp4" poster="assets/rewards-fab/rewards-fab-poster.jpg" muted loop playsinline autoplay></video></div>
+      <div class="phone rv"><video src="assets/rewards-fab/rewards-fab-demo.mp4" poster="assets/rewards-fab/rewards-fab-poster.jpg" muted loop playsinline preload="none" data-inview></video></div>
       <div>
-        <p class="k rv">05 · In the app</p>
+        <p class="k rv">06 · In the app</p>
         <h2 class="rv">People tapped more.</h2>
         <div class="nums rv"><span><b>+3.6%</b><small>widget CTR</small></span><span><b>+6.5%</b><small>reward redemption</small></span></div>
         <p class="say rv" style="margin-top:26px">Exported light enough for the app: under 20 KB a hero, under 5 KB a small icon.</p>
-        <div class="ann"><b>MOTION 4 of 4.</b> The rewards unboxing loop plays in the phone. Only the motion side here; the UX story stays on the product portfolio.</div>
+        
       </div>
     </div>
     <a class="next" href="motor-ads.html"><span><span class="k" style="color:#fff">next · 03</span><br><b>Motor ad system</b></span><span class="a">→</span></a>
@@ -267,6 +304,12 @@ I{font-style:normal}
   });
   if(reduceMotion)document.querySelector('video').removeAttribute('autoplay');
 })();
+</script>
+<script>
+// the in-app clip only loads and plays while it is on screen
+(()=>{const v=document.querySelector('video[data-inview]');if(!v)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.25}).observe(v)})();
 </script>
 </body>
 </html>
