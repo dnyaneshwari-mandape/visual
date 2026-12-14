@@ -137,7 +137,7 @@
        slower than the card (stacking itself is handled on the page) */
     const chapEls = $('.chap');
     once(chapEls, el => el.classList.add('in'), { threshold: .3 });
-    const chapVis = chapEls.map(c => ({ c, layers: [...c.querySelectorAll('.vis > *')] }));
+    const chapVis = chapEls.map(c => ({ c, layers: [...c.querySelectorAll('.vis > .px')] }));
 
     /* 4. say hi: email copies to the clipboard with a small note */
     const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status');
