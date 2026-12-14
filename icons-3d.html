@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>3D icon family · Dnyaneshwari Mandape</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;f[]=clash-display@500,600,700&amp;display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="case.css">
 <link rel="expect" href="#vt-head" blocking="render">
 <script src="case-vt.js"></script>
@@ -18,35 +19,12 @@ h2{font:600 clamp(36px,5vw,70px)/1 var(--disp);letter-spacing:-.02em}
 I{font-style:normal}
 .I{display:block}
 
-/* 1 hero: turntable */
-.hero{min-height:100vh;background:radial-gradient(120% 80% at 50% 35%,#3a3a3a 0%,#1b1b1b 60%,#121212 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:80px 20px 60px;position:relative}
-.turn{display:flex;gap:min(6vw,80px);align-items:flex-end;perspective:900px}
-.ic{position:relative;width:min(22vw,240px);aspect-ratio:1;transform-style:preserve-3d}
-.ic img{width:100%;animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
-.ic::after{content:"";position:absolute;left:18%;right:18%;bottom:-6%;height:12%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.6),transparent 70%);animation:sh 6s ease-in-out infinite}
-.ic:nth-child(2){width:min(28vw,310px)}
-.ic:nth-child(1) img,.ic:nth-child(1)::after{animation-delay:-2s}.ic:nth-child(3) img,.ic:nth-child(3)::after{animation-delay:-4s}
-@keyframes sway{0%,100%{transform:rotateY(-24deg) translateY(0)}50%{transform:rotateY(24deg) translateY(-14px)}}
-@keyframes sh{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.82);opacity:.6}}
-.line{margin-top:60px;text-align:center;overflow:hidden}
-.line h1{font:600 clamp(40px,6vw,92px)/1 var(--disp);letter-spacing:-.02em;transform:translateY(110%);animation:up 1s var(--surf) .6s forwards}
-.line p{font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--y);margin-top:18px;opacity:0;animation:fade .8s 1.3s forwards}
-@keyframes up{to{transform:none}}@keyframes fade{to{opacity:1}}
-.hero .hand{color:var(--y);position:absolute;right:10%;top:18%}
 
 /* 2 before/after */
 .ba{padding:130px 0}
 .ba-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.cmp{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;background:#fff;user-select:none;touch-action:none;cursor:ew-resize}
-.cmp .side{position:absolute;inset:0;display:grid;place-items:center}
-.cmp .after{background:#fff9e8;clip-path:inset(0 0 0 var(--x,50%))}
-.cmp .after img,.cmp .before img{width:58%}
 .pair{display:flex;align-items:center;gap:14px;margin-top:18px;font:12px var(--mono);color:#555}
 .pair img{width:84px;height:84px;border-radius:16px;background:#fff;padding:6px}
-.cmp .before svg{width:56%;stroke:#333;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--ink);transform:translateX(-50%)}
-.cmp .bar::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
-.cmp .tag{position:absolute;top:16px;font:12px var(--mono);background:#fff;border-radius:99px;padding:4px 10px;border:1px solid #ddd}
 .shifts{margin-top:30px;display:grid;gap:8px;font:600 22px/1.3 var(--disp)}
 .shifts span{display:flex;gap:14px;align-items:baseline}.shifts s{opacity:.35;text-decoration-thickness:2px}
 
@@ -65,29 +43,7 @@ I{font-style:normal}
 .no{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .no span{font:13px var(--mono);border:1.5px solid #c33;color:#a11;border-radius:99px;padding:3px 10px;text-decoration:line-through}
 
-/* 4 AI pipeline */
 .ai{background:#151515;color:#f4f4f4;padding:130px 0;overflow:hidden}
-.pipe{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:60px}
-.node{background:#222;border:1px solid #3a3a3a;border-radius:16px;padding:16px;min-height:150px;display:flex;flex-direction:column;gap:6px;position:relative;z-index:1;transition:border-color .4s,background .4s}
-.node.lit{border-color:var(--y);background:#2a2516}
-.node .n{font:12px var(--mono);color:var(--y)}
-.node b{font:600 18px/1.2 var(--disp)}
-.node small{font-size:13px;color:#bdbdbd;line-height:1.4}
-.rail{position:absolute;left:4%;right:4%;top:50%;height:2px;background:repeating-linear-gradient(90deg,#555 0 8px,transparent 8px 14px);z-index:0}
-.dot{position:absolute;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:2;left:4%;transition:left .9s var(--surf)}
-.dot img{width:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
-.prompts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:60px}
-.pr{background:#0d0d0d;border:1px solid #333;border-radius:14px;padding:20px;font:13px/1.65 var(--mono);color:#cfcfcf;min-height:190px}
-.pr .h{color:var(--y);display:block;margin-bottom:8px}
-.pr mark{background:none;color:#fff;border-bottom:2px solid var(--y)}
-.keep{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
-.keep .bad{border:1px solid #444;border-radius:10px;display:grid;place-items:center;background:#1f1f1f;aspect-ratio:1}
-.keep .bad img{width:70%}
-.keep .bad img[src*="busy"]{image-rendering:pixelated}
-.keep .ok{aspect-ratio:1}
-.keep .ok{border:2px solid var(--y);border-radius:10px;display:grid;place-items:center;background:#2a2516}
-.keep .ok img{width:70%}
-.keep figcaption{font:12px var(--mono);margin-top:6px;color:#aaa}
 .ai .hand{color:var(--y)}
 
 /* 5 wall */
@@ -104,19 +60,8 @@ I{font-style:normal}
 .cell span{position:absolute;bottom:8px;font:12px var(--mono);opacity:0;transition:.3s}.cell:hover span{opacity:.7}
 .more{background:var(--y);font:600 26px/1.1 var(--disp);text-align:center;padding:14px}
 
-/* 6 in product */
-.prod{background:var(--y);padding:130px 0;overflow:hidden}
-.prod-grid{display:grid;grid-template-columns:320px 1fr;gap:70px;align-items:center}
-.phone{width:290px;aspect-ratio:9/19;background:#111;border-radius:40px;padding:10px;transform:rotate(3deg);box-shadow:0 40px 70px -30px rgba(0,0,0,.6)}
-.phone video{width:100%;height:100%;object-fit:cover;border-radius:31px;background:#fff}
-.nums{display:flex;gap:50px;flex-wrap:wrap;margin-top:30px}
-.nums b{display:block;font:600 clamp(60px,8vw,110px)/1 var(--disp);letter-spacing:-.03em}
-.nums small{font:13px var(--mono)}
-.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 34px;border-radius:22px;background:var(--ink);color:#fff;text-decoration:none}
-.next b{font:600 clamp(26px,3vw,40px) var(--disp)}
-.next span.a{font-size:38px;transition:transform .5s var(--surf)}.next:hover span.a{transform:translateX(10px)}
 
-@media(max-width:900px){.ba-grid,.rig-grid,.prod-grid,.prompts{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}.rail,.dot{display:none}.keep{grid-template-columns:1fr 1fr}.hero .hand{display:none}}
+@media(max-width:900px){.ba-grid,.rig-grid{grid-template-columns:1fr}}
 
 .rules4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
 .rule{margin:0;background:#fff;border-radius:22px;padding:18px 18px 20px}
@@ -131,178 +76,110 @@ I{font-style:normal}
 .screens figure{margin:0;flex:0 0 clamp(180px,19vw,240px);scroll-snap-align:start}
 .screens img{width:100%;border-radius:26px;border:6px solid var(--ink);box-shadow:0 30px 50px -30px rgba(0,0,0,.45);display:block}
 @media(max-width:900px){.rules4,.ill4{grid-template-columns:1fr 1fr}}
+
+.hero-orbit{height:210vh;background:#181818;color:#f7f7f7;position:relative}.orbit-stage{height:100svh;position:sticky;top:0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 48% 40%,#202020,#141414 85%)}.hero-copy{position:relative;z-index:2;width:min(65%,1050px);padding-top:7vh;pointer-events:none}.hero-eyebrow,.orbit-foot{font:12px/1.4 var(--mono);letter-spacing:.12em;color:#ffbb00}.hero-copy h1{font:700 clamp(34px,5.1vw,82px)/1.08 'General Sans',Arial,sans-serif;letter-spacing:-.045em;margin:22px 0}.hero-copy h1 em{font-style:normal;color:#ffbb00}.hero-desc{font-size:clamp(16px,1.65vw,25px);color:#c7c7c7;max-width:660px;line-height:1.45}.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px}.hero-chips span{border:1px solid #555;border-radius:40px;padding:7px 12px;font:11px var(--mono);color:#ddd;background:#242424}.hero-meta{border-top:1px solid #444;display:grid;grid-template-columns:repeat(4,1fr);padding-top:24px;gap:16px}.hero-meta div{border-right:1px solid #444;padding-right:12px;display:grid;gap:6px}.hero-meta div:last-child{border:0}.hero-meta img{width:43px;height:43px;object-fit:contain}.hero-meta b{font:12px var(--mono);color:#ffbb00;text-transform:uppercase}.hero-meta span{font-size:clamp(12px,1.15vw,18px);color:#ccc}.orbit-field{position:absolute;inset:0;pointer-events:none}.orb{position:absolute;width:clamp(65px,11vw,180px);height:clamp(65px,11vw,180px);object-fit:contain;filter:drop-shadow(0 15px 14px #0007);will-change:transform,opacity;transform-origin:center}.orbit-foot{position:absolute;bottom:22px;left:5%;right:5%;display:flex;justify-content:space-between;color:#999;font-size:10px}.orbit-phase{color:#ffbb00}.hero-copy{animation:heroEnter 1s cubic-bezier(.16,1,.3,1) both}@keyframes heroEnter{from{opacity:0;transform:translateY(45px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}.ba,.rig,.ai,.wall,.illus,.prod{padding-block:clamp(72px,10vw,130px)}.chapter-motion{will-change:transform}.cell.off{display:none!important}.screens{scroll-behavior:smooth}.screen-controls{display:flex;gap:10px;margin-top:16px}.screen-controls button{border:1px solid #aaa;background:white;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer}.hero-orbit + i{display:none}@media(max-width:760px){.hero-orbit{height:165vh}.hero-copy{width:84%;padding-top:0}.hero-copy h1{font-size:clamp(32px,7vw,54px)}.hero-meta{grid-template-columns:1fr 1fr;gap:12px;padding-top:12px}.hero-meta img{width:28px;height:28px}.hero-chips{margin:14px 0}.hero-chips span{font-size:9px;padding:5px 8px}.hero-meta span{font-size:12px}.hero-eyebrow{font-size:10px}.orbit-foot span:first-child{display:none}.orb{width:70px;height:70px}.hero-desc{font-size:15px}}@media(prefers-reduced-motion:reduce){.hero-orbit{height:100svh}.hero-copy{animation:none}.screens{scroll-behavior:auto}}
 </style>
-</head>
-<body class="">
+<script>const embeddedIcons={"motor-insurance": "assets/3dvl2/icon-motor-insurance.webp", "wallet": "assets/3dvl2/icon-wallet.webp", "document-view": "assets/3dvl2/icon-document-view.webp", "boat": "assets/3dvl2/icon-boat.webp", "health-insurance": "assets/3dvl2/icon-health-insurance.webp", "cancellation": "assets/3dvl2/icon-cancellation.webp", "life-payments": "assets/3dvl2/icon-life-payments.webp", "mobile-insurance": "assets/3dvl2/icon-mobile-insurance.webp", "support": "assets/3dvl2/icon-support.webp", "feedback": "assets/3dvl2/icon-feedback.webp", "ivf-cover": "assets/3dvl2/icon-ivf-cover.webp", "engineering-insurance": "assets/3dvl2/icon-engineering-insurance.webp", "retail-insurance": "assets/3dvl2/icon-retail-insurance.webp", "travel-bag": "assets/3dvl2/icon-travel-bag.webp", "ticket-generation": "assets/3dvl2/icon-ticket-generation.webp", "money-coin": "assets/3dvl2/icon-money-coin.webp", "report": "assets/3dvl2/icon-report.webp", "marine": "assets/3dvl2/icon-marine.webp", "partner-onboarding": "assets/3dvl2/icon-partner-onboarding.webp", "travel-insurance": "assets/3dvl2/icon-travel-insurance.webp"};</script><style> .ai-ownership{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0}.ai-ownership>div,.demo-stage,.qc-rules article{background:#242424;border:1px solid #414141;border-radius:16px;padding:24px}.ai-ownership small,.demo-stage small,.qc-rules b{color:#ffbb00;font:12px var(--mono)}.ai-ownership h3,.demo-stage h3{font-size:25px;margin:12px 0}.ai-ownership p,.demo-stage p,.qc-rules p{color:#ccc;line-height:1.55}.ai-demo{border:1px solid #484848;border-radius:20px;overflow:hidden;background:#181818}.demo-top,.demo-foot{display:flex;justify-content:space-between;gap:16px;padding:18px 24px;color:#aaa;font:12px var(--mono)}.demo-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;padding:0 20px}.demo-steps{display:grid;gap:8px}.demo-steps button,#demo-play{cursor:pointer;border:1px solid #555;background:#292929;color:#ddd;border-radius:10px;padding:16px;text-align:left;font:14px var(--mono)}.demo-steps button span{margin-left:12px}.demo-steps button[aria-pressed=true],#demo-play{background:#ffbb00;color:#171717;border-color:#ffbb00}.demo-stage{min-height:330px;position:relative}.demo-stage img{width:145px;height:145px;object-fit:contain;display:block;margin:12px auto}.demo-stage img[hidden]{display:none}#demo-output{white-space:pre-line;background:#141414;padding:16px;border-radius:8px;color:#ffdc79;font:14px/1.6 var(--mono);margin-top:18px}.qc{margin-top:90px}.qc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.qc-visual{background:radial-gradient(circle,#38352b,#202020 70%);border:1px solid #444;border-radius:20px;display:grid;place-content:center;text-align:center;color:#aaa;padding:30px}.qc-visual img{width:min(100%,320px);margin:auto}.qc-rules{display:grid;gap:10px}.qc-rules article{padding:16px 20px}.qc-rules p{margin:7px 0 0}.qc-decision{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #555;margin-top:24px;padding-top:20px;color:#ddd}.qc-decision b{color:#ffbb00}.final-screens{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:35px 0}.final-screens figure{margin:0;text-align:center}.final-screens img{width:100%;max-width:270px;border:7px solid #222;border-radius:30px;box-shadow:0 16px 30px #0002}.final-screens figcaption{margin-top:16px}.case-end{border-top:1px solid #ccc;margin-top:65px;padding:45px 0 20px}.case-end p:last-child{max-width:65ch;margin-top:18px;line-height:1.6}@media(max-width:700px){.ai-ownership,.demo-grid,.qc-grid{grid-template-columns:1fr}.final-screens{gap:10px}.final-screens img{border-width:3px;border-radius:14px}.demo-foot,.qc-decision{flex-direction:column}.demo-stage{min-height:260px}}</style><style>.hero-orbit{height:auto;min-height:100svh}.orbit-stage{position:relative;min-height:100svh;height:auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:5vw;padding:100px 7vw 90px;box-sizing:border-box;align-items:center}.hero-copy{grid-column:1;grid-row:1;width:100%;padding:0}.hero-copy h1{font-size:clamp(36px,4.5vw,72px)}.orbit-field{position:relative;inset:auto;grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}.hero-tile{aspect-ratio:1.25;display:grid;place-items:center;background:#242424;border:1px solid #363636;border-radius:18px;animation:tileEnter .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*90ms)}.hero-tile img{width:68%;height:100%;max-height:135px;object-fit:contain}.hero-meta{gap:10px}.context-note{margin:24px 0;padding:18px 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb}.context-note p{line-height:1.65;margin-top:8px}.learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:35px 0}.learning-grid article{border:1px solid #ccc;border-radius:12px;padding:24px}.learning-grid small{font-family:monospace}.learning-grid h3{font-size:22px;margin:14px 0}.learning-grid article p{font-size:15px;line-height:1.6}.closing-line{font-size:clamp(24px,3vw,42px);margin-top:35px}@keyframes tileEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}@media(max-width:760px){.orbit-stage{grid-template-columns:1fr;padding:90px 7vw 65px;gap:30px}.hero-copy,.orbit-field{grid-column:1;grid-row:auto}.orbit-field{grid-template-columns:repeat(3,1fr)}.hero-tile img{max-height:85px}.learning-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.hero-tile{animation:none}}</style><style>
+/* Visual hygiene: source-resolution-aware sizing, consistent alignment and responsive spacing. */
+.comparison-clean{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.comparison-clean .side{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;border:1px solid #dedbd3;border-radius:18px;padding:24px 12px;min-height:235px}.comparison-clean .after{background:#fff9e8}.comparison-clean img{width:160px;max-width:100%;height:auto;object-fit:contain}.comparison-clean .tag{position:static;order:2;font:11px/1.4 var(--mono);color:#555;text-align:center}.ba-grid{gap:clamp(24px,4vw,56px);align-items:center}.pair{gap:10px;flex-wrap:wrap}.pair img{object-fit:contain}.pair span{flex:1;min-width:110px}.hero-tile img{width:120px;height:120px;max-width:80%;max-height:80%;object-fit:contain}.hero-tile{min-width:0}.hero-meta span{overflow-wrap:anywhere}.hero-meta div{min-width:0}.rule img{width:145px;height:145px;object-fit:contain}.rules4{align-items:stretch}.rule{border:1px solid #e4e1da}.grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px}.cell{aspect-ratio:auto;min-height:160px;padding:14px 8px 12px;display:flex;flex-direction:column;justify-content:center;gap:10px}.cell img{width:112px;height:112px;max-width:100%;object-fit:contain}.cell span{position:static;opacity:1;font-size:11px;text-align:center;line-height:1.3;color:#555}.cell:hover img{transform:translateY(-3px)}.cell.more[hidden]{display:none}.final-screens{align-items:start;gap:clamp(14px,3vw,36px)}.final-screens img{margin:0 auto;width:100%;max-width:260px;height:auto;object-fit:contain}.final-screens figcaption{font-size:14px;line-height:1.4;max-width:25ch;margin:16px auto 0}.qc-visual{min-width:0}.qc-visual img{max-width:100%;height:auto}.demo-stage{min-width:0}.demo-grid>*{min-width:0}#demo-output{overflow-wrap:anywhere}.learning-grid article{background:#fff;border-color:#dedbd3}.case-end{padding-bottom:40px}.rv{will-change:auto}.cbar{background:#171717;color:#fff;mix-blend-mode:normal}.cbar nav{overflow:hidden;white-space:nowrap}.cbar nav a{opacity:.8}.cbar nav a[aria-current]{color:#ffbb00}.filters button:focus-visible,.demo-steps button:focus-visible,#demo-play:focus-visible{outline:3px solid #b98100;outline-offset:3px}
+@media(max-width:900px){.ba-grid{grid-template-columns:1fr}.comparison-clean{max-width:620px}.hero-meta{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.comparison-clean .side{min-height:180px;padding:14px 8px}.comparison-clean img{width:130px}.final-screens{grid-template-columns:1fr;gap:32px}.final-screens img{max-width:260px}.rules4{grid-template-columns:1fr 1fr;gap:10px}.rule{padding:12px}.rule img{width:110px;height:110px;max-width:100%}.hero-tile img{width:85px;height:85px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cell{min-height:145px}.cell img{width:100px;height:100px}.demo-top{flex-wrap:wrap}.qc-visual{padding:20px}.shifts{font-size:18px}}
+</style></head>
+<body>
 <div class="cprog"></div>
-<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html" aria-current="page">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a><a href="policy-docs.html">05 Policy docs</a><a href="crm.html">06 WhatsApp</a><a href="opd.html">07 OPD</a></nav><span class="sp"></span></div>
-
+<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a aria-current="page" href="icons-3d.html">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a><a href="policy-docs.html">05 Policy docs</a><a href="crm.html">06 WhatsApp</a><a href="opd.html">07 OPD</a></nav><span class="sp"></span></div>
 <!-- 1 HERO -->
-<header class="hero">
-  <div class="turn" aria-hidden="true">
-    <div class="ic"><img src="assets/hd/3d-travel.webp" alt=""></div>
-    <div class="ic"><img src="assets/hd/3d-firstaid.webp" alt=""></div>
-    <div class="ic"><img src="assets/hd/3d-motor-claim.webp" alt=""></div>
-  </div>
-  <div class="line"><h1>3D icons for Digit</h1><p>One light · one material · 200+ icons</p></div>
-  <span class="hand">same camera, every time</span>
-  
-</header><i id="vt-head" hidden></i>
-
+<header class="hero hero-orbit" id="orbit"><div class="orbit-stage">
+<div aria-hidden="true" class="orbit-field"></div>
+<div class="hero-copy"><p class="hero-eyebrow">WORK EXPERIENCE HIGHLIGHT · DIGIT INSURANCE</p><h1>From 2D illustration<br/><em>to a 3D visual language</em></h1><p class="hero-desc">Building a scalable 3D icon and illustration system for Digit Insurance across app and web.</p><div class="hero-chips"><span>Visual direction</span><span>3D icon system</span><span>Illustration system</span><span>Design guidelines</span><span>Product application</span></div><div class="hero-meta"><div><img alt="" src="assets/3dvl2/icon-feedback.webp"/><b>Contribution</b><span>Visual direction<br/>&amp; systemisation</span></div><div><img alt="" src="assets/3dvl2/icon-money-coin.webp"/><b>Scope</b><span>3D icon library<br/>+ product illustration</span></div><div><img alt="" src="assets/3dvl2/icon-travel-insurance.webp"/><b>Surfaces</b><span>Digit App, website,<br/>marketing &amp; CRM</span></div><div><img alt="" src="assets/3dvl2/icon-partner-onboarding.webp"/><b>Context</b><span>Live product<br/>ecosystem</span></div></div></div>
+<div class="orbit-foot"><span>02 / SELECTED WORK</span><span class="orbit-phase">01 — THE VISUAL LANGUAGE</span><span>SCROLL ↓</span></div></div></header><i id="vt-head" hidden></i>
 <!-- 2 BEFORE / AFTER -->
 <section class="ba">
-  <div class="wrap ba-grid">
-    <div class="rv">
-      <div class="cmp" id="cmp" role="slider" aria-label="Compare 2D and 3D versions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-        <div class="side before"><img src="assets/3dvl/2d-accident.webp" alt="The 2D line icon for accident cover"></div>
-        <div class="side after"><img src="assets/3dvl/3d-accident.webp" alt="The 3D icon for accident cover"></div>
-        <div class="bar"></div>
-        <span class="tag" style="left:16px">2D line · before</span><span class="tag" style="right:16px">3D · after</span>
-      </div>
-      <div class="pair"><img src="assets/3dvl/2d-referral.webp" alt="2D line icon for referrals" loading="lazy"><span>→</span><img src="assets/3dvl/3d-referral.webp" alt="3D icon for referrals" loading="lazy"><span>same idea, same subject: referral</span></div>
-    </div>
-    <div>
-      <p class="k rv">01 · Why change</p>
-      <h2 class="rv">Line icons, flat art, and whatever came in last week.</h2>
-      <p class="say rv" style="margin-top:20px">Digit's app had three icon styles at once. Every new feature added a fourth. I moved it to one dimensional language that still reads at 24px.</p>
-      <div class="shifts rv"><span><s>flat</s> → dimensional</span><span><s>one-off assets</s> → a family</span><span><s>decoration</s> → explains the feature</span></div>
-    </div>
-  </div>
-  <div class="wrap"></div>
-</section>
+<div class="wrap ba-grid">
+<div class="rv">
+<div aria-label="Accident cover: 2D and 3D comparison" class="comparison-clean">
+<div class="side before"><img alt="The 2D line icon for accident cover" height="320" loading="eager" src="assets/3dvl2/the-2d-line-icon-for-accident-cover.webp" width="320"/></div>
+<div class="side after"><img alt="The 3D icon for accident cover" height="320" loading="eager" src="assets/3dvl2/the-3d-icon-for-accident-cover.webp" width="320"/></div>
 
+<span class="tag" style="left:16px">2D line · before</span><span class="tag" style="right:16px">3D · after</span>
+</div>
+<div class="pair"><img alt="2D line icon for referrals" loading="lazy" src="assets/3dvl2/2d-line-icon-for-referrals.webp"/><span>→</span><img alt="3D icon for referrals" loading="lazy" src="assets/3dvl2/3d-icon-for-referrals.webp"/><span>same idea, same subject: referral</span></div>
+</div>
+<div>
+<p class="k rv">01 · Why change</p>
+<h2 class="rv">One product. Too many visual languages.</h2>
+<p class="say rv" style="margin-top:20px">Digit’s app had three coexisting icon styles. As insurance features expanded, the challenge was to make different services feel like parts of the same product, without losing the meaning of each icon. The brief was to evolve the existing 2D language into a coherent 3D system that could work across app, web and communication touchpoints.</p>
+<div class="context-note rv"><b>My approach</b><p>Rather than redesigning assets one at a time, I defined shared rules for form, colour, perspective and lighting, then translated those rules into an AI-assisted production workflow. The aim was consistency at scale, while keeping insurance concepts easy to recognise.</p></div><div class="shifts rv"><span><s>flat</s> → dimensional</span><span><s>one-off assets</s> → a family</span><span><s>decoration</s> → explains the feature</span></div>
+</div>
+</div>
+<div class="wrap"></div>
+</section>
 <!-- 3 RULES RIG -->
-<section class="rig" id="rig" data-in>
-  <div class="wrap">
-    <p class="k rv">02 · The rules</p>
-    <h2 class="rv">I wrote the studio down.</h2>
-    <div class="rig-grid">
-      <svg class="rigsvg" viewBox="0 0 600 420" role="img" aria-label="Diagram: camera at 25 degrees, soft key light from top left, icon on a ground plane with contact shadow">
-        <ellipse cx="300" cy="330" rx="150" ry="22" fill="#e9e6df"/>
-        <image href="assets/hero-icons/money-coin.png" x="200" y="120" width="200" height="210"/>
-        <path class="dr" d="M560 380 L330 250" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
-        <rect x="540" y="370" width="46" height="30" rx="6" fill="#1a1a1a"/><circle cx="552" cy="385" r="8" fill="#FFBB00"/>
-        <path class="dr" d="M470 380 A 120 120 0 0 0 490 330" stroke="#FFBB00" stroke-width="3" fill="none"/>
-        <text x="420" y="350" font-family="Caveat" font-size="28" fill="#1a1a1a">25° top</text>
-        <circle cx="70" cy="60" r="30" fill="#FFF3C4" stroke="#FFBB00" stroke-width="3"/>
-        <path class="dr" d="M100 80 L230 160 M90 100 L210 190 M110 66 L250 140" stroke="#FFBB00" stroke-width="2" fill="none"/>
-        <text x="20" y="120" font-family="Caveat" font-size="28" fill="#1a1a1a">soft key, warm</text>
-        <path class="dr" d="M160 360 Q200 400 240 345" stroke="#1a1a1a" stroke-width="2" fill="none"/>
-        <text x="60" y="395" font-family="Caveat" font-size="28" fill="#1a1a1a">grounded, never floating</text>
-      </svg>
-      <div class="specs">
-        <div class="spec rv"><b>Colour</b><span><div class="ratio"><i style="flex:80;background:#FFBB00">amber 80</i><i style="flex:15;background:#444;color:#fff">15</i><i style="flex:5;background:#fff;border:1px solid #ddd"></i></div></span></div>
-        <div class="spec rv"><b>Form</b><span>Soft, slightly inflated. 3 to 5 parts, one clear hero.</span></div>
-        <div class="spec rv"><b>Material</b><span>Matte polymer, satin finish.</span></div>
-        <div class="spec rv"><b>Never</b><span><div class="no"><span>chrome</span><span>glass</span><span>neon</span><span>long shadows</span><span>faces</span></div></span></div>
-      </div>
-    </div>
-    <div class="rules4"><figure class="rule rv" style="--d:0.00s"><img src="assets/3dvl/rule-form.webp" alt="3D icon showing form language" loading="lazy"><figcaption><b>Form language</b>Rounded geometry, soft edges. Slightly inflated, friendly proportions. No sharp corners or heavy detail.</figcaption></figure><figure class="rule rv" style="--d:0.08s"><img src="assets/3dvl/rule-perspective.webp" alt="3D icon showing perspective" loading="lazy"><figcaption><b>Perspective</b>Consistent 3/4 view. Slight top angle, 20°–30°. No dramatic camera angles.</figcaption></figure><figure class="rule rv" style="--d:0.16s"><img src="assets/3dvl/rule-light.webp" alt="3D icon showing material & lighting" loading="lazy"><figcaption><b>Material &amp; lighting</b>Soft matte polymer, satin finish. Soft studio light, warm neutral. No chrome, glass, metallic or neon.</figcaption></figure><figure class="rule rv" style="--d:0.24s"><img src="assets/3dvl/rule-composition.webp" alt="3D icon showing composition & shadow" loading="lazy"><figcaption><b>Composition &amp; shadow</b>3–5 components, one clear hero. Soft contact shadows, grounded. No floating icons or long shadows.</figcaption></figure></div>
-    <p class="hand rv" style="margin-top:28px;font-size:30px">clarity always comes before decoration</p>
-    
-  </div>
+<section class="rig" data-in="" id="rig">
+<div class="wrap">
+<p class="k rv">02 · The rules</p>
+<h2 class="rv">A visual language, not just a new style.</h2>
+<div class="rig-grid">
+<svg aria-label="Diagram: camera at 25 degrees, soft key light from top left, icon on a ground plane with contact shadow" class="rigsvg" role="img" viewbox="0 0 600 420">
+<ellipse cx="300" cy="330" fill="#e9e6df" rx="150" ry="22"></ellipse>
+<image height="210" href="assets/3dvl2/icon-money-coin.webp" width="200" x="200" y="120"/>
+<path class="dr" d="M560 380 L330 250" fill="none" stroke="#1a1a1a" stroke-dasharray="6 6" stroke-width="2"></path>
+<rect fill="#1a1a1a" height="30" rx="6" width="46" x="540" y="370"></rect><circle cx="552" cy="385" fill="#FFBB00" r="8"></circle>
+<path class="dr" d="M470 380 A 120 120 0 0 0 490 330" fill="none" stroke="#FFBB00" stroke-width="3"></path>
+<text fill="#1a1a1a" font-family="Caveat" font-size="28" x="420" y="350">25° top</text>
+<circle cx="70" cy="60" fill="#FFF3C4" r="30" stroke="#FFBB00" stroke-width="3"></circle>
+<path class="dr" d="M100 80 L230 160 M90 100 L210 190 M110 66 L250 140" fill="none" stroke="#FFBB00" stroke-width="2"></path>
+<text fill="#1a1a1a" font-family="Caveat" font-size="28" x="20" y="120">soft key, warm</text>
+<path class="dr" d="M160 360 Q200 400 240 345" fill="none" stroke="#1a1a1a" stroke-width="2"></path>
+<text fill="#1a1a1a" font-family="Caveat" font-size="28" x="60" y="395">grounded, never floating</text>
+</svg>
+<div class="specs">
+<div class="spec rv"><b>Colour</b><span><div class="ratio"><i style="flex:80;background:#FFBB00">amber 80</i><i style="flex:15;background:#444;color:#fff">15</i><i style="flex:5;background:#fff;border:1px solid #ddd"></i></div></span></div>
+<div class="spec rv"><b>Form</b><span>Soft, slightly inflated. 3 to 5 parts, one clear hero.</span></div>
+<div class="spec rv"><b>Material</b><span>Matte polymer, satin finish.</span></div>
+<div class="spec rv"><b>Never</b><span><div class="no"><span>chrome</span><span>glass</span><span>neon</span><span>long shadows</span><span>faces</span></div></span></div>
+</div>
+</div>
+<div class="rules4"><figure class="rule rv" style="--d:0.00s"><img alt="3D icon showing form language" loading="lazy" src="assets/3dvl2/3d-icon-showing-form-language.webp"/><figcaption><b>Form language</b>Rounded geometry, soft edges. Slightly inflated, friendly proportions. No sharp corners or heavy detail.</figcaption></figure><figure class="rule rv" style="--d:0.08s"><img alt="3D icon showing perspective" loading="lazy" src="assets/3dvl2/3d-icon-showing-perspective.webp"/><figcaption><b>Perspective</b>Consistent 3/4 view. Slight top angle, 20°–30°. No dramatic camera angles.</figcaption></figure><figure class="rule rv" style="--d:0.16s"><img alt="3D icon showing material &amp; lighting" loading="lazy" src="assets/3dvl2/3d-icon-showing-material-amp-lighting.webp"/><figcaption><b>Material &amp; lighting</b>Soft matte polymer, satin finish. Soft studio light, warm neutral. No chrome, glass, metallic or neon.</figcaption></figure><figure class="rule rv" style="--d:0.24s"><img alt="3D icon showing composition &amp; shadow" loading="lazy" src="assets/3dvl2/3d-icon-showing-composition-amp-shadow.webp"/><figcaption><b>Composition &amp; shadow</b>3–5 components, one clear hero. Soft contact shadows, grounded. No floating icons or long shadows.</figcaption></figure></div>
+<p class="hand rv" style="margin-top:28px;font-size:30px">clarity always comes before decoration</p>
+</div>
 </section>
-
 <!-- 4 AI PIPELINE -->
-<section class="ai" id="ai">
-  <div class="wrap">
-    <p class="k rv" style="color:#bbb">03 · Scaling it with AI</p>
-    <h2 class="rv">200 icons can't depend on my mood that day.</h2>
-    <p class="say rv" style="margin-top:18px;color:#cfcfcf">So I turned the rules into prompts and built a pipeline in n8n. A row in a sheet goes in; a finished, on-system icon comes out in Drive. I still pick, retouch and reject.</p>
-    <div class="pipe" id="pipe">
-      <div class="rail"></div>
-      <div class="dot" id="dot"><img src="assets/hero-icons/wallet.png" alt=""></div>
-      <div class="node"><span class="n">01</span><b>Sheet row</b><small>Icon title, e.g. "Float replenishment"</small></div>
-      <div class="node"><span class="n">02</span><b>Composition</b><small>LLM picks hero object + 1–2 supports. No colour, no text.</small></div>
-      <div class="node"><span class="n">03</span><b>Image prompt</b><small>Adds the system: material, light, 3/4 view, 80/15/5.</small></div>
-      <div class="node"><span class="n">04</span><b>Render</b><small>Image model, one icon per row.</small></div>
-      <div class="node"><span class="n">05</span><b>Me</b><small>Keep, retouch or reject. Rejects get a reason.</small></div>
-      <div class="node"><span class="n">06</span><b>Library</b><small>Saved to Drive, row marked done.</small></div>
-    </div>
-    <div class="prompts">
-      <div class="pr rv"><span class="h">// composition prompt (excerpt)</span>Complexity: <mark>3–5 major components maximum</mark>.<br>Perspective: <mark>3/4 view, slight top angle (20–30°)</mark>.<br>Avoid: shields (overused), human figures, chrome, glass.<br>Insurance is solution-first: turn any negative into a reassuring outcome.</div>
-      <div class="pr rv" style="--d:.1s"><span class="h">// image prompt (excerpt)</span>Colour system, absolute rule: <mark>80 / 15 / 5</mark>.<br>When a subject has its own colour (fire is orange, health is red) <mark>override it</mark> with the approved palette.<br>Must read in <mark>2 seconds, at any size</mark>.</div>
-    </div>
-    <p class="hand" style="margin-top:50px;font-size:30px">the same heart, broken the four ways the rules forbid ↓</p>
-    <p class="mk-note" style="font:13px/1.5 var(--mono);color:#aaa;margin-top:8px;max-width:60ch">Recreated by editing the final icon to show each rule. These are illustrations of the rules, not saved rejects.</p>
-    <div class="keep">
-      <figure><div class="bad"><img src="assets/more/reject-chrome.webp" alt="Chrome shine crept in" loading="lazy"></div><figcaption>✗ chrome shine</figcaption></figure>
-      <figure><div class="bad"><img src="assets/more/reject-red.webp" alt="Red heart, breaks 80/15/5" loading="lazy"></div><figcaption>✗ red heart, breaks 80/15/5</figcaption></figure>
-      <figure><div class="bad"><img src="assets/more/reject-busy.webp" alt="Seven parts, a blur at 24px" loading="lazy"></div><figcaption>✗ 7 parts, a blur at 24px</figcaption></figure>
-      <figure><div class="bad"><img src="assets/more/reject-float.webp" alt="Floating, cut off from its ground" loading="lazy"></div><figcaption>✗ floating off the ground</figcaption></figure>
-      <figure><div class="ok"><img src="assets/hero-icons/health-insurance.png" alt="Accepted health icon"></div><figcaption>kept ✓</figcaption></figure>
-    </div>
-    
-  </div>
-</section>
-
+<section class="ai" id="ai"><div class="wrap"><p class="k rv">03 · Scaling it with AI</p><h2 class="rv">Design the rules once.<br/>Generate across the system.</h2><p class="say rv" style="color:#ccc;margin:20px 0 38px">The challenge was not generating one good icon. It was making every new icon follow the same visual language without rebuilding the creative direction each time.</p><div class="ai-ownership"><div><small>MY DESIGN INPUT</small><h3>Visual language</h3><p>Palette, composition, material, camera and lighting rules.</p></div><div><small>AI CONTRIBUTION</small><h3>Interpret + generate</h3><p>A language model translates requirements into compositions. An image model renders them.</p></div><div><small>MY DESIGN REVIEW</small><h3>Approve or refine</h3><p>Check meaning, consistency and legibility before publishing.</p></div></div><div class="ai-demo"><div class="demo-top"><span>n8n · Automated workflow</span><span>Illustrative walkthrough</span></div><div class="demo-grid"><div class="demo-steps"><button aria-pressed="true" data-step="0">01 <span>Input requirement</span></button><button aria-pressed="false" data-step="1">02 <span>AI · Language model</span></button><button aria-pressed="false" data-step="2">03 <span>Structured image prompt</span></button><button aria-pressed="false" data-step="3">04 <span>AI · Image generation</span></button><button aria-pressed="false" data-step="4">05 <span>Designer review + library</span></button></div><div aria-live="polite" class="demo-stage"><small id="demo-type">INPUT · SPREADSHEET</small><h3 id="demo-title">Health insurance</h3><p id="demo-copy">A new icon requirement enters the workflow as a sheet row.</p><div id="demo-output">Icon title: Health insurance</div><img alt="Approved health icon" hidden="" id="demo-icon" src="assets/3dvl2/icon-health-insurance.webp"/></div></div><div class="demo-foot"><button id="demo-play">Play workflow →</button><span>Example reconstruction using the existing design rules and approved asset.</span></div></div><div class="qc rv"><p class="k">Human-in-the-loop</p><h2>AI generates. Design judgment decides.</h2><p class="say" style="color:#ccc;margin:16px 0 30px">Every output must meet the visual system before it becomes a reusable asset.</p><div class="qc-grid"><div class="qc-visual"><img alt="Approved health icon" src="assets/3dvl2/icon-health-insurance.webp"/><span>Approved library asset</span></div><div class="qc-rules"><article><b>01 · Meaning</b><p>One recognisable hero object; the concept reads without a label.</p></article><article><b>02 · Brand consistency</b><p>80/15/5 colour balance, matte finish and consistent perspective.</p></article><article><b>03 · Small-size clarity</b><p>Limit composition to 3–5 major components; avoid unnecessary detail.</p></article><article><b>04 · Visual grounding</b><p>Soft contact shadows and consistent studio lighting.</p></article></div></div><div class="qc-decision"><b>Pass → Add to library</b><span>Fail → Refine prompt or retouch → Review again</span></div></div></div></section>
 <!-- 5 WALL -->
 <section class="wall">
-  <div class="wrap">
-    <p class="k rv">04 · The family</p>
-    <h2 class="rv">Different subject. Same light.</h2>
-    <div class="filters" role="group" aria-label="Filter icons">
-      <button aria-pressed="true" data-f="all">all</button><button aria-pressed="false" data-f="health">health</button><button aria-pressed="false" data-f="motor">motor + travel</button><button aria-pressed="false" data-f="money">money</button><button aria-pressed="false" data-f="docs">policy + service</button>
-    </div>
-    <div class="grid" id="wall"></div>
-    
-  </div>
+<div class="wrap">
+<p class="k rv">04 · The family</p>
+<h2 class="rv">Different subject. Same light.</h2>
+<div aria-label="Filter icons" class="filters" role="group">
+<button aria-pressed="true" data-f="all">all</button><button aria-pressed="false" data-f="health">health</button><button aria-pressed="false" data-f="motor">motor + travel</button><button aria-pressed="false" data-f="money">money</button><button aria-pressed="false" data-f="docs">policy + service</button>
+</div>
+<div class="grid" id="wall"></div>
+</div>
 </section>
-
 <!-- 5b ICONS TO ILLUSTRATIONS -->
 <section class="illus">
-  <div class="wrap">
-    <p class="k rv">05 · Bigger than an icon</p>
-    <h2 class="rv">The same rules, at illustration size.</h2>
-    <p class="say rv" style="margin-top:18px;max-width:60ch">Larger scenes for key product moments: people, objects and insurance cues, kept light. The umbrella means protection, the shield and tick mean trust, yellow coins mean value.</p>
-    <div class="ill4"><figure class="rv" style="--d:0.00s"><img src="assets/3dvl/ill-documents.webp" alt="Illustration: Access policy documents 24×7" loading="lazy"><figcaption>Access policy documents 24×7</figcaption></figure><figure class="rv" style="--d:0.08s"><img src="assets/3dvl/ill-challan.webp" alt="Illustration: Check challan and PUC expiry" loading="lazy"><figcaption>Check challan &amp; PUC expiry</figcaption></figure><figure class="rv" style="--d:0.16s"><img src="assets/3dvl/ill-wellness.webp" alt="Illustration: Complimentary wellness benefits" loading="lazy"><figcaption>Complimentary wellness benefits</figcaption></figure><figure class="rv" style="--d:0.24s"><img src="assets/3dvl/ill-features.webp" alt="Illustration: 10+ exclusive features" loading="lazy"><figcaption>10+ exclusive features</figcaption></figure></div>
-    <p class="k rv" style="margin-top:70px">In onboarding</p>
-    <div class="screens" tabindex="0" aria-label="Five onboarding screens from the Digit App"><figure><img src="assets/3dvl/app-renewals.webp" alt="Digit App onboarding screen: Instant policy renewals" loading="lazy"><figcaption>Instant policy renewals</figcaption></figure><figure><img src="assets/3dvl/app-challan.webp" alt="Digit App onboarding screen: Challan and PUC expiry" loading="lazy"><figcaption>Challan &amp; PUC expiry</figcaption></figure><figure><img src="assets/3dvl/app-wellness.webp" alt="Digit App onboarding screen: Wellness benefits" loading="lazy"><figcaption>Wellness benefits</figcaption></figure><figure><img src="assets/3dvl/app-features.webp" alt="Digit App onboarding screen: 10+ exclusive features" loading="lazy"><figcaption>10+ exclusive features</figcaption></figure><figure><img src="assets/3dvl/app-documents.webp" alt="Digit App onboarding screen: Policy documents 24×7" loading="lazy"><figcaption>Policy documents 24×7</figcaption></figure></div>
-  </div>
+<div class="wrap">
+<p class="k rv">05 · Final application</p>
+<h2 class="rv">From a visual system to a product experience.</h2>
+<p class="say rv" style="margin-top:18px;max-width:60ch">The same visual rules extend into onboarding illustrations, helping users recognise insurance services and benefits before entering the app.</p>
+<p class="k rv" style="margin-top:70px">In onboarding</p>
+<div aria-label="Three selected Digit App onboarding screens" class="final-screens" tabindex="0"><figure><img alt="Digit App onboarding screen: Instant policy renewals" loading="lazy" src="assets/3dvl2/digit-app-onboarding-screen-instant-poli.webp"/><figcaption>Instant policy renewals</figcaption></figure><figure><img alt="Digit App onboarding screen: Wellness benefits" loading="lazy" src="assets/3dvl2/digit-app-onboarding-screen-wellness-ben.webp"/><figcaption>Wellness benefits</figcaption></figure><figure><img alt="Digit App onboarding screen: Policy documents 24×7" loading="lazy" src="assets/3dvl2/digit-app-onboarding-screen-policy-docum.webp"/><figcaption>Policy documents 24×7</figcaption></figure></div>
+<div class="case-end rv"><p class="k">06 · Reflections &amp; learnings</p><h2>What building a visual system taught me.</h2><div class="learning-grid"><article><small>01 / SYSTEMS</small><h3>Consistency starts with rules.</h3><p>A shared visual grammar makes new assets feel related without making every icon look identical.</p></article><article><small>02 / AI</small><h3>Automation needs direction.</h3><p>AI can accelerate exploration and production, but clear constraints and human review keep the output aligned with the brand.</p></article><article><small>03 / PRODUCT</small><h3>Clarity comes before craft.</h3><p>Depth and detail should support recognition, especially when illustrations appear at small sizes or in onboarding.</p></article></div><h3 class="closing-line">The outcome: a visual language built to grow.</h3><p>By translating design decisions into reusable rules and an AI-assisted workflow, the icon library and onboarding illustrations can share a consistent identity across new product requirements.</p></div></div>
 </section>
-
 <!-- 6 IN PRODUCT + OUTCOME -->
-<section class="prod">
-  <div class="wrap">
-    <div class="prod-grid">
-      <div class="phone rv"><video src="assets/rewards-fab/rewards-fab-demo.mp4" poster="assets/rewards-fab/rewards-fab-poster.jpg" muted loop playsinline preload="none" data-inview></video></div>
-      <div>
-        <p class="k rv">06 · In the app</p>
-        <h2 class="rv">People tapped more.</h2>
-        <div class="nums rv"><span><b>+3.6%</b><small>widget CTR</small></span><span><b>+6.5%</b><small>reward redemption</small></span></div>
-        <p class="say rv" style="margin-top:26px">Exported light enough for the app: under 20 KB a hero, under 5 KB a small icon.</p>
-        
-      </div>
-    </div>
-    <a class="next" href="motor-ads.html"><span><span class="k" style="color:#fff">next · 03</span><br><b>Motor ad system</b></span><span class="a">→</span></a>
-  </div>
-</section>
-
 <script src="case.js"></script>
 <script>
 (()=>{
-  // compare slider
-  const c=document.getElementById('cmp');let drag=false;
-  const set=x=>{const r=c.getBoundingClientRect();const v=Math.min(100,Math.max(0,(x-r.left)/r.width*100));c.style.setProperty('--x',v+'%');c.setAttribute('aria-valuenow',Math.round(v))};
-  c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);set(e.clientX)});
-  c.addEventListener('pointermove',e=>drag&&set(e.clientX));c.addEventListener('pointerup',()=>drag=false);
-  c.addEventListener('keydown',e=>{const v=+c.getAttribute('aria-valuenow');const n=e.key==='ArrowLeft'?v-5:e.key==='ArrowRight'?v+5:null;if(n!==null){const r=c.getBoundingClientRect();set(r.left+r.width*n/100)}});
-  // pipeline: icon travels with scroll
-  const ai=document.getElementById('ai'),nodes=[...document.querySelectorAll('.node')],dot=document.getElementById('dot');
-  window.caseScroll.push(()=>{
-    const r=ai.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height*.55)));
-    const i=Math.min(5,Math.floor(p*6));nodes.forEach((n,j)=>n.classList.toggle('lit',j<=i));
-    dot.style.left=(4+ (i/5)*88)+'%';
-  });
   // wall
   const icons=[['health-insurance','health'],['ivf-cover','health'],['life-payments','money'],['wallet','money'],['money-coin','money'],['motor-insurance','motor'],['travel-insurance','motor'],['travel-bag','motor'],['boat','motor'],['marine','motor'],['mobile-insurance','docs'],['document-view','docs'],['cancellation','docs'],['feedback','docs'],['report','docs'],['support','docs'],['ticket-generation','docs'],['partner-onboarding','docs'],['retail-insurance','money'],['engineering-insurance','docs']];
   const wall=document.getElementById('wall');
-  wall.innerHTML=icons.map(([n,f])=>`<div class="cell" data-f="${f}"><img src="assets/hero-icons/${n}.png" alt="${n.replace(/-/g,' ')}" loading="lazy"><span>${n.replace(/-/g,' ')}</span></div>`).join('')+'<div class="cell more">+180<br>more</div>';
+  wall.innerHTML=icons.map(([n,f])=>`<div class="cell" data-f="${f}"><img src="${embeddedIcons[n]}" alt="${n.replace(/-/g,' ')}" loading="lazy"><span>${n.replace(/-/g,' ')}</span></div>`).join('')+'<div class="cell more">+180<br>more</div>';
   document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    wall.querySelector('.more').hidden=b.dataset.f!=='all';
     wall.querySelectorAll('.cell[data-f]').forEach(c=>c.classList.toggle('off',b.dataset.f!=='all'&&c.dataset.f!==b.dataset.f));
   });
-  if(reduceMotion)document.querySelector('video').removeAttribute('autoplay');
+  
 })();
 </script>
 <script>
@@ -311,5 +188,5 @@ I{font-style:normal}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.25}).observe(v)})();
 </script>
-</body>
+<script>(()=>{const root=document.querySelector('#orbit'),field=root.querySelector('.orbit-field'),phase=root.querySelector('.orbit-phase'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const names=['motor-insurance','wallet','health-insurance','travel-insurance','document-view','support'];field.innerHTML=names.map((n,i)=>`<div class="hero-tile" style="--i:${i}"><img src="${embeddedIcons[n]}" alt=""></div>`).join('');phase.textContent='ONE SYSTEM · MANY SUBJECTS';document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>document.querySelector('.screens').scrollBy({left:+b.dataset.dir*260,behavior:reduced?'auto':'smooth'}));})();</script><script>(()=>{const data=[['INPUT · SPREADSHEET','Health insurance','A new icon requirement enters the workflow as a sheet row.','Icon title: Health insurance'],['AI · LANGUAGE MODEL','Translate meaning into objects','The LLM proposes a simple visual composition based on the requirement.','Example composition: health-related hero object + supporting insurance cue'],['DESIGN RULES · PROMPT','Apply the visual language','The composition is combined with reusable designer-defined constraints.','80/15/5 palette · matte polymer · 20–30° top angle · 3–5 components · soft contact shadow'],['AI · IMAGE MODEL','Generate the visual','The image model renders the structured prompt.','Existing approved asset shown as the example output.'],['HUMAN REVIEW · DELIVERY','Approve, refine or reject','The designer checks the result. Approved assets are saved to Drive and the sheet is marked done.','Review → approved library']];const bs=[...document.querySelectorAll('[data-step]')],stage=document.querySelector('.demo-stage'),play=document.querySelector('#demo-play');let timer=null;function show(i){const d=data[i];['type','title','copy','output'].forEach((k,j)=>document.querySelector('#demo-'+k).textContent=d[j]);document.querySelector('#demo-icon').hidden=i<3;bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));if(!matchMedia('(prefers-reduced-motion: reduce)').matches)stage.animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350});}function stop(){clearInterval(timer);timer=null;play.textContent='Play workflow →'}bs.forEach((b,i)=>b.onclick=()=>{stop();show(i)});play.onclick=()=>{if(timer){stop();return}let i=0;show(i);play.textContent='Pause workflow';timer=setInterval(()=>{if(++i>4){stop();return}show(i)},2300)}})();</script></body>
 </html>
