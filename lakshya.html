@@ -1,225 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lakshya · Dnyaneshwari Mandape</title>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css">
-<link rel="expect" href="#vt-head" blocking="render">
-<script src="case-vt.js"></script>
-<style>
-:root{--gold:#D4AF61;--gold2:#8a6a2c;--or:#F26A1B;--bk:#0B0B0B;--accent:#D4AF61;--lux:'Bodoni Moda',serif}
-body{background:var(--bk);color:#eee;font:17px/1.6 'Inter',system-ui,sans-serif}
-.k{font:12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-h2{font:500 clamp(38px,5vw,74px)/1.02 var(--lux);letter-spacing:-.01em}
-h2 i{color:var(--gold)}
-.say{font-size:18px;max-width:44ch;color:#bdbdbd}
-.slot{color:#cfc3a3;border-color:rgba(212,175,97,.45);background:repeating-linear-gradient(135deg,rgba(212,175,97,.06) 0 10px,rgba(212,175,97,.11) 10px 20px)}
-
-/* 1 hero */
-.hero{height:100vh;min-height:680px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(50% 45% at 50% 42%,#2a2113 0%,#0b0b0b 70%)}
-.trophy{position:relative;width:min(26vw,240px);aspect-ratio:.62;margin-top:-22vh}
-.trophy .slot{position:absolute;inset:0;border-radius:140px 140px 18px 18px;align-items:flex-end;justify-content:center;text-align:center}
-.sweep{position:absolute;inset:0;border-radius:140px 140px 18px 18px;background:linear-gradient(105deg,transparent 35%,rgba(255,230,170,.35) 50%,transparent 65%);background-size:250% 100%;animation:sw 4s ease-in-out infinite;pointer-events:none}
-@keyframes sw{from{background-position:120% 0}to{background-position:-120% 0}}
-.title{position:absolute;inset:auto 0 9vh 0;text-align:center}
-.title h1{font:400 clamp(60px,12vw,200px)/.8 var(--lux);letter-spacing:.18em;color:transparent;-webkit-text-stroke:1px var(--gold);margin-right:-.18em;opacity:0;animation:in 1.6s var(--surf) .3s forwards}
-.title p{font:italic 400 clamp(20px,2vw,28px) var(--lux);color:#e9dcc0;margin-top:10px;opacity:0;animation:in 1s var(--surf) 1.2s forwards}
-.title .meta{font:12px var(--mono);letter-spacing:.14em;color:#8d8d8d;margin-top:10px;opacity:0;animation:in 1s var(--surf) 1.5s forwards}
-@keyframes in{from{opacity:0;transform:translateY(20px);letter-spacing:.4em}to{opacity:1;transform:none}}
-.eye{position:absolute;top:22vh;left:50%;width:min(60vw,640px);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--or),transparent);opacity:.7}
-
-/* 2 brief */
-.brief{padding:150px 0 110px}
-.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
-.huge{font:400 clamp(110px,17vw,260px)/.8 var(--lux);color:var(--gold);letter-spacing:-.03em}
-.huge small{display:block;font:13px var(--mono);color:#999;letter-spacing:.1em;margin-top:16px}
-
-/* 3 identity: tilted */
-.idn{padding:110px 0}
-.trio{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:26px;margin-top:50px;align-items:center}
-.trio .slot{min-height:380px;border-radius:14px;transition:transform .8s var(--surf)}
-.trio .slot:nth-child(1){transform:rotate(-4deg) translateY(30px)}.trio .slot:nth-child(3){transform:rotate(4deg) translateY(30px)}
-.trio:hover .slot{transform:none}
-.idn .hand{color:var(--or)}
-
-/* 4 trophy: render vs drawing */
-.tro{padding:120px 0;background:#0f0e0c}
-.tro-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px;align-items:stretch}
-.tro-grid .slot{min-height:520px;border-radius:16px}
-.draw{background:#0d1626;border-radius:16px;padding:20px;position:relative;background-image:linear-gradient(rgba(120,160,220,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.12) 1px,transparent 1px);background-size:24px 24px}
-.draw svg{width:100%;height:100%}
-.draw .ln{fill:none;stroke:#cfe0ff;stroke-width:1.5;stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.4s var(--surf)}
-.draw .dm{fill:none;stroke:var(--or);stroke-width:1.2;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s var(--surf) 1.4s}
-.tro.in .draw .ln,.tro.in .draw .dm{stroke-dashoffset:0}
-.draw text{fill:var(--or);font:13px var(--mono)}
-.draw .lab{position:absolute;left:20px;top:16px;font:12px var(--mono);color:#cfe0ff}
-
-/* 5 tiers */
-.tiers{padding:120px 0}
-.pod{display:flex;justify-content:center;align-items:flex-end;gap:30px;margin-top:60px}
-.pod div{width:min(24vw,240px);text-align:center}
-.pod .cup{border-radius:110px 110px 10px 10px;aspect-ratio:.65;margin-bottom:14px;position:relative;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,.4)}
-.pod .cup::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1.2s var(--surf)}
-.pod div:hover .cup::after{transform:translateX(120%)}
-.pod .g .cup{background:linear-gradient(160deg,#f5d98f,#b8862f 60%,#6e4e17)}
-.pod .s .cup{background:linear-gradient(160deg,#f1f1f1,#9da3ab 60%,#585d64);width:86%;margin:0 auto 14px}
-.pod .b .cup{background:linear-gradient(160deg,#f0b98a,#a8642f 60%,#5d3315);width:76%;margin:0 auto 14px}
-.pod b{font:500 22px var(--lux)}.pod small{display:block;font:12px var(--mono);color:#999}
-.pod .cup.img{background:#0d0c0a;box-shadow:none}.pod .cup.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
-.pod .g{order:2}.pod .s{order:1}.pod .b{order:3}
-
-/* 6 kit unfold */
-.kit{height:300vh;background:#12100c}
-.kit .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-.kit h2{position:absolute;z-index:3;top:9vh;left:0;right:0;text-align:center}
-.piece{position:absolute;width:190px;height:210px;border-radius:12px;transition:transform 1.1s var(--surf);transform:translate(0,0) rotate(0)}
-.piece .slot{width:100%;height:100%;min-height:0;border-radius:12px;background-color:#1a1710}
-.kit .hand{position:absolute;bottom:10vh;color:var(--gold)}
-
-/* 7 on the day + outcome */
-.day{padding:130px 0}
-.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px;margin-top:40px}
-.mosaic .slot{min-height:0}
-.out{display:flex;gap:60px;flex-wrap:wrap;margin-top:90px;border-top:1px solid #2a2a2a;padding-top:40px}
-.out b{display:block;font:400 clamp(60px,8vw,110px)/.9 var(--lux);color:var(--gold)}
-.out small{font:12px var(--mono);color:#999}
-.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 34px;border-radius:22px;border:1px solid var(--gold2);color:#fff;text-decoration:none}
-.next b{font:500 clamp(26px,3vw,40px) var(--lux)}
-.next span.a{font-size:38px;color:var(--gold);transition:transform .5s var(--surf)}.next:hover span.a{transform:translateX(10px)}
-
-@media(max-width:900px){.brief-grid,.trio,.tro-grid{grid-template-columns:1fr}.trio .slot{transform:none!important}.pod{gap:10px}.mosaic{grid-template-columns:1fr 1fr}.mosaic .slot{grid-column:span 1!important}.piece{width:120px;height:140px}}
-</style>
-</head>
-<body class="">
-<div class="cprog"></div>
-<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html" aria-current="page">04 Lakshya</a><a href="policy-docs.html">05 Policy docs</a><a href="crm.html">06 WhatsApp</a><a href="opd.html">07 OPD</a></nav><span class="sp"></span></div>
-
-<!-- 1 HERO -->
-<header class="hero">
-  <div class="eye"></div>
-  <div class="trophy"><div class="slot filled"><img src="assets/lk/trophy-gold.webp" alt="Gold D trophy render" loading="lazy"></div><div class="sweep"></div></div>
-  <div class="title">
-    <h1>LAKSHYA</h1>
-    <p>Eye of the Tiger · The Power of Focus</p>
-    <div class="meta">PARTNER SUMMIT · 21 &amp; 23 JULY · BENGALURU</div>
-  </div>
-</header><i id="vt-head" hidden></i>
-<div class="wrap"></div>
-
-<!-- 2 BRIEF -->
-<section class="brief">
-  <div class="wrap brief-grid">
-    <div class="huge rv">1,000+<small>PARTNERS IN THE ROOM</small></div>
-    <div>
-      <p class="k rv">01 · The brief</p>
-      <h2 class="rv">Digit's top partners, one night a year. <i>Make it feel earned.</i></h2>
-      <p class="say rv" style="margin-top:18px">The theme was focus: a tiger that sees one thing. I built the identity around the eye and the gold, and carried it from the save-the-date to the trophy on stage.</p>
-    </div>
-  </div>
-  <div class="wrap"></div>
-</section>
-
-<!-- 3 IDENTITY -->
-<section class="idn">
-  <div class="wrap">
-    <p class="k rv">02 · The identity</p>
-    <h2 class="rv">Black, gold, <i>one orange eye.</i></h2>
-    <div class="trio">
-      <div class="slot filled rv"><img src="assets/lk/logo.webp" alt="Lakshya logo in gold on black" loading="lazy"></div>
-      <div class="slot filled contain rv" style="--d:.1s"><img src="assets/lk/inner-circle.webp" alt="Digit Inner Circle club mark" loading="lazy"></div>
-      <div class="slot filled rv" style="--d:.2s"><img src="assets/lk/save-the-date.webp" alt="Lakshya'25 save the date" loading="lazy"></div>
-    </div>
-    <p class="hand" style="margin-top:50px">orange used once per piece, always on the eye</p>
-    
-  </div>
-</section>
-
-<!-- 4 TROPHY -->
-<section class="tro" id="tro" data-in>
-  <div class="wrap">
-    <p class="k rv">03 · The trophy</p>
-    <h2 class="rv">Designed to be <i>made</i>, not just rendered.</h2>
-    <div class="tro-grid">
-      <div class="slot filled rv"><img src="assets/lk/trophy-final.webp" alt="Final gold D trophy on a black base" loading="lazy"></div>
-      <div class="draw rv"><span class="lab">FRONT ELEVATION · NOT TO SCALE</span>
-        <svg viewBox="0 0 400 520" aria-label="Line drawing of the trophy with base dimensions">
-          <path class="ln" d="M130 420 L130 150 Q130 70 200 70 Q270 70 270 150 L270 420"/>
-          <path class="ln" d="M160 400 L160 170 Q160 110 200 110 Q240 110 240 170 L240 400"/>
-          <path class="ln" d="M90 420 H310 V470 H90 Z"/>
-          <path class="dm" d="M90 495 H310 M90 488 V502 M310 488 V502"/><text x="168" y="516">30 cm</text>
-          <path class="dm" d="M335 420 V470 M328 420 H342 M328 470 H342"/><text x="346" y="450">base</text>
-          <path class="dm" d="M60 70 V470 M53 70 H67 M53 470 H67"/><text x="10" y="270" transform="rotate(-90 26 270)">height</text>
-        </svg>
-      </div>
-    </div>
-    
-  </div>
-</section>
-
-<!-- 5 TIERS -->
-<section class="tiers">
-  <div class="wrap" style="text-align:center">
-    <p class="k rv">04 · The club system</p>
-    <h2 class="rv">Gold, silver, bronze. <i>One family.</i></h2>
-    <div class="pod">
-      <div class="g rv"><div class="cup img"><img src="assets/lk/tier-gold.webp" alt="Gold club trophy, Lakshya Regional 26" loading="lazy"></div><b>Inner Circle Gold</b><small>Lakshya Regional '26</small></div>
-      <div class="s rv" style="--d:.1s"><div class="cup img"><img src="assets/lk/tier-silver.webp" alt="Silver club trophy, Lakshya Regional 26" loading="lazy"></div><b>Silver</b><small>Lakshya Regional '26</small></div>
-      <div class="b rv" style="--d:.2s"><div class="cup img"><img src="assets/lk/tier-bronze.webp" alt="Bronze club trophy, Lakshya Regional 26" loading="lazy"></div><b>Bronze</b><small>Lakshya Regional '26</small></div>
-    </div>
-    
-  </div>
-</section>
-
-<!-- 6 KIT UNFOLDS -->
-<section class="kit" id="kit">
-  <div class="pin">
-    <h2>The partner kit</h2>
-    <div class="piece" data-x="-480" data-y="-90" data-r="-10"><div class="slot filled"><img src="assets/lk/postcards.webp" alt="Jet Set Phuket trip postcards" loading="lazy"></div></div>
-    <div class="piece" data-x="-250" data-y="120" data-r="6"><div class="slot filled"><img src="assets/lk/gift-box.webp" alt="Inner Circle Gold Club gift box print" loading="lazy"></div></div>
-    <div class="piece" data-x="0" data-y="-40" data-r="-3"><div class="slot filled"><img src="assets/lk/thank-you.webp" alt="Thank-you note to partners" loading="lazy"></div></div>
-    <div class="piece" data-x="250" data-y="130" data-r="8"><div class="slot filled"><img src="assets/lk/luggage-tags.webp" alt="Luggage tag designs, front and back" loading="lazy"></div></div>
-    <div class="piece" data-x="480" data-y="-70" data-r="-6"><div class="slot filled"><img src="assets/lk/key-chain.webp" alt="Lakshya key chain, front and back" loading="lazy"></div></div>
-    <div class="piece" data-x="-120" data-y="240" data-r="-12"><div class="slot filled"><img src="assets/lk/stickers.webp" alt="Lakshya'26 sticker sheet" loading="lazy"></div></div>
-    <div class="piece" data-x="140" data-y="-160" data-r="4"><div class="slot filled"><img src="assets/lk/magnet.webp" alt="Fridge magnet mockup" loading="lazy"></div></div>
-    <p class="hand">everything a partner took home</p>
-  </div>
-</section>
-<div class="wrap"></div>
-
-<!-- 7 ON THE DAY -->
-<section class="day">
-  <div class="wrap">
-    <p class="k rv">05 · Around the night</p>
-    <h2 class="rv">Everything else the summit needed.</h2>
-    <div class="mosaic">
-      <div class="slot filled" style="grid-column:span 4;grid-row:span 3"><img src="assets/lk/gold-club.webp" alt="Inner Circle Gold Club screen graphic" loading="lazy"></div>
-      <div class="slot filled" style="grid-column:span 2;grid-row:span 2"><img src="assets/lk/trophy-named.webp" alt="Named CEO's Elite Club trophy" loading="lazy"></div>
-      <div class="slot filled" style="grid-column:span 2"><img src="assets/lk/gi-banner.webp" alt="Clove Dental partner offer banner" loading="lazy"></div>
-      <div class="slot filled contain" style="grid-column:span 2;grid-row:span 2"><img src="assets/lk/standee.webp" alt="Digit Life standee for the summit" loading="lazy"></div>
-      <div class="slot filled contain" style="grid-column:span 2;grid-row:span 2"><img src="assets/lk/award-gold-club.webp" alt="Gold Club award, Lakshya'26" loading="lazy"></div>
-      <div class="slot filled contain" style="grid-column:span 2;grid-row:span 2"><img src="assets/lk/regional-stickers.webp" alt="Regional summit sticker sheet" loading="lazy"></div>
-    </div>
-    
-    <div class="out">
-      <span class="rv"><b>1,000+</b><small>partners</small></span>
-      <span class="rv"><b>2</b><small>editions</small></span>
-      <span class="rv"><b>21</b><small>pieces on this page</small></span>
-    </div>
-    <a class="next" href="policy-docs.html"><span><span class="k">next · 05</span><br><b>Policy documents</b></span><span class="a">→</span></a>
-  </div>
-</section>
-
-<script src="case.js"></script>
-<script>
-(()=>{
-  const kit=document.getElementById('kit'),ps=[...document.querySelectorAll('.piece')];
-  window.caseScroll.push(()=>{
-    const p=reduceMotion?1:Math.min(1,pinProgress(kit)*1.4);const s=Math.min(1,innerWidth/1300);
-    ps.forEach((el,i)=>{el.style.transform=`translate(${el.dataset.x*p*s}px,${el.dataset.y*p*s}px) rotate(${el.dataset.r*p + (1-p)*(i*2-6)}deg)`});
-  });
-})();
-</script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lakshya ’25 · Dnyaneshwari Mandape</title><link rel="expect" href="#vt-head" blocking="render"><script src="case-vt.js"></script><style>
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){::view-transition-old(root){animation:vt-out .35s cubic-bezier(.4,0,1,1) both}::view-transition-new(root){animation:vt-in .55s cubic-bezier(.22,1,.36,1) both}::view-transition-group(case-card),::view-transition-group(case-img){animation-duration:.65s;animation-timing-function:cubic-bezier(.22,1,.36,1)}::view-transition-old(case-card),::view-transition-new(case-card),::view-transition-old(case-img),::view-transition-new(case-img){height:100%;object-fit:cover;overflow:clip}}
+@keyframes vt-out{to{opacity:0;transform:scale(.97);filter:blur(4px)}}@keyframes vt-in{from{opacity:0;transform:translateY(40px)}}
+@font-face{font-family:Book;src:url(assets/lakshya2/book.ttf)}@font-face{font-family:Book;font-style:italic;src:url(assets/lakshya2/book-italic.ttf)}
+*{box-sizing:border-box}body,figure,h1,h2,p{margin:0}body{font:16px/1.55 Arial,sans-serif;background:#100f0e;color:#f8f3e9;--gold:#f2c675;--paper:#f6f2ea;--pad:max(6.6vw,calc(50vw - 650px))}img{width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}.topbar,footer,.rule{display:flex;align-items:center;justify-content:space-between;gap:16px}.topbar,footer{padding:22px 4vw;font-size:14px}.topbar a.home{font-weight:500;letter-spacing:-.02em}small,.tag,.rule,figcaption{font:normal clamp(10px,.79vw,13px)/1.55 Arial;letter-spacing:.16em;text-transform:uppercase}.tag,small{color:var(--gold)}.tag{display:flex;align-items:center;gap:15px;margin-bottom:30px}.tag:before{content:'';width:36px;height:1px;background:currentColor}h1,h2{font:400 clamp(54px,6.55vw,110px)/.97 Book,Georgia,serif;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(78px,10vw,182px)}em{color:var(--gold)}p{font-size:clamp(16px,1.23vw,21px);max-width:42ch;margin-top:24px;color:#c5c0b8;text-wrap:pretty}section{padding:clamp(72px,8.4vw,154px) var(--pad)}.cream{background:var(--paper);color:#211c16}.cream em,.cream .tag,.cream small{color:#88612b}.cream p{color:#524c44}.two{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}.two>*{min-width:0}.hero{position:relative;overflow:hidden}.hero img{height:clamp(470px,calc(100vh - 66px),65vw);object-fit:cover;animation:arrive 2.5s ease-out both}@keyframes arrive{from{transform:scale(1.04);opacity:.75}to{transform:none;opacity:1}}.hero .rule{position:absolute;inset:auto 0 0;padding:8vw 4vw 2vw;background:linear-gradient(transparent,#090806ed);color:white}.hero .rule span:last-child{color:#f1d19d}figcaption{letter-spacing:.09em;color:#bdb5a8;margin-top:15px;font-size:11px}.cream figcaption{color:#736859}.opening{display:grid;grid-template-columns:1.22fr 1fr;align-items:end;gap:4vw}.opening p{margin:0 0 12px}.details{grid-column:1/-1;display:flex;gap:4vw;border-top:1px solid #ffffff30;padding-top:28px;justify-content:space-between;font-size:15px}.details small{display:block;margin-bottom:8px}
+.identity{background:#050505;grid-template-columns:1.35fr 1fr;gap:3vw;padding-left:0}.identity img{mask-image:linear-gradient(90deg,black 78%,transparent)}.invite{background:radial-gradient(ellipse at 28% 60%,#493522,#191611 55%,#100f0e);grid-template-columns:1fr 1fr}.device{max-width:324px;width:80%;margin:auto;border:6px solid #151412;border-radius:36px;padding:12px 3px;background:black;box-shadow:0 0 0 2px #ac9880,0 30px 55px #0009;transform:rotate(-5deg);overflow:hidden}.device img{border-radius:18px}.device:after{content:'';display:block;height:4px;width:32%;margin:8px auto 0;background:white;border-radius:3px}.intro{padding-bottom:4vw}.scene{background:var(--paper);padding:0 var(--pad)}.scene img{border:0}.scene figcaption{color:#655d52}.signs{grid-template-columns:1fr 1.72fr;padding-top:6vw}.signs figure:first-child{max-width:310px;margin:auto;width:85%}.signs img{box-shadow:0 14px 28px #39240626}.signs h2{font-size:clamp(40px,4.5vw,84px)}.signs article img{margin-top:3.6vw}.center{text-align:center}.center .tag{justify-content:center}.center .tag:before{display:none}.center p{margin:25px auto 0;max-width:55ch}.awards{background:radial-gradient(ellipse at bottom,#49321c,transparent 66%),#100e0d}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8vw;margin-top:5vw;text-align:left}.trio img{aspect-ratio:2/3;object-fit:contain}.year{padding-bottom:4vw}.kit{padding-top:6vw}.kit img{filter:drop-shadow(0 10px 9px #41290815)}.kit article img{margin-top:36px}.podium{background:radial-gradient(ellipse 70% 45% at 50% 73%,#674f32,#14110e 95%)}.podium .trio{gap:0;align-items:end;max-width:1080px;margin:5vw auto 0}.podium img{height:clamp(230px,31vw,480px);object-fit:contain;filter:drop-shadow(12px 15px 13px #0008)}.podium figure:nth-child(2) img{height:clamp(255px,36vw,560px)}.podium figcaption{text-align:center;border-top:1px solid #ba8a4e88;padding-top:18px;color:var(--gold)}footer{border-top:1px solid #fff2}
+@media(max-width:760px){.topbar,footer{padding:19px 5vw;font-size:12px}.topbar small{font-size:9px;letter-spacing:.07em}.hero img{height:63svh;min-height:385px;max-height:600px}.hero .rule{font-size:9px;letter-spacing:.07em;padding:70px 5vw 18px}.hero .rule span:last-child{text-align:right}.two,.opening{grid-template-columns:100%;gap:35px}.opening h1{font-size:21vw}.details{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:13px}.details div:last-child{grid-column:1/-1}.tag{margin-bottom:19px}.identity{padding:0 var(--pad) 64px}.identity img{mask-image:none}.invite .device{width:64%;max-width:275px}.invite article,.signs article{grid-row:1}.intro,.year{padding-bottom:32px}.scene{padding:0}.scene figcaption{padding:0 var(--pad);font-size:9px}.signs{padding-top:52px}.signs article img{margin-top:30px}.signs figure:first-child{max-width:228px}.trio{margin-top:36px;grid-template-columns:1fr 1fr;gap:22px 12px}.awards figure:first-child{grid-column:1/-1;width:73%;margin:auto}.trio figcaption{font-size:9px;margin-top:10px}.podium .trio{grid-template-columns:repeat(3,1fr);margin-top:45px}.podium img{height:40vw}.podium figure:nth-child(2) img{height:48vw}.podium figcaption{letter-spacing:.04em}.kit{padding-top:60px}.kit article{grid-row:1}h2{font-size:clamp(44px,12vw,70px)}}@media(prefers-reduced-motion:reduce){.hero img{animation:none}}
+.reach{align-self:center;border-left:1px solid #f2c67566;padding-left:5vw}.reach strong{display:block;font:400 clamp(78px,9vw,160px)/1 Book;color:var(--gold);letter-spacing:-.05em}.reach span{display:block;margin-top:12px;color:#e5ded2}.checkin figure{max-width:510px}.show{padding-bottom:0}.show figure{margin-top:5vw}.show figure img{width:100%;height:auto}.show p,.intro p{margin:0}.show figcaption{color:#c6baab}.outcome{border-top:1px solid #f2c67555}.outcome h3{font:400 clamp(32px,3vw,54px)/1.1 Book;margin:0;color:var(--gold)}.outcome p{margin-top:12px}.outcome h3:nth-of-type(2){border-top:1px solid #fff3;margin-top:30px;padding-top:30px}.hero img{height:auto;object-fit:contain}.podium .trio img{width:100%;object-fit:contain}.opening{padding-block:6vw}.intro{padding-bottom:50px}.show .two{margin-bottom:38px}figcaption{line-height:1.6}@media(max-width:760px){.hero img{min-height:0;max-height:none}.hero .rule{position:static;padding:15px 5vw;background:#100f0e}.reach{padding:0;border:0}.reach strong{font-size:17vw}.opening{gap:25px;padding-block:46px}.show figure{margin-inline:-6.6vw}.show figcaption{padding:0 6.6vw}.checkin article{grid-row:1}.intro{padding-bottom:30px}.awards .trio{gap:18px 12px}.two{gap:28px}} .drawing{background:#181614;gap:4vw}.drawing svg{width:100%;display:block}.awards .trio figcaption{line-height:1.55}.signs article img{box-shadow:none}.signs{padding-bottom:4vw}.checkin{padding-top:3vw}.identity article{padding-right:3vw}.identity img{mask-image:none}.opening .tag{letter-spacing:.11em}@media(max-width:760px){.signs{padding-bottom:58px}.checkin{padding-top:12px}.drawing figure{margin:0 -3vw}.identity article{padding:0}.identity img{margin-top:24px}.signs article{grid-row:auto}.signs figure:first-child{grid-row:1}.drawing figcaption{padding:0 3vw}}</style></head><body id="top"><div class="topbar"><a class="home" href="index.html#work">← Dnyaneshwari</a><small>04 &nbsp; / &nbsp; Event branding</small></div><main>
+<header class="hero"><img width="1672" height="941" alt="Lakshya 2025 stage concept with gold radial lighting and the event mark" src="assets/lakshya2/lakshya-2025-stage-concept-with-gold-radial-.webp"><div class="rule"><span>Digit Insurance &nbsp; · &nbsp; Bengaluru</span><span>Stage concept &nbsp; / &nbsp; AI mockup</span></div></header><i id="vt-head" hidden></i>
+<section class="opening"><div><div class="tag">Event identity &amp; environmental design</div><h1>Lakshya <em>’25</em></h1></div><div class="reach"><strong>1,000+</strong><span>attendees at Digit’s partner summit</span></div><div class="details"><div><small>My role</small>Visual designer</div><div><small>Scope</small>Event marketing, signage, awards & merchandise</div><div><small>21 & 23 July 2025</small>JW Marriott Bengaluru Prestige Golfshire Resort & Spa</div></div></section>
+<section class="identity two"><img width="1400" height="788" alt="Lakshya 2025 event mark with a gold wedge and radiating lines" src="assets/lakshya2/lakshya-2025-event-mark-with-a-gold-wedge-an.webp"><article><div class="tag">01 &nbsp; The design brief</div><h2>From a phone<br>to a <em>ballroom.</em></h2><p>I designed the visual identity for Digit’s annual partner summit and applied it across the event, from the first announcement to the signs at the venue and the awards partners took home.</p><p>The challenge was scale. The gold D had to be recognisable on a small screen, across the stage and in the outline of a trophy.</p></article></section><section class="invite two"><div class="device"><img width="666" height="1200" alt="Original Save the Date for 21 and 23 July at Prestige Golfshire" src="assets/lakshya2/original-save-the-date-for-21-and-23-july-at.webp"></div><article><div class="tag">02 &nbsp; Event marketing</div><h2>Our Lakshya<br>is <em>You.</em></h2><p>The save-the-date introduced the event with a message addressed to the partner. I grouped the date and venue below the headline so guests could find both details when they reopened the invitation.</p></article></section>
+<section class="cream two intro"><div><div class="tag">03 &nbsp; On-site branding</div><h2>At the <em>registration desk.</em></h2></div><p>In the foyer, the design had to work at two distances. A bold headline catches the eye across the room. Up close, three short points give partners a reason to stop and read.</p></section>
+<figure class="scene"><img width="1672" height="941" alt="Hotel registration concept with a full-height Digit Life Insurance roll-up standee" src="assets/lakshya2/hotel-registration-concept-with-a-full-heigh.webp"><figcaption>Registration area · AI mockup using the standee design</figcaption></figure>
+<section class="cream two signs"><figure><img width="500" height="1000" alt="Digit Life Insurance roll-up artwork with three illustrated selling points" src="assets/lakshya2/digit-life-insurance-roll-up-artwork-with-th.webp"><figcaption>01 / Pull-up standee · Print artwork</figcaption></figure><article><div class="tag">Designing for distance</div><h2>Down the standee.<br><em>Across the banner.</em></h2><p>For the pull-up, I stacked the headline, benefits and contact information in reading order. For the horizontal banner, I split the space between the offer and the steps to access it. The same yellow headings guide the eye through both formats.</p><img width="1200" height="410" alt="Wide benefits banner with service details on the left and app instructions on the right" src="assets/lakshya2/wide-benefits-banner-with-service-details-on.webp"><figcaption>02 / Benefits banner · Original artwork</figcaption></article></section><section class="cream two checkin"><figure><img width="1122" height="1402" alt="Partner lanyard with the Lakshya identity on a black badge" src="assets/lakshya2/partner-lanyard-with-the-lakshya-identity-on.webp"><figcaption>Partner badge · AI mockup</figcaption></figure><article><div class="tag">Registration materials</div><h2>At badge <em>size.</em></h2><p>On a badge, the hierarchy changes. The event mark stays at the top, while a single word, “Partner”, gets a clear space of its own beneath it.</p></article></section>
+<section class="two drawing"><article><div class="tag">04 &nbsp; Trophy development</div><h2>Building the <em>D.</em></h2><p>I kept the pointed edge of the event mark and opened up the centre. That gave the trophy a distinct outline even when the lettering was too small to read from the audience.</p><p>The upper face carries the event or club identity. The black base gives the recipient’s name a separate, high-contrast surface.</p></article>
+<figure><svg viewBox="0 0 530 480" role="img" aria-label="Reconstructed front elevation of the trophy. Overall height 30 centimetres, base width 14.5 centimetres.">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#ffffff" stroke-opacity=".09"/></pattern></defs>
+<rect width="530" height="480" fill="url(#grid)"/>
+<g fill="none" stroke="#d7c6a5" stroke-width="1.4"><path d="M169 350V106L238 42L307 106L281 350Z" fill="#c8af7b" fill-opacity=".09"/><path d="M147 350H323V406H147Z" fill="#101010"/><path d="M238 42H65M147 406H65M78 42V406M72 48L84 36M72 412L84 400M147 406V453M323 406V453M147 441H323M141 447L153 435M317 447L329 435"/><path d="M174 350V181H237L301 265L237 350Z M193 332V200H228L278 265L228 332Z" fill="#efbb56" fill-rule="evenodd" stroke="#ffe5b0"/><path d="M235 146H359M285 265H359M235 379H359" stroke-dasharray="3 4"/></g>
+<g fill="#f4d69a" font-family="Arial" font-size="17"><text x="235" y="468" text-anchor="middle">14.5 cm</text><text transform="translate(59 226) rotate(-90)" text-anchor="middle">30 cm</text><text x="367" y="151">Club mark</text><text x="367" y="270">Raised outline</text><text x="367" y="384">Winner’s name</text></g></svg><figcaption>Form study · Reconstructed from the renders and project dimensions</figcaption></figure></section>
+<section class="center awards"><div class="tag">05 &nbsp; Material &amp; finish studies</div><h2>How much <em>gold?</em></h2><p>I compared two ways of using gold. A solid face gives the trophy a strong silhouette. A clear panel draws the eye to the raised edge and leaves the event mark visible above it.</p><div class="trio"><figure><img width="933" height="1400" alt="Gold trophy design with an angular raised edge" src="assets/lakshya2/gold-trophy-design-with-an-angular-raised-ed.webp"><figcaption>01 / Opaque gold finish</figcaption></figure><figure><img width="933" height="1400" alt="Transparent trophy with gold frame and Lakshya mark" src="assets/lakshya2/transparent-trophy-with-gold-frame-and-laksh.webp"><figcaption>02 / Clear panel with gold trim</figcaption></figure><figure><img width="666" height="1000" alt="Personalised award with the recipient name on the plinth" src="assets/lakshya2/personalised-award-with-the-recipient-name-o.webp"><figcaption>03 / Club mark and name on black</figcaption></figure></div></section>
+<section class="cream two year"><div><div class="tag">06 &nbsp; The next edition · 2026</div><h2>Something to <em>take home.</em></h2></div><p>For the next edition, the gold shape became a keyring. Travel tags, postcards and stickers brought a more playful side of Digit into the partner kit.</p></section>
+<figure class="scene"><img width="1672" height="941" alt="Partner kit concept with Gold Club box, keyring, tag, postcards and stickers" src="assets/lakshya2/partner-kit-concept-with-gold-club-box-keyri.webp"><figcaption>Partner kit · AI styling study based on the original merchandise artwork</figcaption></figure>
+<section class="cream two kit"><figure><img width="1000" height="925" alt="Six luggage tag designs with travel illustrations and name panels" src="assets/lakshya2/six-luggage-tag-designs-with-travel-illustra.webp"><figcaption>Luggage tags · Original designs</figcaption></figure><article><h2>Room for <em>a name.</em></h2><p>The postcards are full of colour. On the tags, I kept the illustrations against black and left a clear white panel for each traveller’s details.</p><img width="1000" height="922" alt="Travel postcard series with layered photographs and yellow borders" src="assets/lakshya2/travel-postcard-series-with-layered-photogra.webp"><figcaption>Travel postcards · Original designs</figcaption></article></section>
+<section class="center podium"><div class="tag">Lakshya Regional ’26</div><h2>Three clubs, <em>one silhouette.</em></h2><p>For the regional awards, a curved black profile brings the three tiers together. The emblem changes from a bronze star to a silver medallion and a gold laurel, so each club has its own distinction.</p><div class="trio"><figure><img width="388" height="871" alt="Silver Club regional trophy" src="assets/lakshya2/silver-club-regional-trophy.webp"><figcaption>silver club</figcaption></figure><figure><img width="388" height="873" alt="Gold Club regional trophy" src="assets/lakshya2/gold-club-regional-trophy.webp"><figcaption>gold club</figcaption></figure><figure><img width="707" height="1000" alt="Bronze Club regional trophy" src="assets/lakshya2/bronze-club-regional-trophy.webp"><figcaption>bronze club</figcaption></figure></div></section><section class="outcome two"><div><div class="tag">07 &nbsp; Design impact</div><h2>What <em>carried forward.</em></h2></div><article><h3>1,000+ attendees</h3><p>Across two July dates in Bengaluru, Digit used the Lakshya identity to welcome partners, bring them together in the ballroom and recognise individual achievements.</p><h3>Three regional award tiers</h3><p>In 2026, the black-and-gold palette carried through to Bronze, Silver and Gold Club awards. The angular mark also found a smaller, everyday use as a keyring in the partner kit.</p></article></section></main><footer><span>Dnyaneshwari Mandape</span><a href="#top">Back to top ↑</a></footer></body></html>
