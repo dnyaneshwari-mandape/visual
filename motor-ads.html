@@ -6,6 +6,8 @@
 <title>Motor ad system · Dnyaneshwari Mandape</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="case.css">
+<link rel="expect" href="#vt-head" blocking="render">
+<script src="case-vt.js"></script>
 <style>
 :root{--y:#FFBB00;--bk:#111;--cream:#FFF6DC;--accent:#111;--ad:'Archivo',sans-serif}
 body{background:#fff;color:var(--bk);font:17px/1.55 'Archivo',system-ui,sans-serif}
@@ -73,7 +75,7 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
 .grp{flex:0 0 auto;scroll-snap-align:start}
 .grp h3{font:800 24px/1 var(--ad);font-stretch:85%;text-transform:uppercase;color:var(--y);margin-bottom:12px}
 .grp .row{display:flex;gap:10px}
-.grp img{height:200px;width:auto;border-radius:6px;background:#fff;pointer-events:none}
+.grp img{height:139px;width:auto;border-radius:6px;background:#fff;pointer-events:none}
 .mx .hand{color:var(--y)}
 
 /* 5 A/B */
@@ -96,7 +98,7 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
 </head>
 <body class="">
 <div class="cprog"></div>
-<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html">02 3D icons</a><a href="motor-ads.html" aria-current="page">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a></nav><span class="sp"></span><button id="tgl" aria-pressed="false">notes: off</button></div>
+<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html">02 3D icons</a><a href="motor-ads.html" aria-current="page">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a><a href="policy-docs.html">05 Policy docs</a><a href="crm.html">06 WhatsApp</a><a href="opd.html">07 OPD</a></nav><span class="sp"></span></div>
 
 <!-- 1 HERO -->
 <header class="hero">
@@ -104,9 +106,9 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
   <div class="over"><div>
     <h1>One layout.<small>120+ live ads for Digit motor insurance</small></h1>
     <p class="hand">every one of these runs on the same skeleton</p>
-    <div class="ann dk" style="margin:24px auto 0;text-align:left"><b>MOTION 1 of 3.</b> Real captures from the Google Ads Transparency Center scroll in tilted columns, up and down. <b>RED LINE:</b> before launch, keep only ads with your ad codes. The current wall mixes in some by other designers.</div>
+    
   </div></div>
-</header>
+</header><i id="vt-head" hidden></i>
 
 <!-- 2 PROBLEM -->
 <section class="prob">
@@ -120,7 +122,7 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
       <div><span>blue?</span></div><div><span>no CTA</span></div><div style="background:#ffe08a"><span>3 fonts</span></div><div><span>purple??</span></div><div style="background:#111"><span>tiny logo</span></div><div><span>stock photo</span></div>
     </div>
   </div>
-  <div class="wrap"><div class="ann"><b>RE-ENGINEER.</b> A rough "before" board: the kind of mixed one-offs the system replaced. Recreate from memory as low-fi sketches (not real ads) so nothing is misattributed.</div></div>
+  <div class="wrap"></div>
 </section>
 
 <!-- 3 SYSTEM (pinned, one live ad) -->
@@ -142,7 +144,7 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
       <div class="ad" id="ad">
         <div class="z brand" data-z="brand"><i>digit</i>INSURANCE</div>
         <div class="z hl" data-z="headline">Bike insurance expiring soon?</div>
-        <div class="z hero-img" data-z="hero"><img src="assets/ads/hero-rider.jpg" alt=""></div>
+        <div class="z hero-img" data-z="hero"><img src="assets/hd/ad-hero-bike.webp" alt=""></div>
         <div class="z" data-z="CTA"><div class="cta">Renew in 2 minutes <span>→</span></div></div>
         <div class="z legal" data-z="legal">UIN ··· · IRDAI Reg. No. ··· · Ad code ··· · T&amp;C apply</div>
         <div class="pill">starting <b>@ ₹714</b>/yr</div>
@@ -151,7 +153,7 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
     </div>
   </div>
 </section>
-<div class="wrap"><div class="ann"><b>MOTION 2 of 3 · the signature.</b> This is a live HTML ad, not a picture. As you scroll it outlines its zones, explodes into layers in 3D, then reflows through 1:1, 4:5, 9:16 and 1.91:1. <b>NEED:</b> the layered master file and the hero photo you used (the current hero is a crop from a finished ad).</div></div>
+<div class="wrap"></div>
 
 <!-- 4 MATRIX -->
 <section class="mx">
@@ -161,21 +163,21 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
     <p class="hand rv" style="margin-top:12px">drag sideways →</p>
   </div>
   <div class="drag" id="drag"></div>
-  <div class="wrap"><div class="ann dk"><b>INTERACTION.</b> Drag the strip; ads are grouped by the message they test. Real captures, so this doubles as "in the wild" proof.</div></div>
+  <div class="wrap"></div>
 </section>
 
 <!-- 5 A/B -->
 <section class="ab">
   <div class="wrap">
-    <p class="k rv">04 · Testing</p>
-    <h2 class="rv">With the face, or without?</h2>
-    <p class="say rv" style="margin-top:16px">We ran the same ad with and without the brand ambassador to see if the face earned its space.</p>
+    <p class="k rv">04 · With or without</p>
+    <h2 class="rv">The face is optional. The layout isn't.</h2>
+    <p class="say rv" style="margin-top:16px">Some ads carry the brand ambassador and some can't. The skeleton had to hold either way. On the left, a car ad built around him. On the right, a bike ad where the bike takes his spot. Same zones, same type, same yellow.</p>
     <div class="vs">
-      <div class="slot rv"><span><b>Version A · with ambassador</b>your ad file (VK_change)</span></div>
-      <em>vs</em>
-      <div class="slot rv"><span><b>Version B · without</b>your ad file (without VK_Adcode)</span></div>
+      <div class="slot filled contain rv"><img src="assets/ads/ab-with.webp" alt="Car insurance ad with the brand ambassador" loading="lazy"></div>
+      <em>&amp;</em>
+      <div class="slot filled contain rv"><img src="assets/ads/ab-without.webp" alt="Bike insurance ad without the brand ambassador" loading="lazy"></div>
     </div>
-    <div class="ann"><b>NEED:</b> both files, plus which one won, only if you can share it. If no result, keep the pair and say "we tested", nothing more.</div>
+    
   </div>
 </section>
 
@@ -188,7 +190,7 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
       <span class="rv" style="--d:.1s"><b>8</b><small>message angles tested side by side</small></span>
       <span class="rv" style="--d:.2s"><b>0</b><small>redesigns per new offer</small></span>
     </div>
-    <div class="ann"><b>CONFIRM</b> all three numbers. Add CTR / CPA if marketing will share them.</div>
+    
     <a class="next" href="lakshya.html"><span><span class="k" style="color:#fff">next · 04</span><br><b>Lakshya</b></span><span class="a">→</span></a>
   </div>
 </section>
@@ -199,18 +201,20 @@ h2{font:800 clamp(38px,5.4vw,78px)/.95 var(--ad);font-stretch:85%;letter-spacing
   const n=i=>`assets/ads/live-${String(i).padStart(2,'0')}.jpg`;
   // hero columns
   const cols=document.getElementById('cols');
-  for(let c=0;c<7;c++){const ids=[];for(let r=0;r<8;r++)ids.push(((c*8+r)%53)+1);
-    const html=ids.map(i=>`<img src="${n(i)}" alt="" loading="lazy">`).join('');
+  const HD=['ad-pay-as-you-drive','ad-save-bonus','ad-more-coverage','ad-save-85','ad-new-car','ad-2w-ladakh','ad-winter',
+    'ad-bike-714','ad-expiring','ad-one-more-step','ad-credit-score','ad-download-app','ad-puc','ad-challans','ad-garages'];
+  for(let c=0;c<7;c++){const ids=[];for(let r=0;r<6;r++)ids.push(HD[(c*4+r*3)%HD.length]);
+    const html=ids.map(i=>`<img src="assets/hd/${i}.webp" alt="" loading="lazy" decoding="async">`).join('');
     cols.insertAdjacentHTML('beforeend',`<div class="col" style="animation-duration:${50+c*6}s">${html}${html}</div>`)}
   // matrix groups (by message, from the live set)
-  const groups=[['Renew before expiry',[16,17,18,19,26,27]],['₹714 bike cover',[8,10,14,23,24,28]],['Avoid fines',[21,31,39,40,43]],['Cashless garages',[15,25,30,45]],['Pay as you drive',[46,47,48,50]],['Comprehensive cover',[7,49,53]],['Ride worry-free',[9,20,36,37]],['Policy renewal',[1,2,3,6,13]]];
+  const groups=[['Renew before expiry',[16,17,18,19,26,27]],['₹714 bike cover',[8,10,14,23,24,28]],['Avoid fines',[21,31,39,40,43]],['Cashless garages',[15,25,30,45]],['Pay as you drive',[46,47,48,50]],['Comprehensive cover',[7,49]],['Ride worry-free',[9,20,36,37]],['Policy renewal',[1,2,3,6,13]]];
   document.getElementById('drag').innerHTML=groups.map(([t,ids])=>`<div class="grp"><h3>${t}</h3><div class="row">${ids.map(i=>`<img src="${n(i)}" alt="${t} ad" loading="lazy">`).join('')}</div></div>`).join('');
   const d=document.getElementById('drag');let down=false,sx,sl;
   d.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=d.scrollLeft});addEventListener('pointerup',()=>down=false);
   d.addEventListener('pointermove',e=>{if(down)d.scrollLeft=sl-(e.clientX-sx)});
   // pinned system
   const sys=document.getElementById('sys'),ad=document.getElementById('ad'),st=[...document.querySelectorAll('#stp>div')],fm=[...document.querySelectorAll('#fmt span')];
-  const sizes=[[420,420],[420,420],[420,420],[400,500],[330,586],[620,325]];
+  const sizes=[[420,420],[420,420],[420,420],[400,500],[330,586],[]];
   let last=-1;
   window.caseScroll.push(()=>{
     const i=Math.min(5,Math.floor(pinProgress(sys)*6.3));if(i===last)return;last=i;

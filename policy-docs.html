@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy documents · Dnyaneshwari Mandape</title>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+<link rel="expect" href="#vt-head" blocking="render">
+<script src="case-vt.js"></script>
+<style>
+:root{--y:#FFBB00;--ink:#1b1b1b;--paper:#F3F1EA;--line:#d9d5c8;--accent:#FFBB00;--doc:'Mulish',system-ui,sans-serif}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--doc)}
+.cbar{color:#fff}
+.k{font:12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#5e594b}
+h2{font:900 clamp(36px,4.8vw,68px)/1.02 var(--doc);letter-spacing:-.03em;max-width:18ch}
+.say{font-size:18px;max-width:46ch;color:#4a463b}
+
+/* 1 hero: four covers fanned like papers on a desk */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:40px;padding:110px 40px 60px;max-width:1320px;margin:0 auto}
+.hero h1{font:900 clamp(52px,7vw,112px)/.92 var(--doc);letter-spacing:-.04em}
+.hero h1 span{background:var(--y);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero .lede{font-size:clamp(18px,1.6vw,22px);max-width:32ch;margin-top:22px;color:#3b382f}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.hero .meta span{font:12px var(--mono);border:1px solid var(--ink);border-radius:99px;padding:5px 11px}
+.hero .meta .live{background:var(--ink);color:var(--y)}
+.desk{position:relative;aspect-ratio:1.05}
+.desk img{position:absolute;width:44%;border-radius:4px;box-shadow:0 18px 40px rgba(40,34,18,.18),0 1px 0 rgba(0,0,0,.05);transition:transform 1s var(--surf)}
+.desk img:nth-child(1){left:2%;top:12%;transform:rotate(-9deg)}
+.desk img:nth-child(2){left:20%;top:4%;transform:rotate(-3deg)}
+.desk img:nth-child(3){left:38%;top:8%;transform:rotate(4deg)}
+.desk img:nth-child(4){left:55%;top:16%;transform:rotate(10deg)}
+.desk:hover img:nth-child(1){transform:rotate(-12deg) translate(-14px,4px)}.desk:hover img:nth-child(4){transform:rotate(13deg) translate(14px,4px)}
+
+/* 2 brief */
+.brief{padding:120px 0 90px;border-top:1px solid var(--line)}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.three div{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.three b{display:block;font:800 20px var(--doc)}
+.three small{font-size:14px;color:#6b665a}
+
+/* 3 anatomy: one cover with numbered zones */
+.anat{padding:110px 0;background:#fff}
+.anat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:start;margin-top:50px}
+.sheet{position:relative;border-radius:6px;box-shadow:0 24px 60px rgba(40,34,18,.16);position:sticky;top:80px}
+.sheet img{width:100%;border-radius:6px}
+.sheet i{position:absolute;left:var(--x);top:var(--y);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--ink);color:var(--y);font:700 13px/28px var(--mono);font-style:normal;text-align:center;box-shadow:0 0 0 4px rgba(255,187,0,.55)}
+.zones{list-style:none;counter-reset:z;display:flex;flex-direction:column;gap:26px}
+.zones li{counter-increment:z;display:grid;grid-template-columns:40px 1fr;gap:4px 14px}
+.zones li::before{content:counter(z);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--y);font:700 14px/32px var(--mono);text-align:center}
+.zones b{font:800 19px var(--doc)}
+.zones span{color:#5b574b;font-size:16px}
+
+/* 4 swaps: same frame, different drawing */
+.swap{padding:120px 0}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.row figure img{width:100%;border-radius:4px;box-shadow:0 12px 26px rgba(40,34,18,.14);transition:transform .6s var(--surf)}
+.row figure:hover img{transform:translateY(-8px)}
+.row figcaption{font:12px var(--mono);color:#6b665a;margin-top:10px}
+.swap .hand{color:#b07d00;margin-top:40px}
+
+/* 5 types: quote, proposal, schedule */
+.types{padding:110px 0;background:var(--ink);color:#f3f1ea}
+.types .k{color:var(--y)}
+.types .say{color:#cfcabb}
+.trip{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.trip figure img{width:100%;border-radius:4px}
+.trip figcaption{font:12px var(--mono);color:#bdb7a5;margin-top:10px}
+.out{display:flex;gap:60px;flex-wrap:wrap;margin-top:80px;border-top:1px solid #3a3a3a;padding-top:36px}
+.out b{display:block;font:900 clamp(48px,6vw,84px)/.9 var(--doc);color:var(--y);letter-spacing:-.03em}
+.out small{font:12px var(--mono);color:#aaa}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding:30px 34px;border-radius:22px;background:var(--y);color:var(--ink);text-decoration:none}
+.next b{font:900 clamp(26px,3vw,40px) var(--doc);letter-spacing:-.02em}
+.next span.a{font-size:38px;transition:transform .5s var(--surf)}.next:hover span.a{transform:translateX(10px)}
+
+@media(max-width:900px){.hero,.brief-grid,.anat-grid{grid-template-columns:1fr}.hero{padding:90px 20px 40px}.three,.trip{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.sheet{position:relative;top:0}}
+</style>
+</head>
+<body class="">
+<div class="cprog"></div>
+<div class="cbar"><a href="index.html#work" class="home">← Dnyaneshwari</a><nav><a href="valueattics.html">01 Valueattics</a><a href="icons-3d.html">02 3D icons</a><a href="motor-ads.html">03 Motor ads</a><a href="lakshya.html">04 Lakshya</a><a href="policy-docs.html" aria-current="page">05 Policy docs</a><a href="crm.html">06 WhatsApp</a><a href="opd.html">07 OPD</a></nav><span class="sp"></span></div>
+
+<!-- 1 HERO -->
+<header class="hero">
+  <div>
+    <p class="k">05 · Print system · Digit Insurance</p>
+    <h1 style="margin-top:16px">One cover for <span>every policy</span></h1>
+    <p class="lede">Quotes, proposal forms and policy schedules for bikes, cars, homes, shops and health, all on one layout. Only the drawing changes.</p>
+    <div class="meta"><span class="live">Live</span><span>layout</span><span>line illustration</span><span>print + PDF</span></div>
+  </div>
+  <div class="desk" aria-label="Four policy quote covers fanned out">
+    <img src="assets/more/doc-2w-hi.webp" alt="Bike policy quote cover with two riders">
+    <img src="assets/more/doc-car.webp" alt="Car policy quote cover with a family in a car">
+    <img src="assets/more/doc-home.webp" alt="Home policy quote cover with a house">
+    <img src="assets/more/doc-shop.webp" alt="Shop policy quote cover with a shopfront">
+  </div>
+</header><i id="vt-head" hidden></i>
+
+<!-- 2 BRIEF -->
+<section class="brief">
+  <div class="wrap brief-grid">
+    <div>
+      <p class="k rv">01 · The brief</p>
+      <h2 class="rv" style="margin-top:14px">Three documents, every product, one look.</h2>
+    </div>
+    <div>
+      <p class="say rv">Every Digit product sends the customer the same three papers. I designed one cover that any product can drop into, so a bike quote and a health schedule look like they came from the same company.</p>
+      <div class="three">
+        <div class="rv"><b>Quote</b><small>what it will cost</small></div>
+        <div class="rv" style="--d:.08s"><b>Proposal form</b><small>what you told us</small></div>
+        <div class="rv" style="--d:.16s"><b>Policy schedule</b><small>what you're covered for</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 ANATOMY -->
+<section class="anat">
+  <div class="wrap">
+    <p class="k rv">02 · The skeleton</p>
+    <h2 class="rv" style="margin-top:14px">Six zones, top to bottom.</h2>
+    <div class="anat-grid">
+      <div class="sheet rv">
+        <img src="assets/more/doc-car.webp" alt="Car policy quote cover" loading="lazy">
+        <i style="--x:50%;--y:4%">1</i><i style="--x:64%;--y:13%">2</i><i style="--x:84%;--y:33%">3</i><i style="--x:16%;--y:56%">4</i><i style="--x:8%;--y:75%">5</i><i style="--x:60%;--y:90%">6</i>
+      </div>
+      <ol class="zones">
+        <li class="rv"><b>Brand bar</b><span>The logo sits in the same black tab on every cover.</span></li>
+        <li class="rv"><b>Product + document type</b><span>Product name in bold, the document type in a pill under it, so a stack of papers sorts itself.</span></li>
+        <li class="rv"><b>One line drawing</b><span>Grey line art with a single touch of yellow. This is the only part that changes between products.</span></li>
+        <li class="rv"><b>A note to the customer</b><span>A short line addressed to them by name, set in a card so it reads like a message, not a clause.</span></li>
+        <li class="rv"><b>The numbers that matter</b><span>Quote number, start and end dates and who is insured, in a plain table.</span></li>
+        <li class="rv"><b>Get the app</b><span>A QR code and the sign-off. Same corner, every time.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4 SWAPS -->
+<section class="swap">
+  <div class="wrap">
+    <p class="k rv">03 · What changes</p>
+    <h2 class="rv" style="margin-top:14px">Only the drawing.</h2>
+    <p class="say rv" style="margin-top:16px">Each product gets one scene: two riders on a bike, a family in a car, a house, a shopfront, a pair flexing for health. Everything around the drawing stays put.</p>
+    <div class="row">
+      <figure class="rv"><img src="assets/more/doc-2w-hi.webp" alt="Bike quote cover" loading="lazy"><figcaption>Two-wheeler</figcaption></figure>
+      <figure class="rv" style="--d:.06s"><img src="assets/more/doc-car.webp" alt="Car quote cover" loading="lazy"><figcaption>Car</figcaption></figure>
+      <figure class="rv" style="--d:.12s"><img src="assets/more/doc-home.webp" alt="Home quote cover" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure class="rv" style="--d:.18s"><img src="assets/more/doc-shop.webp" alt="Shop quote cover" loading="lazy"><figcaption>Shop</figcaption></figure>
+    </div>
+    <p class="hand">grey lines, one yellow accent, no exceptions</p>
+  </div>
+</section>
+
+<!-- 5 TYPES + OUTCOME -->
+<section class="types">
+  <div class="wrap">
+    <p class="k rv">04 · One product, three papers</p>
+    <h2 class="rv" style="margin-top:14px">Health, end to end.</h2>
+    <p class="say rv" style="margin-top:16px">Same drawing, same layout. The pill tells you which paper you're holding, and the footer changes to point health customers at their wellness benefits.</p>
+    <div class="trip">
+      <figure class="rv"><img src="assets/more/doc-health-quote.webp" alt="Health quote cover" loading="lazy"><figcaption>Quote</figcaption></figure>
+      <figure class="rv" style="--d:.08s"><img src="assets/more/doc-health-proposal.webp" alt="Health proposal form cover" loading="lazy"><figcaption>Proposal form</figcaption></figure>
+      <figure class="rv" style="--d:.16s"><img src="assets/play/policy-schedule.webp" alt="Health policy schedule cover" loading="lazy"><figcaption>Policy schedule</figcaption></figure>
+    </div>
+    <div class="out">
+      <span class="rv"><b>Live</b><small>on Digit's policy documents</small></span>
+      <span class="rv" style="--d:.1s"><b>3</b><small>document types</small></span>
+      <span class="rv" style="--d:.2s"><b>1</b><small>layout</small></span>
+    </div>
+    <a class="next" href="crm.html"><span><span class="k" style="color:var(--ink)">next · 06</span><br><b>WhatsApp &amp; RCS</b></span><span class="a">→</span></a>
+  </div>
+</section>
+
+<script src="case.js"></script>
+</body>
+</html>
