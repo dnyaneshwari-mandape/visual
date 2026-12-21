@@ -153,12 +153,24 @@ h2.big em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em}
 .s-crm .pic img{width:78%;left:11%}.s-crm .pic img:nth-child(1){top:9%;transform:rotate(-3deg)}.s-crm .pic img:nth-child(2){top:46%;transform:rotate(2deg)}
 .s-opd .pic img{width:36%;top:10%}.s-opd .pic img:nth-child(1){left:12%;transform:rotate(-5deg)}.s-opd .pic img:nth-child(2){left:52%;top:14%;transform:rotate(5deg)}
 .more{margin-top:90px}
-.more .row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;margin-top:22px}
-.more figure{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.more figure img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
-.more figure:hover img{transform:scale(1.04)}
-.more figcaption{padding:14px 16px;font-size:15px;display:flex;justify-content:space-between;gap:10px}
-.more figcaption span{color:var(--slate);font:12px var(--mono);align-self:center}
+.more .out{display:grid;gap:18px;margin-top:22px}
+.more .out>div{border-radius:24px;overflow:hidden}
+.more .pill{font:12px var(--mono);border:1px solid currentColor;border-radius:99px;padding:5px 11px;opacity:.8;white-space:nowrap;align-self:start}
+.more .out b{display:block;font:700 clamp(30px,3.4vw,46px)/1.05 var(--disp);letter-spacing:-.02em}
+.more .out p{font-size:17px;line-height:1.5;opacity:.85;margin-top:10px;max-width:34ch}
+/* Rasotsav: one box per state, the strip slides sideways as the section scrolls past */
+.rs{background:#10281a;color:#f3ead6}
+.rs-top{display:flex;justify-content:space-between;align-items:start;gap:20px;padding:30px 34px 24px}
+.rs-view{overflow:hidden;padding:0 34px 34px}
+.rs-track{display:flex;gap:14px;width:max-content;will-change:transform}
+.rs-track img{display:block;height:clamp(200px,24vw,310px);aspect-ratio:16/9;width:auto;border-radius:14px;object-fit:cover;box-shadow:0 18px 36px rgba(0,0,0,.35)}
+/* Scinan: the mark on a card, a sign, a bottle and a phone */
+.sc{background:#0b0b0b;color:#f2f0ea;display:grid;grid-template-columns:1.4fr 1fr}
+.sc img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.sc .t{padding:34px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.sc .t b{color:#B5D630}
+.sc .tags{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){.rs-view{overflow-x:auto}.rs-track{transform:none!important}}
 
 /* 05 process */
 .proc{background:var(--ink);color:var(--canvas)}
@@ -201,7 +213,11 @@ h2.big em{font:italic 400 1.08em var(--serif);letter-spacing:-.01em}
   .pin.hide-s{display:none}
   .pin span{display:none}
   .scroll{display:none}
-  .more .row,.also .row3{grid-template-columns:1fr}
+  .also .row3{grid-template-columns:1fr}
+  .sc{grid-template-columns:1fr}
+  .sc .t{padding:24px 22px 26px}
+  .rs-top{padding:24px 22px 18px;flex-direction:column;gap:12px}
+  .rs-view{padding:0 22px 24px}
 }
 @media (max-width:720px){
   .chap .vis img{aspect-ratio:4/5}
@@ -686,14 +702,27 @@ html.hlx-on .about-one{border-radius:0;box-shadow:none;background-color:#121214;
     </div>
 
     <div class="more" id="more">
-      <div style="display:flex;justify-content:space-between;align-items:end;gap:20px">
-        <h3 style="font:600 26px var(--sans)">Outside the day job</h3>
-        <span class="hand">small studio,<br>same care</span>
-      </div>
-      <div class="row">
-        <figure class="rv"><img src="assets/home/rasotsav-14.jpg" alt="Rasotsav regional snack boxes"><figcaption>Rasotsav · regional snack packaging<span>college</span></figcaption></figure>
-        <figure class="rv" style="--d:.08s"><img src="assets/home/scinan-9.jpg" alt="Scinan identity on signage and cards"><figcaption>Scinan · identity<span>freelance</span></figcaption></figure>
-        <figure class="rv" style="--d:.16s"><img src="assets/home/rasotsav-9.jpg" alt="Rasotsav packaging detail"><figcaption>Rasotsav · box family<span>college</span></figcaption></figure>
+      <h3 style="font:600 26px var(--sans)">Outside the day job</h3>
+      <div class="out">
+        <div class="rs rv" id="rasotsav">
+          <div class="rs-top">
+            <div><b>Rasotsav</b><p>Regional snack boxes, each state with its own pattern and palette.</p></div>
+            <span class="pill">college</span>
+          </div>
+          <div class="rs-view"><div class="rs-track">
+            <img src="assets/home/rasotsav-14-c.webp" alt="Rasotsav Tamil Nadu snack box among flowers" width="1400" height="788" loading="lazy">
+            <img src="assets/home/rasotsav-7-c.webp" alt="Rasotsav Maharashtra and Gujarat boxes on a shelf" width="1400" height="788" loading="lazy">
+            <img src="assets/home/rasotsav-9-c.webp" alt="Rasotsav box lid with the brand pattern" width="1400" height="788" loading="lazy">
+            <img src="assets/home/rasotsav-12-c.webp" alt="Open Rasotsav box with roasted snacks" width="1400" height="788" loading="lazy">
+          </div></div>
+        </div>
+        <div class="sc rv" style="--d:.08s">
+          <img src="assets/home/scinan-9.jpg" alt="Scinan identity on signage, cards, a bottle and an app icon" width="1400" height="934" loading="lazy">
+          <div class="t">
+            <div><b>Scinan</b><p>A mark built to sit on a card, a sign and an app icon.</p></div>
+            <div class="tags"><span class="pill">freelance</span><span class="pill">identity</span><span class="pill">signage</span><span class="pill">stationery</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -771,6 +800,18 @@ html.hlx-on .about-one{border-radius:0;box-shadow:none;background-color:#121214;
 
   
 })();
+</script>
+<script>
+/* Rasotsav strip slides sideways while the card scrolls through the screen */
+(()=>{const card=document.getElementById('rasotsav');if(!card||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const view=card.querySelector('.rs-view'),track=card.querySelector('.rs-track');let ox=0,tick=false;
+const measure=()=>{ox=Math.max(0,track.scrollWidth-view.clientWidth+68)};
+const update=()=>{tick=false;const r=card.getBoundingClientRect(),vh=innerHeight;
+ if(r.bottom<-50||r.top>vh+50)return;
+ const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(vh*.75)));track.style.transform='translate3d('+(-p*ox).toFixed(1)+'px,0,0)'};
+const queue=()=>{if(!tick){tick=true;requestAnimationFrame(update)}};
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{measure();queue()});addEventListener('load',()=>{measure();queue()});
+measure();update();})();
 </script>
 <script>
 (()=>{const n=document.getElementById('nav'),b=n.querySelector('.burger');

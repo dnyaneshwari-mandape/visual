@@ -45,20 +45,24 @@ function start() {
   const camera = new THREE.PerspectiveCamera(52, 1, .1, 200);
   document.documentElement.classList.add('hlx-on');
 
-  // ---- the eight 16:9 covers, in the order of the Work section then four more: [image, link]
-  // the set runs twice so the spiral stays full from the first scroll to the last
-  const SET = [
-    ['assets/cards/wide-valueattics.webp', 'valueattics.html'],
-    ['assets/cards/wide-3d-language.webp', 'icons-3d.html'],
-    ['assets/cards/wide-motor.webp', 'motor-ads.html'],
-    ['assets/cards/wide-lakshya.webp', 'lakshya.html'],
-    ['assets/cards/wide-product-design.webp', 'https://dnyaneshwarimandape.in/'],
-    ['assets/cards/wide-ai.webp', null],
-    ['assets/cards/wide-element-store.webp', null],
-    ['assets/cards/wide-design-in-progress.webp', null],
-  ];
-  const REPEATS = 2;
-  const WORK = Array.from({ length: REPEATS }, () => SET).flat();
+  // ---- eleven 16:9 covers: the four projects, four more pieces, and three fillers: [image, link]
+  const COVER = {
+    va:     ['assets/cards/wide-valueattics.webp', 'valueattics.html'],
+    d3:     ['assets/cards/wide-3d-language.webp', 'icons-3d.html'],
+    motor:  ['assets/cards/wide-motor.webp', 'motor-ads.html'],
+    lak:    ['assets/cards/wide-lakshya.webp', 'lakshya.html'],
+    prod:   ['assets/cards/wide-product-design.webp', 'https://dnyaneshwarimandape.in/'],
+    ai:     ['assets/cards/wide-ai.webp', null],
+    system: ['assets/cards/wide-element-store.webp', null],
+    wip:    ['assets/cards/wide-design-in-progress.webp', null],
+    icon:   ['assets/cards/wide-icon-system.webp', null],     // fillers, not tied to a project
+    wall:   ['assets/cards/wide-brand-wall.webp', null],
+    type:   ['assets/cards/wide-type-voice.webp', null],
+  };
+  // the ribbon runs the set twice; the second pass is shuffled so no two covers sit next to each other twice
+  const PASS_ONE = ['va', 'wall', 'd3', 'prod', 'motor', 'icon', 'lak', 'ai', 'type', 'system', 'wip'];
+  const PASS_TWO = ['motor', 'type', 'wip', 'va', 'icon', 'prod', 'lak', 'wall', 'ai', 'd3', 'system'];
+  const WORK = [...PASS_ONE, ...PASS_TWO].map(k => COVER[k]);
 
   // ---- helix: radius 12, two turns, rising 28 units; a small dip half way gives it a sway
   const R = 12, TURNS = 2, RISE = 28, Y0 = -16, DIP = 2.5, DIP_AT = 2 * Math.PI;
