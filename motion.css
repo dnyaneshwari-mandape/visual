@@ -4,11 +4,11 @@
 /* page transitions between landing and case pages (Chrome/Edge/Safari 18+) */
 @media (prefers-reduced-motion:no-preference){
   @view-transition { navigation: auto; }
-  ::view-transition-old(root) { animation: vt-out .35s cubic-bezier(.4,0,1,1) both; }
-  ::view-transition-new(root) { animation: vt-in .55s cubic-bezier(.22,1,.36,1) both; }
+  ::view-transition-old(root) { animation: vt-out .28s cubic-bezier(.4,0,.6,1) both; }
+  ::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.22,1,.36,1) both; }
 }
-@keyframes vt-out { to { opacity: 0; transform: scale(.97); filter: blur(4px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(40px); } }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
 
 /* scroll progress hairline */
 .mo .progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}
@@ -45,6 +45,8 @@
 .mo .cur b{font:600 12px var(--sans);color:#fff;opacity:0;transition:opacity .2s;filter:invert(1);letter-spacing:.02em}
 .mo .cur.view{width:84px;height:84px;margin:-42px 0 0 -42px;mix-blend-mode:normal;filter:none;background:var(--amber)}
 .mo .cur.view b{opacity:1;color:var(--ink);filter:none}
+.mo .cur.ring{width:46px;height:46px;margin:-23px 0 0 -23px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mo .cur.ring.down{width:34px;height:34px;margin:-17px 0 0 -17px}
 .mo .cur.hide{opacity:0}
 @media (hover:none),(pointer:coarse){.mo .cur{display:none}}
 
@@ -143,6 +145,19 @@
 .mo :is(.nav .links a:not(.out),.foot a,.copy-mail):hover{background-size:100% 1px;background-position:0 100%}
 
 @media (hover:hover){.wh-card:hover img{transform:translateY(-12px) scale(1.04)}.wh-card:hover span{opacity:1}}
+
+/* work cards: the picture drifts against the pointer and a soft light follows it (fine pointers only) */
+@media (hover:hover) and (pointer:fine){
+  .mo .chap .vis{position:relative}
+  .mo .chap .vis img{transition:transform .9s var(--ease),translate .55s var(--ease)}
+  .mo .chap:hover .vis img{transform:scale(1.045);translate:calc(var(--px,0)*-8px) calc(var(--py,0)*-5px)}
+  .mo .story .pic{position:relative}
+  .mo .story{transition:transform .45s var(--ease),box-shadow .5s}
+  .mo .story:hover{transform:perspective(1000px) translateY(-6px) rotateX(calc(var(--py,0)*-2.2deg)) rotateY(calc(var(--px,0)*2.6deg))}
+  .mo .chap .vis::after,.mo .story .pic::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;
+    background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),transparent 62%);mix-blend-mode:soft-light}
+  .mo .chap:hover .vis::after,.mo .story:hover .pic::after{opacity:1}
+}
 
 /* hero dims as the about panel covers it */
 .mo .hx>.hero::after{content:"";position:absolute;inset:0;background:#121214;opacity:calc(var(--q,0) * .55);pointer-events:none;z-index:20}

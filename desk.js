@@ -13,7 +13,7 @@
   // ---- what each click opens: name, chip, chip bg, chip fg, line, pieces [src, caption], link, extra art
   const APPS = [
     ['Illustrator', 'Ai', '#330000', '#FF9A00', 'Logos, marks, the one-line wave',
-      [['assets/hd/va-logo.webp', 'Valueattics Re mark'], ['assets/hd/lk-logo.webp', 'Lakshya ’25 mark']], ['valueattics.html', 'How the wave was drawn']],
+      [['assets/hd/va-logo.svg', 'Valueattics Re mark'], ['assets/hd/lk-logo.webp', 'Lakshya ’25 mark']], ['valueattics.html', 'How the wave was drawn']],
     ['Photoshop', 'Ps', '#001E36', '#31A8FF', 'Ad heroes and retouching',
       [['assets/hd/ad-save-bonus.webp', 'Save your bonus'], ['assets/hd/ad-new-car.webp', 'Buying a new car?'], ['assets/hd/ad-more-coverage.webp', 'More coverage, less expense']], ['motor-ads.html', 'The motor ad system']],
     ['After Effects', 'Ae', '#00005B', '#9999FF', 'Icon loops and ad bumpers', [], null],
@@ -125,7 +125,7 @@
     chip.classList.toggle('num', step);
     nm.textContent = n; ln.textContent = line;
     const figs = pieces.map(([src, cap], k) => `<figure style="--k:${k}"><img src="${src}" alt="${cap || n}" loading="lazy"${/3d-/.test(src) ? ' class="cut"' : ''}>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`).join('');
-    gal.innerHTML = art ? `<div class="tp-art">${art}</div>${figs}` : figs || '<p class="tp-empty">Part of the everyday kit.</p>';
+    gal.innerHTML = art ? `<div class="tp-art">${art}</div>${figs}` : figs;
     gal.dataset.n = art ? 1 : pieces.length;
     if (link) { go.hidden = false; go.href = link[0]; go.textContent = link[1] + ' →'; } else go.hidden = true;
     pop.showModal();
