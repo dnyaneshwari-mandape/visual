@@ -29,7 +29,7 @@ a{color:inherit;text-underline-offset:4px}
 .top a{color:inherit;text-decoration:none;pointer-events:auto}
 
 /* ---------- boards: stacked sheets with rounded tops ---------- */
-.bd{position:relative;isolation:isolate;overflow:hidden;text-align:center;border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r)*-1);padding:calc(var(--r) + clamp(64px,8vw,128px)) var(--pad) clamp(76px,9vw,140px)}
+.bd{position:relative;isolation:isolate;overflow:hidden;text-align:center;border-radius:var(--r) var(--r) 0 0;margin-top:calc(var(--r)*-1);padding:calc(var(--r) + clamp(44px,5.2vw,84px)) var(--pad) clamp(52px,6vw,96px)}
 .bd.w{background:#fff}.bd.t{background:var(--tint)}.bd.n{background:var(--navy);color:#fff}.bd.k{background:var(--black);color:#fff}
 .bd.b{background:linear-gradient(170deg,#3027da 0%,#2A21C9 40%,#1a1296 100%);color:#fff}
 .bd.dots::before{content:"";position:absolute;inset:0;z-index:-2;background-image:radial-gradient(rgba(10,10,20,.16) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 20%,transparent 80%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 20%,transparent 80%)}
@@ -41,13 +41,13 @@ a{color:inherit;text-underline-offset:4px}
 
 .pl{display:inline-block;padding:5px 15px;border:1px solid var(--rule);border-radius:99px;background:#fff;font:500 13px/1.5 var(--brand);color:var(--ink)}
 .n .pl,.k .pl,.b .pl{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
-.bd h2{font-weight:500;font-size:clamp(34px,5.2vw,86px);line-height:1.06;letter-spacing:-.045em;max-width:15ch;margin:20px auto 0;text-wrap:balance}
+.bd h2{font-weight:500;font-size:clamp(34px,4.5vw,72px);line-height:1.06;letter-spacing:-.045em;max-width:21ch;margin:20px auto 0;text-wrap:balance}
 .bd.n h2,.bd.k h2,.bd.b h2{color:#fff}
 .bd h2 .g{color:rgba(10,10,20,.62)}.n h2 .g,.k h2 .g,.b h2 .g{color:rgba(255,255,255,.62)}
-.cp{max-width:48ch;margin:20px auto 0;font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:var(--mute)}
+.cp{max-width:62ch;margin:18px auto 0;font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:var(--mute)}
 .n .cp,.k .cp,.b .cp{color:rgba(255,255,255,.74)}
 .cp b{font-weight:500;color:var(--ink)}.n .cp b,.k .cp b,.b .cp b{color:#fff}
-.st{position:relative;container-type:inline-size;width:min(100%,1120px);margin:clamp(44px,5.4vw,88px) auto 0;text-align:left}
+.st{position:relative;container-type:inline-size;width:min(100%,1120px);margin:clamp(30px,3.6vw,56px) auto 0;text-align:left}
 .act{display:block;margin-bottom:22px;font:500 12px/1 var(--brand);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .n .act,.k .act,.b .act{color:rgba(255,255,255,.6)}
 .cdw{background:#fff;border-radius:22px;box-shadow:0 1px 0 rgba(10,10,20,.05),0 26px 50px -28px rgba(10,10,20,.4)}
@@ -70,16 +70,15 @@ a{color:inherit;text-underline-offset:4px}
 .seltag{position:absolute;left:50%;top:100%;transform:translate(-50%,.9cqw);background:var(--blue);color:#fff;font:500 max(12px,1cqw)/1 var(--brand);padding:.55em .9em;border-radius:5px;white-space:nowrap}
 
 /* ---------- cover ---------- */
-#cover{position:relative;overflow:hidden;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;text-align:center;padding:clamp(84px,6.5vw,104px) var(--pad) calc(var(--r) + clamp(84px,7vw,104px));background:linear-gradient(135deg,#070059 0%,#140d96 52%,#2A21C9 100%);color:#fff}
+#cover{position:relative;overflow:hidden;min-height:min(100svh,800px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;text-align:center;padding:clamp(84px,6.5vw,104px) var(--pad) calc(var(--r) + clamp(84px,7vw,104px));background:linear-gradient(135deg,#070059 0%,#140d96 52%,#2A21C9 100%);color:#fff}
 #cover::before{content:"";position:absolute;inset:0;z-index:0;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 5%,transparent 75%);mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 5%,transparent 75%)}
 .cv-w{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .cv-t{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
-.cvl{display:grid;place-items:center;width:clamp(220px,22vw,300px);padding:clamp(14px,1.4vw,20px) clamp(18px,2vw,28px);margin-bottom:clamp(20px,2.2vw,32px);background:#fff;border-radius:clamp(16px,1.6vw,24px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.cvl{width:clamp(270px,29vw,420px);margin-bottom:clamp(26px,3vw,44px)}
 .cvl img{width:100%;height:auto}
 .cv-t .pl{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.24);color:#fff}
-#cover h1{margin:22px auto 0;font-weight:500;font-size:clamp(38px,5vw,80px);line-height:1.05;letter-spacing:-.05em;max-width:15ch;color:#fff;text-wrap:balance}
-.hook{margin:clamp(22px,2.6vw,38px) auto 0;font-weight:300;font-size:clamp(20px,2.2vw,34px);line-height:1.3;letter-spacing:-.03em;color:#fff;max-width:24ch}
-.hook:before{content:"";display:block;width:10px;height:10px;margin:0 auto 16px;border-radius:50%;background:var(--amber)}
+#cover h1{margin:22px auto 0;font-weight:500;font-size:clamp(34px,4.7vw,76px);line-height:1.08;letter-spacing:-.045em;max-width:none;color:#fff;text-wrap:balance}
+.hook{margin:clamp(16px,1.6vw,24px) auto 0;font-weight:400;font-size:clamp(17px,1.6vw,25px);line-height:1.4;letter-spacing:-.02em;color:rgba(255,255,255,.82);max-width:none}
 #cover .lede{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:rgba(255,255,255,.74);max-width:44ch;margin-left:auto;margin-right:auto}
 .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;text-align:center;gap:clamp(18px,3vw,44px);margin-top:clamp(20px,2.4vw,32px);padding-top:16px;border-top:1px solid rgba(255,255,255,.22)}
 .meta b{display:block;font:500 12px/1.4 var(--brand);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:4px}
@@ -112,16 +111,22 @@ a{color:inherit;text-underline-offset:4px}
 .lead{font-weight:400;font-size:clamp(22px,2.6vw,40px);line-height:1.32;letter-spacing:-.03em;max-width:26ch;margin:clamp(40px,5vw,72px) auto 0}
 
 /* ---------- challenge ---------- */
-.spc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:2cqw;align-items:center}
-.spc:before{content:"";position:absolute;left:5%;right:5%;top:50%;border-top:1.5px dashed rgba(255,255,255,.35)}
-.sd{position:relative;border-radius:2cqw;padding:2.6cqw;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);text-align:center}
-.sd svg{width:46%;height:auto;margin:0 auto 1.4cqw}
-.sd h3{font-weight:500;font-size:max(16px,1.9cqw);letter-spacing:-.02em;margin-bottom:.4cqw}
-.sd p{font-size:max(12.5px,1.35cqw);line-height:1.45;color:rgba(255,255,255,.7)}
-.pv{position:relative;text-align:center;padding:3.4cqw 2cqw;border-radius:2.4cqw;background:linear-gradient(160deg,#fff,#E6EAFF);color:var(--ink);box-shadow:0 4cqw 8cqw -3cqw rgba(0,0,0,.6)}
-.pv svg{width:34%;height:auto;margin:0 auto 1.6cqw}
-.pv h3{font-weight:500;font-size:max(17px,2cqw);letter-spacing:-.02em}
-.pv p{font-size:max(12.5px,1.35cqw);line-height:1.45;color:var(--mute);margin-top:.6cqw}
+.tn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4cqw;row-gap:0}
+.tn-t{padding-bottom:2.4cqw}
+.tn-t.r{text-align:right}
+.tn-t small{display:block;font:500 12px/1 var(--brand);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px}
+.tn-t h3{font-weight:500;font-size:clamp(22px,3cqw,38px);letter-spacing:-.03em;color:rgba(255,255,255,.5);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(255,255,255,.35)}
+.tn-t p{font-size:clamp(14px,1.4cqw,17px);line-height:1.5;color:rgba(255,255,255,.62);margin-top:8px;max-width:26ch}
+.tn-t.r p{margin-left:auto}
+.tn-track{grid-column:1/-1;position:relative;height:clamp(104px,12cqw,150px);display:grid;place-items:center}
+.tn-track:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);background:linear-gradient(90deg,rgba(255,255,255,.22),#FFBB00 50%,rgba(255,255,255,.22))}
+.tn-track .cap{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#0b0a5c;border:2px solid rgba(255,255,255,.4)}
+.tn-track .cap.l{left:0}.tn-track .cap.r{right:0}
+.tn-pin{position:relative;width:clamp(84px,10cqw,124px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 clamp(8px,1cqw,14px) rgba(255,187,0,.18),0 2cqw 5cqw -1.5cqw rgba(0,0,0,.7)}
+.tn-pin svg{width:70%;height:auto}
+.tn-c{grid-column:1/-1;text-align:center;margin-top:1.6cqw}
+.tn-c b{display:block;font-weight:500;font-size:clamp(22px,3cqw,38px);letter-spacing:-.03em;color:#fff}
+.tn-c p{font-size:clamp(15px,1.5cqw,19px);line-height:1.5;color:rgba(255,255,255,.78);margin:10px auto 0;max-width:34ch}
 
 /* ---------- goals / rationale / what's-inside cards ---------- */
 .gl{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.4vw,18px)}
@@ -178,9 +183,9 @@ a{color:inherit;text-underline-offset:4px}
 .scl b{font:500 12px/1 var(--brand);letter-spacing:.1em;color:rgba(255,255,255,.45)}
 
 /* ---------- identity ---------- */
-.csb{position:relative;display:grid;place-items:center;padding:clamp(34px,5cqw,64px);border-radius:clamp(20px,2.4vw,32px);background:#fff;box-shadow:0 1px 0 rgba(10,10,20,.05),0 40px 70px -40px rgba(10,10,20,.45)}
-.cs{position:relative;display:inline-block;padding:clamp(22px,4cqw,56px);border:1.5px dashed rgba(42,33,201,.55)}
-.cs img{width:clamp(220px,36cqw,420px)}
+.csb{position:relative;display:grid;place-items:center;padding:clamp(22px,3cqw,40px);border-radius:clamp(20px,2.4vw,32px);background:#fff;box-shadow:0 1px 0 rgba(10,10,20,.05),0 40px 70px -40px rgba(10,10,20,.45)}
+.cs{position:relative;display:inline-block;padding:clamp(16px,2.6cqw,34px);border:1.5px dashed rgba(42,33,201,.55)}
+.cs img{width:clamp(200px,34cqw,340px)}
 .cs i{position:absolute;font:500 max(12px,1.05cqw)/1 var(--brand);font-style:normal;color:var(--blue);background:#fff;padding:3px 7px}
 .cs i:nth-of-type(1){left:50%;top:-9px;transform:translateX(-50%)}.cs i:nth-of-type(2){left:50%;bottom:-9px;transform:translateX(-50%)}
 .cs i:nth-of-type(3){left:-12px;top:50%;transform:translateY(-50%)}.cs i:nth-of-type(4){right:-12px;top:50%;transform:translateY(-50%)}
@@ -191,27 +196,25 @@ a{color:inherit;text-underline-offset:4px}
 .lkc.h img{width:94%}.lkc.s img{height:84%;width:auto}
 .lkc.tx{padding:clamp(16px,2cqw,26px);background:var(--tint);border-color:transparent;text-align:left;place-items:center start;font-size:13.5px;line-height:1.5;color:var(--mute)}
 .lkc.tx b{display:block;font-weight:500;color:var(--ink);font-size:16px;margin-bottom:4px}
-.sws{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
-.sw{border-radius:20px;padding:clamp(16px,2cqw,26px);min-height:clamp(150px,19cqw,230px);display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.sw.p{grid-column:span 6;min-height:clamp(190px,24cqw,300px)}
-.sw.q{grid-column:span 3}
-.sw .nm{font-weight:500;font-size:clamp(17px,1.5vw,22px);letter-spacing:-.02em}
+.sws{display:flex;gap:clamp(6px,.8vw,12px)}
+.sw{flex:1 1 0;min-width:0;border-radius:18px;padding:clamp(14px,1.6cqw,22px);min-height:clamp(150px,15cqw,200px);display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.sw.p{flex:2 1 0}
+.sw .nm{font-weight:500;font-size:clamp(15px,1.3vw,20px);letter-spacing:-.02em}
 .sw .hx{font:500 12px/1.4 var(--brand);letter-spacing:.08em;opacity:.75;margin-top:2px}
 .sw .ds{font-size:13.5px;line-height:1.45;max-width:26ch}
 .sw .rk{position:absolute;top:14px;right:14px;font:500 12px/1 var(--brand);padding:6px 9px;border-radius:99px;background:rgba(10,10,20,.9);color:#fff}
-.spe{position:relative;height:clamp(330px,44cqw,520px)}
+.spe{position:relative;height:clamp(250px,27cqw,304px)}
 .spe .a,.spe .c{position:absolute;background:#fff;color:var(--ink);border-radius:clamp(18px,2.4cqw,30px)}
-.spe .a{left:0;top:0;width:66%;height:100%;padding:clamp(18px,3cqw,40px);z-index:2;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);display:flex;flex-direction:column;justify-content:space-between}
-.spe .big{font-weight:500;font-size:clamp(90px,18cqw,230px);line-height:.85;letter-spacing:-.06em;color:var(--navy)}
-.spe .big i{font-style:normal;color:var(--blue)}
-.spe .ws{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid var(--rule);padding-top:14px}
-.spe .ws span{font-size:clamp(15px,2cqw,24px);letter-spacing:-.03em;line-height:1.15}
-.spe .ws small{display:block;font:500 12px/1.4 var(--brand);letter-spacing:.08em;text-transform:uppercase;color:rgba(10,10,20,.45);margin-top:4px}
-.spe .c{right:0;top:9%;width:46%;height:82%;padding:clamp(16px,2.4cqw,32px);transform:rotate(3.5deg);z-index:1;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.spe .a{left:0;top:0;width:66%;height:100%;padding:clamp(18px,3cqw,40px);z-index:2;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);display:grid;align-items:center}
+.wts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6cqw,20px)}
+.wts b{display:block;font-weight:inherit;font-size:clamp(66px,10.4cqw,117px);line-height:1;letter-spacing:-.05em;color:var(--navy)}
+.wts span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:clamp(14px,2cqw,24px);padding-top:12px;border-top:1px solid var(--rule);font-size:clamp(15px,1.7cqw,19px);letter-spacing:-.02em}
+.wts small{font:500 12px/1 var(--brand);letter-spacing:.04em;color:rgba(10,10,20,.6)}
+.spe .c{right:0;top:5%;width:46%;height:90%;padding:clamp(16px,2.4cqw,32px);transform:rotate(3.5deg);z-index:1;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .spe .c div{padding-left:30%}.spe .c div:nth-of-type(1){font-weight:500;font-size:clamp(24px,3.6cqw,46px);letter-spacing:-.045em;line-height:1.05}
 .spe .c div:nth-of-type(2){font-weight:500;font-size:clamp(16px,2cqw,26px);letter-spacing:-.025em}
 .spe .c div:nth-of-type(3){font-size:clamp(12px,1.35cqw,16px);line-height:1.55;color:var(--mute)}
-.spe .c small{position:absolute;left:clamp(16px,2.4cqw,32px);font:500 12px/1.4 var(--brand);letter-spacing:.08em;text-transform:uppercase;color:rgba(10,10,20,.45)}
+.spe .c small{position:absolute;left:calc(30% + clamp(11px,1.7cqw,22px));font:500 12px/1.4 var(--brand);letter-spacing:.08em;text-transform:uppercase;color:rgba(10,10,20,.45)}
 .ill{position:relative;padding-bottom:clamp(30px,6cqw,80px)}
 .ill .m{width:78%;margin:0 auto;border-radius:clamp(18px,2.4cqw,30px);overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(10,10,20,.05),0 40px 70px -40px rgba(10,10,20,.5)}
 .ill .m img{width:100%}
@@ -321,14 +324,12 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
  .meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta div:last-child{grid-column:1/-1}
  .gl .cdw,.nm7 .cdw{width:calc((100% - clamp(10px,1.4vw,18px))/2)}
  .rt{grid-template-columns:repeat(2,minmax(0,1fr))}.rt .on{transform:none}
- .spc{grid-template-columns:minmax(0,1fr)}.spc:before{display:none}
- .sd,.pv{padding:22px}.sd p,.pv p{font-size:14px}.sd h3,.pv h3{font-size:18px}
+ .tn{column-gap:18px}.tn-t h3{font-size:20px}.tn-t p{font-size:13.5px}.tn-c b{font-size:22px}.tn-c p{font-size:15px}.tn-track{height:110px}
  .ab{grid-template-columns:minmax(0,1fr)}.ab .ar{transform:rotate(90deg);width:60px;margin:14px auto}
  .ab .art.e{font-size:14px}.ab .nm{font-size:12px}
  .lkg{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sw.p{grid-column:span 12}.sw.q{grid-column:span 6}.sw{min-height:150px}
- .spe{height:auto;display:grid;gap:14px}.spe .a,.spe .c{position:relative;width:100%;height:auto;transform:none;padding:22px}.spe .a{min-height:300px}.spe .c div{padding-left:0!important}.spe .c small{position:static}
- .spe .big{font-size:120px}.spe .ws span{font-size:16px}
+ .sws{flex-wrap:wrap}.sw.p{flex:1 1 calc(50% - 6px);min-height:130px}.sw.q{flex:1 1 calc(50% - 6px);min-height:96px}.sw .rk{position:static;align-self:flex-start;margin-bottom:8px}.sw.p{justify-content:flex-start;gap:6px}.sw.p .ds{margin-top:auto}
+ .spe{height:auto;display:grid;gap:14px}.spe .a,.spe .c{position:relative;width:100%;height:auto;transform:none;padding:22px}.wts b{font-size:16.6cqw}.spe .c div{padding-left:0!important}.spe .c small{position:static}
  .ill .ic{position:relative;width:70%;margin:-30px 0 0 auto;padding:14px;gap:6px;border-radius:18px}.ill .m{width:100%}
  .scl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
  .film{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px;border-bottom:0}
@@ -356,6 +357,7 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
  .stack img:nth-child(1){left:0;top:12vw}.stack img:nth-child(2){left:22%;top:2vw}.stack img:nth-child(3){left:42%;top:15vw}
 }
 @media(max-width:560px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.nm7 b{font-size:54px}}
+@media(max-width:600px){.wts{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.wts b{font-size:104px}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -377,97 +379,46 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
 <header id="cover" data-name="Cover">
   <svg class="cv-w" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 640 C 200 380 440 380 700 640 S 1180 900 1440 640 S 1700 420 1800 560" fill="none" stroke="rgba(93,192,249,.2)" stroke-width="2"/><path d="M-60 710 C 200 450 440 450 700 710 S 1180 970 1440 710 S 1700 490 1800 630" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2"/></svg>
   <div class="cv-t">
-    <div class="cvl"><img decoding="async" src="assets/va/story/logo-notag_h_white.svg" alt="Valueattics Re logo"></div>
+    <div class="cvl"><img decoding="async" src="assets/va/story/logo-tag_h_onblue.svg" width="741" height="116" alt="Valueattics Re, a Fairfax company"></div>
     <p class="pl">Brand identity · Case study</p>
     <h1>Building a brand for a new player in Indian reinsurance.</h1>
     <p class="hook">How do you earn credibility on day one?</p>
     <div class="meta"><div><b>Role</b><span>Senior Associate Designer</span></div><div><b>Started</b><span>October 2025</span></div><div><b>Scope</b><span>Identity, website, guidelines, communication</span></div></div>
   </div>
-  <a class="cue" href="#overview-start" aria-label="Scroll to the story">Scroll for the story<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v11M3 9l5 5 5-5"/></svg></i></a>
+  <a class="cue" href="#brief" aria-label="Scroll to the story">Scroll for the story<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v11M3 9l5 5 5-5"/></svg></i></a>
 </header><i id="vt-head" hidden></i>
 
 <!-- OVERVIEW -->
-<section class="bd w dots" id="overview-start" data-name="Overview">
-  <p class="pl">Overview</p>
-  <p class="state rv" style="margin-top:22px"><span class="g">Valueattics Re is a</span> Fairfax-backed reinsurer. <span class="g">I built its</span> brand from the ground up<span class="g">, then a system to use it.</span></p>
-  <div class="st rv">
-    <div class="canvas">
-      <div class="sel" style="left:11cqw;top:20cqw;width:32cqw;height:15cqw"><i></i><i></i><i></i><i></i><span class="seltag">Valueattics Re · 0→1 identity</span></div>
-      <img decoding="async" class="cv-logo" style="top:21.5cqw;height:auto" src="assets/va/story/logo-notag_h_white.svg" alt="Valueattics Re logo">
-      <div class="cur" style="left:14cqw;top:6cqw"><svg style="color:#2A21C9"><use href="#cur"/></svg><b>Senior Associate Designer</b></div>
-      <div class="cur k" style="left:3cqw;top:38cqw"><svg style="color:#0A0A14"><use href="#cur"/></svg><b>Brief: Digit's art director and marketing head</b></div>
-      <div class="cur s" style="left:28cqw;top:30cqw"><svg style="color:#5DC0F9"><use href="#cur"/></svg><b>Started October 2025</b></div>
-      <div class="stack" aria-hidden="false">
-        <img decoding="async" src="assets/va/story/lb4.webp" alt="Look Book: logo versions">
-        <img decoding="async" src="assets/va/story/lb3.webp" alt="Look Book: logo usage">
-        <img decoding="async" src="assets/va/story/lb0.webp" alt="Look Book cover">
-      </div>
-    </div>
-  </div>
-  <p class="cp rv">Scope: brand strategy, visual identity, website design, guidelines, communication and environmental branding. For insurers, brokers, partners, employees and regulators.</p>
-</section>
-
-<!-- BRIEF -->
-<section class="bd t" id="brief" data-name="The brief">
+<section class="bd n dots" id="brief" data-name="The brief" style="--gy:42%">
+  <div class="ghost" aria-hidden="true">Trust</div>
   <span class="act">Act 01 · Building the brand</span>
   <p class="pl">The brief</p>
-  <h2>A new company entering an industry built on trust.</h2>
-  <p class="cp">Valueattics Re was entering the Indian reinsurance market with the backing of Fairfax Financial Holdings, and an ambition to bring agility, innovation and financial discipline to the industry.</p>
+  <h2>Trusted like an old name. <span class="g">Fresh like a new one.</span></h2>
+  <p class="cp">Valueattics Re, backed by Fairfax, was entering Indian reinsurance with no name, tagline or logo. Institutions had to trust it from day one.</p>
   <div class="st rv">
-    <div class="ab">
-      <div class="fr"><p class="nm">Day one · October 2025</p><div class="art e"><div><b>Nothing pre-decided</b>No name, tagline or logo. Launch planned for 2025.</div></div></div>
-      <div class="ar" aria-hidden="true"><svg viewBox="0 0 70 24"><path d="M4 12h58M52 4l10 8-10 8" fill="none" stroke="#2A21C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6"/></svg></div>
-      <div class="fr"><p class="nm">Today</p><div class="art cdw"><img decoding="async" class="zoom" src="assets/va/story/logo-tag_s_white.svg" alt="Valueattics Re stacked logo with Fairfax line"></div></div>
-    </div>
-  </div>
-  <p class="lead rv">Every decision would become a reference point for future design work.</p>
-</section>
-
-<!-- CHALLENGE -->
-<section class="bd n dots" id="challenge" data-name="The challenge" style="--gy:42%">
-  <div class="ghost" aria-hidden="true">Trust</div>
-  <p class="pl">The challenge</p>
-  <h2>How do you earn credibility on day one?</h2>
-  <p class="cp">Reinsurance runs on credibility, financial stability and long-term relationships. Valueattics needed institutional confidence, with the energy of a new-generation company.</p>
-  <div class="st rv">
-    <div class="spc">
-      <div class="sd"><svg viewBox="0 0 90 60" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="74" height="44"/><path d="M8 22h74M8 36h74M30 8v44M60 8v44"/></svg><h3>Too traditional</h3><p>Indistinguishable from established competitors.</p></div>
-      <div class="pv"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mkS"/></svg><h3>The balance</h3><p>Credible enough to be trusted with risk. Alive enough to feel new.</p></div>
-      <div class="sd"><svg viewBox="0 0 90 60" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" aria-hidden="true"><circle cx="20" cy="38" r="12"/><circle cx="46" cy="22" r="9"/><circle cx="68" cy="40" r="14"/><path d="M8 54c12-8 20-6 30 0s22 6 40-6"/></svg><h3>Too playful</h3><p>Undermines the seriousness of the business.</p></div>
+    <div class="tn">
+      <div class="tn-t l"><h3>Too traditional</h3><p>Indistinguishable from established competitors.</p></div>
+      <div class="tn-t r"><h3>Too playful</h3><p>Undermines the seriousness of the business.</p></div>
+      <div class="tn-track" aria-hidden="true"><i class="cap l"></i><i class="cap r"></i><div class="tn-pin"><svg viewBox="0 0 200 200"><use href="#mkS"/></svg></div></div>
+      <div class="tn-c"><b>Where the brand had to land</b><p>Credible enough to be trusted with risk. Alive enough to feel new.</p></div>
     </div>
   </div>
 </section>
 
-<!-- GOALS -->
-<section class="bd w" id="goals" data-name="Goals">
-  <div class="glow" style="left:-10%;top:30%;width:40%;height:40%;background:rgba(42,33,201,.08)"></div>
-  <p class="pl">Goals</p>
-  <h2>What I wanted <span class="g">to achieve.</span></h2>
-  <div class="st gl rv">
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 120 72" aria-hidden="true"><circle cx="60" cy="36" r="24" fill="#2A21C9"/><path d="M49 36l8 8 15-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Establish credibility</h3><p>Confidence among institutional audiences from the first interaction.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 120 72" aria-hidden="true"><g fill="#C9CEF2"><circle cx="16" cy="36" r="9"/><circle cx="40" cy="36" r="9"/><circle cx="80" cy="36" r="9"/><circle cx="104" cy="36" r="9"/></g><circle cx="60" cy="36" r="16" fill="#2A21C9"/></svg></div><h3>Create differentiation</h3><p>A recognisable personality within a conservative industry.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="52" y="22" width="48" height="30" rx="14" fill="#C9CEF2"/><rect x="20" y="12" width="54" height="32" rx="15" fill="#2A21C9"/><path d="M32 44l-3 11 13-11z" fill="#2A21C9"/></svg></div><h3>Humanise reinsurance</h3><p>Make complex communication approachable through illustration, typography and storytelling.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 120 72" aria-hidden="true" fill="#2A21C9"><g><rect x="34" y="10" width="14" height="14" rx="3"/><rect x="54" y="10" width="14" height="14" rx="3"/><rect x="74" y="10" width="14" height="14" rx="3"/><rect x="34" y="29" width="14" height="14" rx="3"/><rect x="54" y="29" width="14" height="14" rx="3"/><rect x="74" y="29" width="14" height="14" rx="3"/><rect x="34" y="48" width="14" height="14" rx="3"/><rect x="54" y="48" width="14" height="14" rx="3"/><rect x="74" y="48" width="14" height="14" rx="3"/></g></svg></div><h3>Build consistency</h3><p>One visual language across digital, print and environment.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 120 72" aria-hidden="true"><circle cx="26" cy="46" r="8" fill="#C9CEF2"/><circle cx="52" cy="42" r="14" fill="#8F96E6"/><circle cx="90" cy="36" r="24" fill="#2A21C9"/></svg></div><h3>Enable scalability</h3><p>Reusable assets, templates and guidelines for future needs.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 120 72" aria-hidden="true"><circle cx="30" cy="36" r="12" fill="#2A21C9"/><path d="M44 36h24" stroke="#2A21C9" stroke-width="2.4" stroke-dasharray="3 5"/><circle cx="90" cy="36" r="24" fill="none" stroke="#9AA0E8" stroke-width="3.5"/></svg></div><h3>Establish independence</h3><p>Its own identity, with the Fairfax relationship communicated appropriately.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 120 72" aria-hidden="true" fill="#2A21C9"><rect x="26" y="46" width="14" height="16" rx="3" fill="#C9CEF2"/><rect x="46" y="34" width="14" height="28" rx="3" fill="#8F96E6"/><rect x="66" y="22" width="14" height="40" rx="3"/><rect x="86" y="10" width="14" height="52" rx="3"/></svg></div><h3>Support growth</h3><p>A base for new offices, channels, products and teams.</p></div>
-  </div>
-</section>
+
+
 
 <!-- EXPLORATION -->
 <section class="bd t dots" id="routes" data-name="Exploration">
   <p class="pl">Exploration</p>
-  <h2>The directions that <span class="g">shaped the identity.</span></h2>
-  <p class="cp">Each direction was weighed on what it communicated, and whether it could grow beyond a logo.</p>
-  <!-- TODO(dnyaneshwari): built from written notes. Confirm or replace against the real sketches and first presentations. -->
+  <h2>Five routes, <span class="g">one survivor.</span></h2>
   <div class="st rt rv">
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="6" stroke-linejoin="round" aria-hidden="true"><path d="M50 8 L86 21 V50 C86 73 69 87 50 93 C31 87 14 73 14 50 V21 Z"/></svg></div><h3>Shield and protection</h3><p class="sm">Security, reliability and safety<b>Dropped</b>Too familiar within insurance, with limited differentiation.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="11" aria-hidden="true"><path d="M20 22 L50 82 L80 22"/></svg></div><h3>Geometric V monogram</h3><p class="sm">Authority, precision and structure<b>Dropped</b>Strong recognition, but limited emotional storytelling.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="6" aria-hidden="true"><circle cx="38" cy="50" r="24"/><circle cx="62" cy="50" r="24"/></svg></div><h3>Interlocking forms</h3><p class="sm">Partnership, collaboration and shared risk<b>Dropped</b>Relevant, but potentially generic within financial services.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 78 L38 50 L56 64 L88 24"/><path d="M68 24 H88 V44"/></svg></div><h3>Upward growth symbol</h3><p class="sm">Progress, ambition and financial growth<b>Dropped</b>Could resemble an investment or wealth management company.</p></div>
-    <div class="cdw on"><span class="sticker">Chosen</span><div class="gv"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mkS"/></svg></div><h3>Wave-inspired V</h3><p class="sm">Resilience, adaptability and movement<b>Why</b>A distinctive mark that could extend into a complete visual identity.</p></div>
+    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="6" stroke-linejoin="round" aria-hidden="true"><path d="M50 8 L86 21 V50 C86 73 69 87 50 93 C31 87 14 73 14 50 V21 Z"/></svg></div><h3>Shield</h3><p class="sm"><b>Dropped</b>Too familiar in insurance.</p></div>
+    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="11" aria-hidden="true"><path d="M20 22 L50 82 L80 22"/></svg></div><h3>Geometric V</h3><p class="sm"><b>Dropped</b>Strong, but no story.</p></div>
+    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="6" aria-hidden="true"><circle cx="38" cy="50" r="24"/><circle cx="62" cy="50" r="24"/></svg></div><h3>Interlocking</h3><p class="sm"><b>Dropped</b>Generic in financial services.</p></div>
+    <div class="cdw"><div class="gv"><svg viewBox="0 0 100 100" fill="none" stroke="#2A21C9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 78 L38 50 L56 64 L88 24"/><path d="M68 24 H88 V44"/></svg></div><h3>Growth arrow</h3><p class="sm"><b>Dropped</b>Reads as an investment firm.</p></div>
+    <div class="cdw on"><span class="sticker">Chosen</span><div class="gv"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mkS"/></svg></div><h3>Wave-inspired V</h3><p class="sm"><b>Why</b>Distinctive, and it could grow into a whole identity.</p></div>
   </div>
-  <p class="lead rv" style="font-size:clamp(20px,2.2vw,32px)">The wave could shape illustration, patterns, communication layouts and physical spaces.</p>
 </section>
 
 <!-- IDEA -->
@@ -503,54 +454,14 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
   </div>
 </section>
 
-<section class="bd n dots" data-name="Scales" style="--gy:60%">
-  <p class="pl">One mark, six formats</p>
-  <h2>Designing for <span class="g">multiple scales.</span></h2>
-  <p class="cp">Logo versions, minimum sizes, spacing and reproduction quality keep the mark recognisable from a browser tab to an office wall.</p>
-  <div class="st rv">
-    <div class="scl">
-      <div><svg width="16" height="16" viewBox="0 0 200 200"><use href="#mkS"/></svg><b>FAVICON</b>Browser favicon</div>
-      <div><svg width="32" height="32" viewBox="0 0 200 200"><use href="#mkS"/></svg><b>ID</b>Employee ID card</div>
-      <div><svg width="52" height="52" viewBox="0 0 200 200"><use href="#mkS"/></svg><b>EMAIL</b>Email signature</div>
-      <div><svg width="78" height="78" viewBox="0 0 200 200"><use href="#mkS"/></svg><b>DECK</b>Corporate presentation</div>
-      <div><svg width="112" height="112" viewBox="0 0 200 200"><use href="#mkS"/></svg><b>WEB</b>Website</div>
-      <div><svg width="156" height="156" viewBox="0 0 200 200"><use href="#mkS"/></svg><b>WALL</b>Large office wall</div>
-    </div>
-  </div>
-</section>
 
-<!-- IDENTITY: rationale -->
-<section class="bd t" id="identity" data-name="Visual identity">
-  <p class="pl">Visual identity</p>
-  <h2>Colour, typography, illustration <span class="g">and expression.</span></h2>
-  <p class="cp">The identity had to work for a highly professional B2B audience while remaining contemporary and accessible. Six decisions carry that balance.</p>
-  <div class="st six rv">
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 60 60" width="56"><circle cx="30" cy="30" r="24" fill="#070059"/></svg></div><h3>Navy blue</h3><p>Establishes visual authority, stability and institutional confidence.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 60 60" width="56"><circle cx="30" cy="30" r="24" fill="#FFBB00"/></svg></div><h3>Amber</h3><p>Introduces warmth, optimism and distinction.</p></div>
-    <div class="cdw"><div class="gv"><span style="font-weight:500;font-size:40px;letter-spacing:-.05em;color:#070059">Ag</span></div><h3>Parkinsans</h3><p>Supports a contemporary typographic personality across formats.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 80 40" width="80" fill="none" stroke="#2A21C9" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M4 28C16 4 28 4 40 28S64 52 76 12"/></svg></div><h3>Wave</h3><p>Introduces movement and adaptability.</p></div>
-    <div class="cdw"><div class="gv"><img decoding="async" src="assets/va/story/ic3.webp" alt="" style="width:64%;mix-blend-mode:multiply"></div><h3>Illustrations</h3><p>Make abstract concepts easier to understand and give the brand a human presence.</p></div>
-    <div class="cdw"><div class="gv"><svg viewBox="0 0 60 60" width="60" fill="none" aria-hidden="true"><rect x="6" y="6" width="48" height="48" rx="4" stroke="#9AA0E8" stroke-width="2" stroke-dasharray="4 4"/><circle cx="30" cy="30" r="5" fill="#2A21C9"/></svg></div><h3>Whitespace</h3><p>Creates clarity and a more composed corporate expression.</p></div>
-  </div>
-</section>
 
 <!-- LOGO -->
 <section class="bd w dots" data-name="Logo">
   <p class="pl">Logo</p>
-  <h2>Logo variations <span class="g">and usage.</span></h2>
-  <p class="cp">Valueattics has its own identity, with the Fairfax relationship carried by logo hierarchy, supporting text and spacing. Clear space is kept around every version.</p>
-  <div class="st rv">
+  <h2>The logo, <span class="g">with room to breathe.</span></h2>
+  <div class="st rv" style="width:min(100%,820px);margin-top:clamp(24px,3vw,40px)">
     <div class="csb"><div class="cs"><i>x</i><i>x</i><i>x</i><i>x</i><img decoding="async" class="zoom" src="assets/va/story/logo-tag_h_white.svg" alt="Horizontal logo with Fairfax line"></div></div>
-    <div class="lkg">
-      <div class="lkc s"><img decoding="async" class="zoom" src="assets/va/story/logo-tag_s_white.svg" alt="Stacked logo with Fairfax line, on light"></div>
-      <div class="lkc h"><img decoding="async" class="zoom" src="assets/va/story/logo-notag_h_white.svg" alt="Horizontal logo without the Fairfax line, on light"></div>
-      <div class="lkc s"><img decoding="async" class="zoom" src="assets/va/story/logo-notag_s_white.svg" alt="Stacked logo without the Fairfax line, on light"></div>
-      <div class="lkc tx"><div><b>8 lockups</b>With and without the Fairfax line, horizontal and stacked, on light and dark.</div></div>
-      <div class="lkc nv h"><img decoding="async" class="zoom" src="assets/va/story/logo-tag_h_navy.svg" alt="Horizontal logo with Fairfax line, on dark"></div>
-      <div class="lkc nv s"><img decoding="async" class="zoom" src="assets/va/story/logo-tag_s_navy.svg" alt="Stacked logo with Fairfax line, on dark"></div>
-      <div class="lkc nv h"><img decoding="async" class="zoom" src="assets/va/story/logo-notag_h_navy.svg" alt="Horizontal logo without the Fairfax line, on dark"></div>
-      <div class="lkc nv s"><img decoding="async" class="zoom" src="assets/va/story/logo-notag_s_navy.svg" alt="Stacked logo without the Fairfax line, on dark"></div>
-    </div>
   </div>
 </section>
 
@@ -558,15 +469,14 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
 <section class="bd n dots" data-name="Colour">
   <p class="pl">Colour</p>
   <h2>Navy for authority, <span class="g">amber for warmth.</span></h2>
-  <p class="cp">Two primary colours carry the brand. Four secondary colours support illustration and festive communication.</p>
-  <div class="st rv">
+  <div class="st rv" style="margin-top:clamp(24px,3vw,40px)">
     <div class="sws">
       <div class="sw p" style="background:#070059;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)"><span class="rk">Primary</span><div><p class="nm">Navy blue</p><p class="hx">#070059</p></div><p class="ds">Trust, stability and professionalism.</p></div>
       <div class="sw p" style="background:#FFBB00;color:#0A0A14"><span class="rk">Primary</span><div><p class="nm">Amber</p><p class="hx">#FFBB00</p></div><p class="ds">Energy, creativity and forward momentum.</p></div>
-      <div class="sw q" style="background:#5ECAB7;color:#0A0A14"><div><p class="nm">Vibrant teal</p><p class="hx">#5ECAB7</p></div><p class="ds">Innovation and adaptability.</p></div>
-      <div class="sw q" style="background:#5DC0F9;color:#0A0A14"><div><p class="nm">Sky blue</p><p class="hx">#5DC0F9</p></div><p class="ds">Clarity and optimism.</p></div>
-      <div class="sw q" style="background:#4FAC64;color:#fff"><div><p class="nm">Grass green</p><p class="hx">#4FAC64</p></div><p class="ds">Growth and sustainability.</p></div>
-      <div class="sw q" style="background:#ED6A62;color:#0A0A14"><div><p class="nm">Soft coral</p><p class="hx">#ED6A62</p></div><p class="ds">Human connection and warmth.</p></div>
+      <div class="sw q" style="background:#5ECAB7;color:#0A0A14"><div><p class="nm">Vibrant teal</p><p class="hx">#5ECAB7</p></div></div>
+      <div class="sw q" style="background:#5DC0F9;color:#0A0A14"><div><p class="nm">Sky blue</p><p class="hx">#5DC0F9</p></div></div>
+      <div class="sw q" style="background:#4FAC64;color:#fff"><div><p class="nm">Grass green</p><p class="hx">#4FAC64</p></div></div>
+      <div class="sw q" style="background:#ED6A62;color:#0A0A14"><div><p class="nm">Soft coral</p><p class="hx">#ED6A62</p></div></div>
     </div>
   </div>
 </section>
@@ -580,8 +490,7 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
   <div class="st rv">
     <div class="spe">
       <div class="a">
-        <div class="big">Aa<i>.</i></div>
-        <div class="ws"><span style="font-weight:300">Light<small>300</small></span><span style="font-weight:400">Regular<small>400</small></span><span style="font-weight:500">Medium<small>500</small></span><span style="font-weight:700">Bold<small>700</small></span></div>
+        <div class="wts"><div style="font-weight:300"><b aria-hidden="true">Aa</b><span>Light<small>300</small></span></div><div style="font-weight:400"><b aria-hidden="true">Aa</b><span>Regular<small>400</small></span></div><div style="font-weight:500"><b aria-hidden="true">Aa</b><span>Medium<small>500</small></span></div><div style="font-weight:700"><b aria-hidden="true">Aa</b><span>Bold<small>700</small></span></div></div>
       </div>
       <div class="c"><small style="top:clamp(16px,2.4cqw,32px)">Hierarchy</small><div>Heading</div><div>Subheading</div><div>Body text keeps a calm rhythm, so long communication still reads easily.</div></div>
     </div>
@@ -675,31 +584,8 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
       <img decoding="async" class="zoom" src="assets/va/story/lb5.webp" alt="Look Book: typography">
     </div>
   </div>
-  <div class="cl rv"><span class="pl">Logo variations and usage</span><span class="pl">Colour specifications</span><span class="pl">Typography hierarchy</span><span class="pl">Illustration and iconography</span><span class="pl">Communication templates</span><span class="pl">Social media layouts</span><span class="pl">Environment and merchandise</span></div>
 </section>
 
-<!-- IMPACT -->
-<section class="bd w" id="impact" data-name="Impact">
-  <div class="ghost" aria-hidden="true" style="--gy:36%">Live</div>
-  <p class="pl">Impact</p>
-  <h2>Where the identity <span class="g">lives today.</span></h2>
-  <div class="st rv">
-    <div class="nm7">
-      <div class="cdw"><b>1</b><span>brand identity built from scratch</span></div>
-      <div class="cdw"><b>8</b><span>logo lockups</span></div>
-      <div class="cdw"><b>9</b><span>custom icons</span></div>
-      <div class="cdw"><b>5</b><span>brand stickers</span></div>
-      <div class="cdw"><b>1</b><span>documented Look Book</span></div>
-      <div class="cdw"><b>1</b><span>corporate website, live</span></div>
-      <div class="cdw"><b>3</b><span>office locations referenced</span></div>
-    </div>
-    <div class="wh">
-      <div class="cdw"><h3>External</h3><ul><li>Corporate website</li><li>LinkedIn creatives</li><li>Corporate presentations</li><li>Festive communication</li><li>Anniversary creatives</li></ul></div>
-      <div class="cdw"><h3>Internal</h3><ul><li>Employee ID cards</li><li>Email signatures</li><li>Name tags</li><li>Corporate stationery</li><li>Calendars</li></ul></div>
-      <div class="cdw"><h3>Physical</h3><ul><li>Office signage designs</li><li>Wall graphics</li><li>Glass branding</li><li>Merchandise</li><li>Branded apparel</li></ul></div>
-    </div>
-  </div>
-</section>
 
 <!-- REFLECTION -->
 <section class="bd t dots" id="reflect" data-name="Reflection">
@@ -710,10 +596,6 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
     <div class="cdw"><p class="no">01</p><h3>Validate earlier</h3><p class="sm">Test directions with industry professionals, employees and stakeholders on credibility, differentiation and approachability.</p></div>
     <div class="cdw"><p class="no">02</p><h3>Build the system sooner</h3><p class="sm">Develop the reusable communication system alongside the identity.</p></div>
     <div class="cdw"><p class="no">03</p><h3>Measure adoption</h3><p class="sm">Track how often templates are reused, where inconsistencies appear and which assets need repeated design intervention.</p></div>
-  </div>
-  <div class="st lr rv" style="width:min(100%,1120px);margin-top:clamp(36px,4vw,60px)">
-    <h3>Key learnings</h3>
-    <ul><li>Designing a brand also means designing for the people who will use it.</li><li>A strong concept should support an entire communication ecosystem.</li><li>Consistency matters more as an organisation grows.</li><li>Physical production has constraints that are easy to overlook.</li><li>Documentation is part of design ownership.</li></ul>
   </div>
 </section>
 
@@ -729,7 +611,7 @@ dialog button{position:absolute;right:0;top:-40px;color:#fff;font:500 12px var(-
       <span class="arr" aria-hidden="true">→</span>
       <div class="bx code"><div class="dt"><i></i><i></i><i></i></div><div class="tree"><span class="rt2">valueattics-brand/</span>
         <div><span>SKILL.md</span><small>colour, type and logo rules</small></div>
-        <div><span>lockups/</span><small>the 8 approved versions</small></div>
+        <div><span>lockups/</span><small>the approved logo versions</small></div>
         <div><span>templates/</span><small>post, carousel, signature</small></div>
         <div><span>illustration/</span><small>surfer set and icons</small></div></div></div>
       <span class="arr" aria-hidden="true">→</span>
