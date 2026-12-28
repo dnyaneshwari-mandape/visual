@@ -4,7 +4,7 @@
 // arriving from a card on the landing page: the card grows into this header and its picture
 // flies to the same picture here; leaving for the landing page reverses it
 (() => {
-  const H = () => document.querySelector('header.hero');
+  const H = () => document.querySelector('header.hero, header#cover');
   addEventListener('pagereveal', e => {
     if (!e.viewTransition) return;
     let src = '';

@@ -7,7 +7,7 @@
   if (reduce) { window.introDone = introDone; return; }
   document.documentElement.classList.add('mo');
 
-  /* intro curtain: once per visit, about 1.2s */
+  /* intro curtain: once per visit, about 0.6s */
   let seen = false;
   try { seen = sessionStorage.getItem('dm-intro') === '1'; sessionStorage.setItem('dm-intro', '1'); } catch (e) {}
   if (!seen && !location.hash) {
@@ -18,7 +18,7 @@
         c.innerHTML = '<div class="c-in"><span class="dev" lang="mr">ज्ञानेश्वरी</span><span class="ct">visual portfolio</span></div>';
         document.body.appendChild(c);
         const lift = () => { c.classList.add('out'); setTimeout(res, 350); setTimeout(() => c.remove(), 1100); };
-        const t = setTimeout(lift, 1150);
+        const t = setTimeout(lift, 600);
         c.addEventListener('click', () => { clearTimeout(t); lift(); }, { once: true });
       });
     });
@@ -193,16 +193,34 @@
     }
 
     /* one loop for everything tied to scroll or pointer */
+    let fr = 0;
     const tick = () => {
+      fr++;
       const vh = innerHeight, y = scrollY;
-      bar.style.setProperty('--p', clamp(y / (document.documentElement.scrollHeight - vh)));
+
+      /* ---- read phase: every layout read happens here, before any style write, so the
+         browser lays the page out once per frame instead of once per element ---- */
+      const chapR = chapVis.map(({ c }, i) => {
+        const r = c.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > vh + 50) return null;
+        const next = chapEls[i + 1];
+        return { r, h: c.offsetHeight, nextTop: next ? next.getBoundingClientRect().top : null };
+      });
+      const giantR = giantL.length && fine ? [...giantL].map(l => l.getBoundingClientRect()) : null;
+      const navTops = navEl ? navSecs.map(sec => sec ? sec.getBoundingClientRect().top : Infinity) : null;
+      const stepsR = stepsEl ? stepsEl.getBoundingClientRect() : null;
+      const tlR = tl ? tl.getBoundingClientRect() : null;
+      const tlTops = tl ? tlItems.map(it => it.getBoundingClientRect().top) : null;
+      const maxScroll = document.documentElement.scrollHeight - vh;
+
+      /* ---- write phase ---- */
+      bar.style.setProperty('--p', clamp(y / maxScroll));
 
       // stories: pictures drift slower than the card while it comes in and while the next covers it
-      chapVis.forEach(({ c, layers }, i) => {
-        const r = c.getBoundingClientRect();
-        if (r.bottom < -50 || r.top > vh + 50) return;
-        const enter = clamp((vh - r.top) / vh), next = chapEls[i + 1];
-        const cover = next ? clamp(1 - (next.getBoundingClientRect().top - 84) / c.offsetHeight) : 0;
+      chapVis.forEach(({ layers }, i) => {
+        const d = chapR[i]; if (!d) return;
+        const enter = clamp((vh - d.r.top) / vh);
+        const cover = d.nextTop !== null ? clamp(1 - (d.nextTop - 84) / d.h) : 0;
         layers.forEach((l, j) => {
           const m = [1, .55, 1.35][j % 3];
           l.style.translate = `0 ${(((1 - enter) * 70 - cover * 50) * m).toFixed(1)}px`;
@@ -210,9 +228,9 @@
       });
 
       // footer wordmark: letters near the cursor swell and lift
-      if (giantL.length && fine) {
-        giantL.forEach(l => {
-          const r = l.getBoundingClientRect();
+      if (giantR) {
+        giantL.forEach((l, i) => {
+          const r = giantR[i];
           if (r.bottom < 0 || r.top > vh) return;
           const d = Math.hypot(cx - (r.left + r.width / 2), (cy - (r.top + r.height / 2)) * 1.4);
           const k = Math.max(0, 1 - d / 260), e = k * k * (3 - 2 * k);
@@ -225,11 +243,11 @@
 
       // nav
       if (navEl) {
-        const y = scrollY, dy = y - navY; navY = y;
-        if (y < innerHeight * .6 || dy < -4) navEl.classList.remove('away');
+        const dy = y - navY; navY = y;
+        if (y < vh * .6 || dy < -4) navEl.classList.remove('away');
         else if (dy > 6 && !document.body.classList.contains('menu-open')) navEl.classList.add('away');
         let on = -1;
-        navSecs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < vh * .45) on = i; });
+        navTops.forEach((top, i) => { if (top < vh * .45) on = i; });
         if (on !== navOn) {
           navOn = on;
           navLinks.forEach((a, i) => a.classList.toggle('on', i === on));
@@ -244,20 +262,18 @@
       }
 
       // process line
-      if (stepsEl) {
-        const r = stepsEl.getBoundingClientRect();
-        const pr = clamp((vh * .8 - r.top) / (vh * .6));
+      if (stepsR) {
+        const pr = clamp((vh * .8 - stepsR.top) / (vh * .6));
         procLine.style.setProperty('--p', pr.toFixed(3));
         stepEls.forEach((st, i) => st.classList.toggle('lit', pr >= (i + .5) / stepEls.length));
       }
-
 
       // marquee
       const dy = y - lastY; lastY = y;
       vel += (dy - vel) * .12;
       if (Math.abs(dy) > 1) flip = dy > 0 ? 1 : -1;
       tracks.forEach(m => {
-        const w = m.el.scrollWidth / 2; if (!w) return;
+        if (!m.w || fr % 90 === 0) m.w = m.el.scrollWidth / 2; const w = m.w; if (!w) return;
         m.k += ((m.hover ? 0 : 1) - m.k) * .08;
         m.x -= (0.45 + Math.min(Math.abs(vel), 60) * .12) * m.dir * flip * m.k;
         if (m.x <= -w) m.x += w; if (m.x > 0) m.x -= w;
@@ -265,11 +281,10 @@
       });
 
       // timeline beam
-      if (tl) {
-        const r = tl.getBoundingClientRect();
-        const reach = vh * .62 - r.top;
-        tl.style.setProperty('--beam', clamp(reach / r.height).toFixed(3));
-        tlItems.forEach(it => it.classList.toggle('lit', it.getBoundingClientRect().top - r.top < reach));
+      if (tlR) {
+        const reach = vh * .62 - tlR.top;
+        tl.style.setProperty('--beam', clamp(reach / tlR.height).toFixed(3));
+        tlItems.forEach((it, i) => it.classList.toggle('lit', tlTops[i] - tlR.top < reach));
       }
 
       if (cur) {

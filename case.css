@@ -28,7 +28,7 @@ body.notes .ann{display:block}
 .slot{position:relative;border:1.5px dashed rgba(120,120,130,.55);border-radius:10px;background:repeating-linear-gradient(135deg,rgba(150,150,160,.10) 0 10px,rgba(150,150,160,.18) 10px 20px);display:flex;align-items:flex-end;padding:12px;font:12px/1.45 var(--mono);color:inherit;opacity:.9;min-height:120px;overflow:hidden}
 .slot b{display:block;font-weight:600}
 
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--surf),transform .9s var(--surf);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--surf),transform .6s var(--surf);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){.wrap{padding:0 20px}.cbar nav{display:none}}
@@ -45,13 +45,13 @@ body.notes .ann{display:block}
 /* page transitions to and from the landing page */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:vt-out .35s cubic-bezier(.4,0,1,1) both}
-  ::view-transition-new(root){animation:vt-in .55s cubic-bezier(.22,1,.36,1) both}
+  ::view-transition-old(root){animation:vt-out .28s cubic-bezier(.4,0,.6,1) both}
+  ::view-transition-new(root){animation:vt-in .5s cubic-bezier(.22,1,.36,1) both}
   ::view-transition-group(case-card),::view-transition-group(case-img){animation-duration:.65s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
   ::view-transition-old(case-card),::view-transition-new(case-card),::view-transition-old(case-img),::view-transition-new(case-img){height:100%;object-fit:cover;overflow:clip}
 }
-@keyframes vt-out{to{opacity:0;transform:scale(.97);filter:blur(4px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(40px)}}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
 
 /* next-project card grows in as it arrives */
 a.next.nx-in{transform:scale(calc(.9 + var(--k,0) * .1));opacity:calc(.3 + var(--k,0) * .7);transform-origin:50% 100%;will-change:transform}

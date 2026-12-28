@@ -13,7 +13,7 @@
   // ---- what each click opens: name, chip, chip bg, chip fg, line, pieces [src, caption], link, extra art
   const APPS = [
     ['Illustrator', 'Ai', '#330000', '#FF9A00', 'Logos, marks, the one-line wave',
-      [['assets/hd/va-logo.webp', 'Valueattics Re mark'], ['assets/hd/lk-logo.webp', 'Lakshya ’25 mark']], ['valueattics.html', 'How the wave was drawn']],
+      [['assets/hd/va-logo.svg', 'Valueattics Re mark'], ['assets/hd/lk-logo.webp', 'Lakshya ’25 mark']], ['valueattics.html', 'How the wave was drawn']],
     ['Photoshop', 'Ps', '#001E36', '#31A8FF', 'Ad heroes and retouching',
       [['assets/hd/ad-save-bonus.webp', 'Save your bonus'], ['assets/hd/ad-new-car.webp', 'Buying a new car?'], ['assets/hd/ad-more-coverage.webp', 'More coverage, less expense']], ['motor-ads.html', 'The motor ad system']],
     ['After Effects', 'Ae', '#00005B', '#9999FF', 'Icon loops and ad bumpers', [], null],
