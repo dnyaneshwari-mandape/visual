@@ -125,7 +125,7 @@
     chip.classList.toggle('num', step);
     nm.textContent = n; ln.textContent = line;
     const figs = pieces.map(([src, cap], k) => `<figure style="--k:${k}"><img src="${src}" alt="${cap || n}" loading="lazy"${/3d-/.test(src) ? ' class="cut"' : ''}>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`).join('');
-    gal.innerHTML = art ? `<div class="tp-art">${art}</div>${figs}` : figs || '<p class="tp-empty">Part of the everyday kit.</p>';
+    gal.innerHTML = art ? `<div class="tp-art">${art}</div>${figs}` : figs;
     gal.dataset.n = art ? 1 : pieces.length;
     if (link) { go.hidden = false; go.href = link[0]; go.textContent = link[1] + ' →'; } else go.hidden = true;
     pop.showModal();

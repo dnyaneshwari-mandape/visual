@@ -185,9 +185,32 @@
       addEventListener('pointermove', e => { cx = e.clientX; cy = e.clientY; }, { passive: true });
       document.addEventListener('pointerover', e => {
         const t = e.target.closest('.chap, .story, .more figure, .wh-card');
-        const txt = !t ? '' : t.classList.contains('wh-card') ? 'drag' : 'view';
-        cur.classList.toggle('view', !!txt); if (txt) label.textContent = txt;
+        const drag = !!t && t.classList.contains('wh-card');
+        cur.classList.toggle('view', drag); if (drag) label.textContent = 'drag';
+        cur.classList.toggle('ring', !!t && !drag);   /* over a card the dot opens into a thin ring, no label */
       });
+      document.addEventListener('pointerdown', () => cur.classList.add('down'));
+      document.addEventListener('pointerup', () => cur.classList.remove('down'));
+
+      /* cards lean towards the pointer: the picture drifts the other way and a soft light follows it */
+      let act = null, raf = 0, lx = 0, ly = 0;
+      const lean = (el, x, y) => {
+        el.style.setProperty('--px', x.toFixed(3)); el.style.setProperty('--py', y.toFixed(3));
+        el.style.setProperty('--mx', ((x + 1) * 50).toFixed(1) + '%'); el.style.setProperty('--my', ((y + 1) * 50).toFixed(1) + '%');
+      };
+      const apply = () => {
+        raf = 0; if (!act) return;
+        const r = act.getBoundingClientRect();
+        lean(act, Math.max(-1, Math.min(1, (lx - r.left) / r.width * 2 - 1)), Math.max(-1, Math.min(1, (ly - r.top) / r.height * 2 - 1)));
+      };
+      const settle = () => { if (act) { act.style.setProperty('--px', 0); act.style.setProperty('--py', 0); } act = null; };
+      document.addEventListener('pointermove', e => {
+        lx = e.clientX; ly = e.clientY;
+        const t = e.target.closest('.chap, .story');
+        if (t !== act) { settle(); act = t; }
+        if (act && !raf) raf = requestAnimationFrame(apply);
+      }, { passive: true });
+      document.addEventListener('pointerleave', settle);
       document.addEventListener('pointerleave', () => cur.classList.add('hide'));
       document.addEventListener('pointerenter', () => cur.classList.remove('hide'));
     }
